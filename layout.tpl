@@ -170,5 +170,19 @@ $ \begin{aligned}\frac{\Phi(x+\Delta x)-\Phi(x)}{\Delta x}&=\frac1{\Delta x}\int
 <h3>从变化率恢复净变化</h3><p>任取原函数 $F$。因为 $(\Phi-F)'=0$，两者只差常数。用 $\Phi(a)=0$ 确定常数，再令 $x=b$。</p><div class="theorem">$ \int_a^b f(t)\,\mathrm{d}t=F(b)-F(a)$</div><p><strong>从另一端证明　</strong>对每个小区间用拉格朗日定理，$F(x_i)-F(x_{i-1})=f(\xi_i)\Delta x_i$。左边相加只剩端点差，右边是黎曼和。令分割细度趋于零即得同一公式。</p><h3>两个方向只差一个初值</h3><div class="tab"><table><tr><th>先后次序</th><th>结果</th></tr><tr><td>连续函数先积分再求导</td><td>$\frac{\mathrm{d}}{\mathrm{d}x}\int_a^x f(t)\,\mathrm{d}t=f(x)$</td></tr><tr><td>连续可导函数先求导再积分</td><td>$\int_a^x F'(t)\,\mathrm{d}t=F(x)-F(a)$</td></tr></table></div><p>只知道速度可以确定位置的变化。再给一个初始位置，才能恢复整条位置曲线。</p></article>
 </div><div id="reference" hidden><!--reference--></div></div></section>
 <template id="catalog"><div class="bar"><strong>基础知识</strong><button title="关闭目录" aria-label="关闭目录">@x@</button></div><small>共同基础</small><button data-i="0"><i>01</i>实数与极限</button><button data-i="1"><i>02</i>连续与间断</button><small>微分学</small><button data-i="2"><i>03</i>导数与微分</button><button data-i="3"><i>04</i>微分中值定理</button><button data-i="4"><i>05</i>泰勒展开</button><small>积分学</small><button data-i="5"><i>06</i>原函数与不定积分</button><button data-i="6"><i>07</i>定积分与平均值</button><small>微分与积分的联系</small><button data-i="7"><i>08</i>微积分基本定理</button></template>
-<footer><span>一元微积分</span><a href="https://github.com/Spring-1211/calculus-notes/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer">@message-square@ 学习反馈</a><a href="#top">回到顶部 @arrow-up@</a></footer></main>
+<footer><span>一元微积分</span><button type="button" id="feedback-open" aria-haspopup="dialog" aria-controls="feedback">@message-square@ 学习反馈</button><a id="back-top" href="#top">回到顶部 @arrow-up@</a></footer></main>
+<dialog id="feedback" aria-labelledby="feedback-title">
+<div class="bar"><h2 id="feedback-title">学习反馈</h2><button type="button" aria-label="关闭反馈" id="feedback-close">@x@</button></div>
+<a id="issue-link" href="https://github.com/Spring-1211/calculus-notes/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer">在 GitHub 填写反馈 @arrow-up-right@</a>
+<p>登录后可公开提交，查看老师的回复。</p>
+<form id="feedback-copy">
+<h3>直接发给老师</h3>
+<p>无需账号。写好后分享，或复制到聊天窗口发送。</p>
+<label for="feedback-section">所在板块</label>
+<select id="feedback-section"><option>五个模块</option><option>基础知识</option><option>常见公式</option><option>整个网站</option></select>
+<label for="feedback-text">具体位置和问题</label>
+<textarea id="feedback-text" rows="4" required placeholder="例如，泰勒展开里，为什么正弦函数只有奇次项？"></textarea>
+<div class="feedback-actions"><button id="feedback-share" type="button" hidden>@share-2@ 分享</button><button type="submit">@copy@ 复制反馈</button></div>
+<p role="status" id="feedback-status"></p>
+</form></dialog>
 <template id="glyphs"><span>$x$</span><span>$y$</span><span>$O$</span><span>$a$</span><span>$b$</span><span>$x_0$</span><span>$f(x)$</span><span>$F(x)$</span><span>$C$</span><span>$n$</span><span>$\Delta x$</span><span>$f(x_0)$</span><span>$S_n$</span><span>$I$</span><span>$\Phi(b)$</span><span>$\Phi'(b)=f(b)$</span><span>$F(x)+C$</span><span>$\approx$</span><span>$=$</span><span>$\Delta y$</span></template><script>/*js*/</script></html>

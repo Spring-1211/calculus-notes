@@ -384,7 +384,25 @@ article .katex-display,.theorem .katex-display{font-size:.94em}
 #reference .expansions td:nth-child(even){color:var(--soft);width:6%}
 #reference .expansions td:nth-child(3){white-space:normal;line-height:2.65}
 #reference .expansions td:nth-child(3)>.katex{display:inline-block;white-space:nowrap}
-footer a[target]{color:var(--blue)}
+#feedback-open,#feedback a,.feedback-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--blue);min-height:42px}
+#feedback{width:min(440px,92vw);max-height:90dvh;overscroll-behavior:contain;padding:22px 24px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px}
+#feedback::backdrop{background:rgba(18,25,26,.38)}
+body:has(#feedback[open]){overflow:hidden}
+#feedback .bar{margin-bottom:14px}
+#feedback-title{font-size:23px}
+#feedback-close{width:36px;height:36px;display:grid;place-items:center}
+#feedback a{font-weight:600}
+#feedback p{font-size:14px;line-height:1.7}
+#feedback form{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+#feedback h3{font-size:17px;margin:0 0 8px;color:var(--ink)}
+#feedback label{margin:16px 0 6px}
+#feedback select,#feedback textarea{display:block;width:100%;padding:10px 12px;font:inherit;line-height:1.55;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;resize:vertical}
+#feedback :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.feedback-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:18px}
+.feedback-actions button{border:1px solid var(--line);padding:0 14px;border-radius:4px;font-size:15px}
+.feedback-actions button[type=submit]{background:var(--blue);color:var(--paper)}
+#feedback-status:not(:empty){margin-top:12px;color:var(--blue)}
+@media(max-width:380px){#feedback{padding:16px}.feedback-actions button{padding:0 10px}}
 @media(max-width:680px){
  #reference .expansions td:nth-child(3)>.katex{display:block}
  #reference .expansions td:nth-child(3)>.katex:last-child{margin:9px 0 0}

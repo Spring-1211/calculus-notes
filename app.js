@@ -196,7 +196,45 @@ function go(id){
  else location.hash=id
 }
 
-q('footer a').onclick=e=>{e.preventDefault();go(methodPage.hidden?'formulas':ref.hidden?'ideas':'reference')}
+q('#back-top').onclick=e=>{e.preventDefault();go(methodPage.hidden?'formulas':ref.hidden?'ideas':'reference')}
+const feedback=q('#feedback'), sectionChoice=q('#feedback-section'), note=q('#feedback-text')
+const notice=q('#feedback-status'), share=q('#feedback-share')
+q('#feedback-open').onclick=()=>{
+ if(!note.value.trim())sectionChoice.selectedIndex=navLinks.findIndex(link=>link.classList.contains('active'))
+ notice.textContent=''
+ feedback.showModal()
+}
+q('#feedback-close').onclick=()=>feedback.close()
+q('#feedback-copy').oninput=()=>{notice.textContent='';note.setCustomValidity('')}
+function feedbackText(){
+ if(!note.value.trim()){
+ note.setCustomValidity('请写下具体位置和问题。')
+ note.reportValidity()
+ return ''
+ }
+ return '一元微积分 · '+sectionChoice.value+'\n'+note.value.trim()
+}
+q('#feedback-copy').onsubmit=async e=>{
+ e.preventDefault()
+ const text=feedbackText()
+ if(!text)return
+ try{
+ await navigator.clipboard.writeText(text)
+ notice.textContent='已复制，请粘贴到聊天窗口发给老师。'
+ }catch{
+ note.focus()
+ note.select()
+ notice.textContent='浏览器未允许自动复制。请手动复制选中的文字发给老师。'
+ }
+}
+share.hidden=typeof navigator.share!=='function'
+share.onclick=async()=>{
+ const text=feedbackText()
+ if(!text)return
+ notice.textContent=''
+ try{await navigator.share({text})}
+ catch(err){if(err.name!=='AbortError')notice.textContent='无法打开分享菜单，请复制反馈。'}
+}
 q('.brand').onclick=e=>{e.preventDefault();go('formulas')}
 window.addEventListener('scroll',highlight,{passive:true})
 window.addEventListener('resize',highlight)

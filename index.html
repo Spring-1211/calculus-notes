@@ -385,7 +385,25 @@ article .katex-display,.theorem .katex-display{font-size:.94em}
 #reference .expansions td:nth-child(even){color:var(--soft);width:6%}
 #reference .expansions td:nth-child(3){white-space:normal;line-height:2.65}
 #reference .expansions td:nth-child(3)>.katex{display:inline-block;white-space:nowrap}
-footer a[target]{color:var(--blue)}
+#feedback-open,#feedback a,.feedback-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--blue);min-height:42px}
+#feedback{width:min(440px,92vw);max-height:90dvh;overscroll-behavior:contain;padding:22px 24px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px}
+#feedback::backdrop{background:rgba(18,25,26,.38)}
+body:has(#feedback[open]){overflow:hidden}
+#feedback .bar{margin-bottom:14px}
+#feedback-title{font-size:23px}
+#feedback-close{width:36px;height:36px;display:grid;place-items:center}
+#feedback a{font-weight:600}
+#feedback p{font-size:14px;line-height:1.7}
+#feedback form{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+#feedback h3{font-size:17px;margin:0 0 8px;color:var(--ink)}
+#feedback label{margin:16px 0 6px}
+#feedback select,#feedback textarea{display:block;width:100%;padding:10px 12px;font:inherit;line-height:1.55;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;resize:vertical}
+#feedback :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.feedback-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:18px}
+.feedback-actions button{border:1px solid var(--line);padding:0 14px;border-radius:4px;font-size:15px}
+.feedback-actions button[type=submit]{background:var(--blue);color:var(--paper)}
+#feedback-status:not(:empty){margin-top:12px;color:var(--blue)}
+@media(max-width:380px){#feedback{padding:16px}.feedback-actions button{padding:0 10px}}
 @media(max-width:680px){
  #reference .expansions td:nth-child(3)>.katex{display:block}
  #reference .expansions td:nth-child(3)>.katex:last-child{margin:9px 0 0}
@@ -1244,7 +1262,7 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span>
   <path d="m6 6 12 12" />
 </svg>
 </button></div><small>共同基础</small><button data-i="0"><i>01</i>实数与极限</button><button data-i="1"><i>02</i>连续与间断</button><small>微分学</small><button data-i="2"><i>03</i>导数与微分</button><button data-i="3"><i>04</i>微分中值定理</button><button data-i="4"><i>05</i>泰勒展开</button><small>积分学</small><button data-i="5"><i>06</i>原函数与不定积分</button><button data-i="6"><i>07</i>定积分与平均值</button><small>微分与积分的联系</small><button data-i="7"><i>08</i>微积分基本定理</button></template>
-<footer><span>一元微积分</span><a href="https://github.com/Spring-1211/calculus-notes/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer"><!-- @license lucide-static v1.96.0 - ISC -->
+<footer><span>一元微积分</span><button type="button" id="feedback-open" aria-haspopup="dialog" aria-controls="feedback"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg
   class="lucide lucide-message-square"
   xmlns="http://www.w3.org/2000/svg"
@@ -1259,7 +1277,7 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span>
 >
   <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
 </svg>
- 学习反馈</a><a href="#top">回到顶部 <!-- @license lucide-static v1.96.0 - ISC -->
+ 学习反馈</button><a id="back-top" href="#top">回到顶部 <!-- @license lucide-static v1.96.0 - ISC -->
 <svg
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"
@@ -1276,6 +1294,87 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span>
   <path d="M12 19V5" />
 </svg>
 </a></footer></main>
+<dialog id="feedback" aria-labelledby="feedback-title">
+<div class="bar"><h2 id="feedback-title">学习反馈</h2><button type="button" aria-label="关闭反馈" id="feedback-close"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div>
+<a id="issue-link" href="https://github.com/Spring-1211/calculus-notes/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer">在 GitHub 填写反馈 <!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a>
+<p>登录后可公开提交，查看老师的回复。</p>
+<form id="feedback-copy">
+<h3>直接发给老师</h3>
+<p>无需账号。写好后分享，或复制到聊天窗口发送。</p>
+<label for="feedback-section">所在板块</label>
+<select id="feedback-section"><option>五个模块</option><option>基础知识</option><option>常见公式</option><option>整个网站</option></select>
+<label for="feedback-text">具体位置和问题</label>
+<textarea id="feedback-text" rows="4" required placeholder="例如，泰勒展开里，为什么正弦函数只有奇次项？"></textarea>
+<div class="feedback-actions"><button id="feedback-share" type="button" hidden><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-share-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+</svg>
+ 分享</button><button type="submit"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-copy"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+ 复制反馈</button></div>
+<p role="status" id="feedback-status"></p>
+</form></dialog>
 <template id="glyphs"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi></mrow><annotation encoding="application/x-tex">O</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">x</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x_0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">S_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Phi(b)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Φ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Phi&#x27;(b)=f(b)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">Φ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">F(x)+C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo></mrow><annotation encoding="application/x-tex">\approx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span></span></span></span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\Delta y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></template><script>const q=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const modes=[
  ['连续性与增量','横向增量',-2,3,.01,1.1,'Δx'],
@@ -1474,7 +1573,45 @@ function go(id){
  else location.hash=id
 }
 
-q('footer a').onclick=e=>{e.preventDefault();go(methodPage.hidden?'formulas':ref.hidden?'ideas':'reference')}
+q('#back-top').onclick=e=>{e.preventDefault();go(methodPage.hidden?'formulas':ref.hidden?'ideas':'reference')}
+const feedback=q('#feedback'), sectionChoice=q('#feedback-section'), note=q('#feedback-text')
+const notice=q('#feedback-status'), share=q('#feedback-share')
+q('#feedback-open').onclick=()=>{
+ if(!note.value.trim())sectionChoice.selectedIndex=navLinks.findIndex(link=>link.classList.contains('active'))
+ notice.textContent=''
+ feedback.showModal()
+}
+q('#feedback-close').onclick=()=>feedback.close()
+q('#feedback-copy').oninput=()=>{notice.textContent='';note.setCustomValidity('')}
+function feedbackText(){
+ if(!note.value.trim()){
+ note.setCustomValidity('请写下具体位置和问题。')
+ note.reportValidity()
+ return ''
+ }
+ return '一元微积分 · '+sectionChoice.value+'\n'+note.value.trim()
+}
+q('#feedback-copy').onsubmit=async e=>{
+ e.preventDefault()
+ const text=feedbackText()
+ if(!text)return
+ try{
+ await navigator.clipboard.writeText(text)
+ notice.textContent='已复制，请粘贴到聊天窗口发给老师。'
+ }catch{
+ note.focus()
+ note.select()
+ notice.textContent='浏览器未允许自动复制。请手动复制选中的文字发给老师。'
+ }
+}
+share.hidden=typeof navigator.share!=='function'
+share.onclick=async()=>{
+ const text=feedbackText()
+ if(!text)return
+ notice.textContent=''
+ try{await navigator.share({text})}
+ catch(err){if(err.name!=='AbortError')notice.textContent='无法打开分享菜单，请复制反馈。'}
+}
 q('.brand').onclick=e=>{e.preventDefault();go('formulas')}
 window.addEventListener('scroll',highlight,{passive:true})
 window.addEventListener('resize',highlight)
