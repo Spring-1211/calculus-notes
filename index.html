@@ -391,6 +391,10 @@ footer a[target]{color:var(--blue)}
  #reference .expansions td:nth-child(3)>.katex:last-child{margin:9px 0 0}
 }
 @media(max-width:380px){footer>span{display:none}}
+@media(max-width:350px){
+ #reference .expansions :is(td,th):nth-child(3){padding-inline:0}
+ #reference .expansions .katex{font-size:1.05em}
+}
 #reference .expansions :is(th,td):nth-child(3){text-align:center}
 #reference tbody tr:hover td{background:color-mix(in srgb,var(--blue) 4%,transparent)}
 @media(max-width:660px){
