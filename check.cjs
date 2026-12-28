@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const html = fs.readFileSync('dist/index.html','utf8')
+const reference = fs.readFileSync('reference.tpl','utf8')
+const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))
+for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g)) {
+  assert(ids.has(anchor), 'Missing section '+anchor)
+}
+const orders = [...reference.matchAll(/<td>\$o\(x\^(\d+)\)\$<\/td>/g)].map(m=>Number(m[1]))
+assert.deepEqual(orders,[9,8,9,9,9,6,6,6,6,5])
+assert.equal((html.match(/<canvas\b/g)||[]).length,35)
+assert(!html.includes('/Users/') && !html.includes('/tmp/'))
+assert(!html.includes('katex-error'))
+assert(html.includes('template=feedback.yml'))
+assert(html.includes('data:font/woff2;base64,'))
