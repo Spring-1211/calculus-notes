@@ -1,5 +1,9 @@
 # 一元微积分
 
+**[直接在线阅读](https://spring-1211.github.io/calculus-notes/)　·　[下载离线版 index.html](https://github.com/Spring-1211/calculus-notes/raw/refs/heads/main/index.html)**
+
+下载后用浏览器打开即可，公式、字体与交互图均已内嵌。
+
 [五个模块](https://spring-1211.github.io/calculus-notes/) · [基础知识](https://spring-1211.github.io/calculus-notes/#ideas) · [常见公式](https://spring-1211.github.io/calculus-notes/#reference)
 
 [提交学习反馈](https://github.com/Spring-1211/calculus-notes/issues/new?template=feedback.yml) · [查看已提交的问题](https://github.com/Spring-1211/calculus-notes/issues)
@@ -7,6 +11,8 @@
 没有 GitHub 账号的同学可将章节、具体位置和疑问直接交给老师。
 
 ## 内容维护
+
+根目录的 `index.html` 由源码生成。修改下列源文件后运行 `npm test`，将更新的 `index.html` 与源码一同提交。部署前会自动检查离线版与构建结果一致。
 
 | 文件 | 内容 |
 | --- | --- |
