@@ -92,17 +92,29 @@
   const area=(fn,a,b,base,col)=>path([pt(a,base),...samples(a,b,x=>pt(x,fn(x))),pt(b,base)],col,0,[],.18)
   const sq=x=>1.55*x*x-.8, wave=x=>.65*Math.sin(3*x+.4)+.04
   const dash=[5,4], mark=(x,y)=>dot(...pt(x,y),o)
-  if(['local','sum','extreme','ftc'].includes(k)){
-   if(k==='sum'||k==='ftc')area(wave,-.75,.56,-.92,g)
+  if(k==='local'||k==='sum'){
+   // Map t in [0,3] to [-1,1]. Each plot uses its own vertical scale.
+   const position=x=>-.9+.45*(x+1)**2, velocity=x=>.9*x
+   line(-1,-.9,1,-.9);line(-1,-.9,-1,1)
+   if(k==='local'){
+    graph(position)
+    const x=1/3
+    line(-1/3,-.9,1,.7,o,2)
+    mark(x,position(x))
+   }else{
+    area(velocity,-1/3,1,-.9,g)
+    line(-1/3,-.9,-1/3,-.3,g);line(1,-.9,1,.9,g)
+    graph(velocity)
+    mark(1/3,velocity(1/3))
+   }
+   return
+  }
+  if(['extreme','ftc'].includes(k)){
+   if(k==='ftc')area(wave,-.75,.56,-.92,g)
    if(k==='ftc')area(wave,.56,.72,-.92,o)
    if(k==='extreme')for(const y of [.69,-.61,0])line(-1,y,1,y,y?axis:o,1,dash)
    else line(-1,-.92,1,-.92)
    graph(wave)
-   if(k==='local'){
-    const slope=1.95*Math.cos(.4)
-    line(-.53,wave(0)-.53*slope,.36,wave(0)+.36*slope,o,2)
-    mark(0,wave(0))
-   }
    if(k==='extreme')for(const x of [(-Math.PI/2-.4)/3,(Math.PI/2-.4)/3])mark(x,wave(x))
    return
   }
