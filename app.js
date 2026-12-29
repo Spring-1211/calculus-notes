@@ -202,6 +202,7 @@ function route(){
 }
 function go(id){
  if(drawer.open)drawer.close()
+ if(location.hash!=='#'+id)history.replaceState({readingY:scrollY},'')
  if(location.hash==='#'+id){
   if(navLinks.some(link=>link.hash==='#'+id))window.scrollTo({top:0})
   else document.getElementById(id).scrollIntoView()
@@ -212,13 +213,19 @@ function go(id){
 q('#back-top').onclick=e=>{e.preventDefault();go(q('nav a.active').hash.slice(1))}
 const feedback=q('#feedback'), sectionChoice=q('#feedback-section'), note=q('#feedback-text')
 const notice=q('#feedback-status'), share=q('#feedback-share')
+const manual=q('#feedback-manual')
+function clearNotice(){
+ manual.hidden=true
+ manual.value=''
+ notice.textContent=''
+}
 q('#feedback-open').onclick=()=>{
  if(!note.value.trim())sectionChoice.selectedIndex=navLinks.findIndex(link=>link.classList.contains('active'))
- notice.textContent=''
+ clearNotice()
  feedback.showModal()
 }
 q('#feedback-close').onclick=()=>feedback.close()
-q('#feedback-copy').oninput=()=>{notice.textContent='';note.setCustomValidity('')}
+q('#feedback-copy').oninput=()=>{clearNotice();note.setCustomValidity('')}
 function feedbackText(){
  if(!note.value.trim()){
  note.setCustomValidity('请写下具体位置和问题。')
@@ -231,20 +238,23 @@ q('#feedback-copy').onsubmit=async e=>{
  e.preventDefault()
  const text=feedbackText()
  if(!text)return
+ clearNotice()
  try{
  await navigator.clipboard.writeText(text)
  notice.textContent='已复制，请粘贴到聊天窗口发给老师。'
  }catch{
- note.focus()
- note.select()
- notice.textContent='浏览器未允许自动复制。请手动复制选中的文字发给老师。'
+ manual.value=text
+ manual.hidden=false
+ notice.textContent='浏览器未允许自动复制。请复制下方完整反馈。'
+ manual.focus()
+ manual.select()
  }
 }
 share.hidden=typeof navigator.share!=='function'
 share.onclick=async()=>{
  const text=feedbackText()
  if(!text)return
- notice.textContent=''
+ clearNotice()
  try{await navigator.share({text})}
  catch(err){if(err.name!=='AbortError')notice.textContent='无法打开分享菜单，请复制反馈。'}
 }

@@ -87,8 +87,8 @@
 .rule-pairs>a>:last-child{margin-bottom:0}
 .ov-book .rule-pairs a:hover{text-decoration:none}
 .ov-book .rule-pairs a:hover strong{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:790px){
- #chain-rule,#substitution,#by-parts{scroll-margin-top:48px}
+@media(max-width:860px){
+ #chain-rule,#substitution,#by-parts,#lhopital,#cauchy{scroll-margin-top:48px}
 }
 @media(max-width:380px){
  .rule-pairs .rule-eq{font-size:14px;gap:2px}

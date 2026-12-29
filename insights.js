@@ -1,6 +1,6 @@
 function illustrate(el,ctx,k,w,h,green,orange,gray){
  const input=el.parentElement.querySelector('input'),v=Number(input?.value)
- const L=33,R=w-31,T=31,B=h-33
+ const L=k==='sequence'?43:33,R=w-31,T=31,B=h-33
  let X=x=>x,Y=y=>y
  const scale=(a,b,c,d)=>{X=x=>L+(R-L)*(x-a)/(b-a);Y=y=>B-(B-T)*(y-c)/(d-c)}
  function trace(points,col=green,thick=2.5,dash=false,fill=0){
@@ -142,7 +142,7 @@ function illustrate(el,ctx,k,w,h,green,orange,gray){
  line(xi,0,xi,mean,orange,true);label('ξ',xi,0,0,15,orange)
  label('b',b,0,0,15,orange);read('b = '+v.toFixed(2)+'    均值 '+mean.toFixed(3))
  }else{
- label('x',1,0,-7,15);label('x + Δx',b,0,4,15,orange,'left')
+ label('x',1,0,-7,15);label('x + Δx',b,0,Math.min(4,w-X(b)-54),15,orange,'left')
  read('Δx = '+v.toFixed(2)+'    均值 '+mean.toFixed(3))
  }
  }

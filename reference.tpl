@@ -1,7 +1,7 @@
 <article id="series"><h2>常见泰勒展开</h2>
 <p class="lead">在一点附近，先用常数定高度，再用一次项定斜率。每多匹配一阶导数，就多确定一个系数。</p>
 <div class="theorem">$ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(0)}{k!}x^k+o(x^n)$</div>
-<figure class="insight"><canvas role="img" data-graph="order" aria-label="绿色正弦曲线与橙色泰勒多项式在原点附近贴合"></canvas><label>阶数<input type="range" min="1" max="9" step="2" value="3"><output></output></label><figcaption>绿色实线是 $\sin x$，橙色虚线是 $P_n(x)$。一次项给出切线，三次项让曲线弯回来。比较 $x=2$ 处的误差。</figcaption></figure><p>设 $f$ 在零点 $n$ 阶可导。以下各式均取 $x\to0$，三角函数的自变量用弧度。</p>
+<figure class="insight"><canvas role="img" data-graph="order" aria-label="绿色正弦曲线与橙色泰勒多项式在原点附近贴合"></canvas><label>阶数<input type="range" min="1" max="9" step="2" value="3"><output></output></label><figcaption>绿色实线是 $\sin x$，橙色虚线是 $P_n(x)$。正弦是奇函数，零点处的偶次项系数全为零。比较各阶多项式在 $x=2$ 处的绝对误差。</figcaption></figure><p>设 $f$ 在零点 $n$ 阶可导。以下各式均取 $x\to0$，三角函数的自变量用弧度。</p>
 <h3>三角函数与反三角函数</h3>
 <div class="tab"><table class="expansions">
 <thead><tr><th scope="col">函数</th><th></th><th scope="col">泰勒多项式</th><th></th><th scope="col">余项</th></tr></thead>
@@ -24,7 +24,7 @@
 </tbody></table></div>
 <p>最后一式中 $\alpha$ 为固定实数。取 $\alpha=1/2$ 就得到 $\sqrt{1+x}$ 的展开。二项式系数为</p>
 $ \binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}\quad(k\ge1)$
-<p>把 $\alpha$ 换成 $-1$，再把 $x$ 换成 $-x$，就得到上一行的几何级数展开。</p>
+<p>为什么两个分式的展开只差一些正负号？取 $\alpha=-1$，就有 $\binom{-1}{k}=(-1)^k$，包括六次项的系数 $\binom{-1}{6}=1$。因此 $1/(1+x)$ 的奇次项为负，偶次项为正。再把 $x$ 换成 $-x$，就得到 $1/(1-x)$ 的展开。</p>
 <a class="jump" href="#chapter5">泰勒多项式与余项 @arrow-up-right@</a></article>
 <article id="derivatives"><h2>常见导数表</h2><p class="lead">把 $x$ 换成 $u(x)$，外层照常求导，再乘以内层导数 $u'(x)$。</p>
 <div class="theorem">$ [f(u(x))]'=f'(u(x))\,u'(x)$</div>
@@ -111,7 +111,7 @@ $ \lim_{x\to+\infty}\left(1+\frac1x\right)^x=\lim_{x\to0}(1+x)^{1/x}=e$
 </table></div>
 <a class="jump" href="#limits">两个重要极限的由来 @arrow-up-right@</a></article>
 <article id="rules"><h2>积分方法与定积分</h2>
-<p class="lead">换元法倒用链式法则，分部积分倒用乘积法则。定积分还要跟踪起点和终点。</p>
+<p class="lead">看到复合函数与内层导数相乘，可以考虑换元。若乘积中的一个因子求导后更简单，可以考虑分部积分。</p>
 <h3 id="substitution">换元法</h3><p>设 $g$ 连续可导，$f$ 在 $g$ 的值域上连续，$F'=f$。</p>
 <div class="lookup">
 $ \int f(g(x))g'(x)\,\mathrm dx=F(g(x))+C$
@@ -126,7 +126,7 @@ $ \int_a^b u\,\mathrm dv=[uv]_a^b-\int_a^b v\,\mathrm du$
 </div>
 <p>例如取 $u=x$，$\mathrm dv=\cos x\,\mathrm dx$。于是 $\mathrm du=\mathrm dx$，可取 $v=\sin x$。</p>
 $ \int x\cos x\,\mathrm dx=x\sin x-\int\sin x\,\mathrm dx $
-<figure class="insight"><canvas role="img" data-graph="parts" aria-label="抛物线把单位正方形分成竖切和横切两块"></canvas><figcaption>沿 $v=u^2$ 从 $(0,0)$ 走到 $(1,1)$。下方竖切得 $\int_0^1v\,\mathrm du=\tfrac13$，上方横切得 $\int_0^1u\,\mathrm dv=\tfrac23$。两块相加，恰好填满正方形。</figcaption></figure><h3>微积分基本定理</h3><p>设 $f$ 在 $[a,b]$ 上连续，$F'=f$。在内点处，变上限积分的导数等于当前高度。</p>
+<figure class="insight"><canvas role="img" data-graph="parts" aria-label="抛物线把单位正方形分成竖切和横切两块"></canvas><figcaption>沿 $v=u^2$ 从 $(0,0)$ 走到 $(1,1)$。下方竖切得 $\int_0^1v\,\mathrm du=\tfrac13$，上方横切得 $\int_0^1u\,\mathrm dv=\tfrac23$。两块相加，恰好填满正方形。</figcaption></figure><h3>微积分基本定理</h3><p>设 $f$ 在 $[a,b]$ 上连续，$F'=f$。当 $a<x<b$ 时，变上限积分 $\Phi(x)$ 的导数等于被积函数在 $x$ 处的值。</p>
 <div class="lookup">
 $ \Phi(x)=\int_a^x f(t)\,\mathrm dt,\qquad \Phi'(x)=f(x)$
 $ \int_a^b f(x)\,\mathrm dx=F(b)-F(a)$
