@@ -11,28 +11,95 @@
   <a href="#ov-next"><i>07</i>一元微积分的后续发展</a>
   <a href="#ov-practice"><i>08</i>研究意义和实践应用</a>
   <a href="#ov-create"><i>09</i>重新发现自然对数</a>
+  <a href="#ov-learn"><i>10</i>如何学习一个数学概念</a>
   </div>
  </aside>
  <div class="ov-book">
+<figure class="course-map" id="course-map" aria-label="一元微积分的学习脉络">
+ <div class="map-spine">
+  <a href="#chapter1">实数体系</a>
+  <a href="#ov-questions">映射、函数、数列</a>
+  <a href="#chapter1">极限</a>
+  <a href="#chapter2">连续</a>
+  <b>一元微积分</b>
+ </div>
+ <div class="map-branches">
+  <div class="map-side">
+   <a class="map-title" href="#chapter3">一元微分学</a>
+   <span>局部的变化</span>
+   <svg viewBox="0 0 160 76" role="img" aria-label="曲线上一点的切线给出局部线性近似">
+    <path class="map-axis" d="M10 5V68H154"/>
+    <path d="M10 64Q80 64 150 8"/>
+    <path class="map-tangent" d="M47 66.64L150 17.2"/>
+    <circle cx="94" cy="43.84" r="3.8"/>
+   </svg>
+   <div class="map-split"><a href="#formula2">导数</a><a href="#chapter3">微分</a></div>
+   <div class="map-topics"><a href="#chapter4">中值定理</a><a href="#chapter5">泰勒展开</a></div>
+  </div>
+  <div class="map-side">
+   <a class="map-title" href="#chapter6">一元积分学</a>
+   <span>整体的累积</span>
+   <svg viewBox="0 0 160 76" role="img" aria-label="累积变化率，阴影面积对应函数的净变化">
+    <path class="map-axis" d="M10 5V68H154"/>
+    <path class="map-area" d="M38 68V56L136 14V68Z"/>
+    <path d="M10 68L150 8"/>
+   </svg>
+   <div class="map-split"><a href="#formula3">不定积分</a><a href="#formula4">定积分</a></div>
+   <div class="map-topics"><a href="#chapter6">原函数</a><a href="#chapter7">积分中值定理</a></div>
+  </div>
+ </div>
+ <a class="map-title" href="#chapter8">微积分基本定理</a>
+ <figcaption>连线表示学习脉络。连续未必可导，有间断点的函数也可能黎曼可积。</figcaption>
+</figure>
 <section id="ov-start">
  <blockquote class="ov-quote">数学里面有很多有趣的研究对象，数学家研究这些对象、以及对象之间有哪些美妙的结构与性质。<cite>—— Spring</cite></blockquote>
  <h2><i>01</i><span>研究对象</span></h2>
  <p>一元微积分的主要研究对象是<strong>一元实函数</strong>。</p>
  <p>微分学研究函数在一点附近怎样变化，积分学研究这些变化怎样在区间上累积。两者共同指向一个问题，<strong>局部的信息能在多大程度上决定整体？</strong></p>
  <p>知道一个函数在区间内每一点的导数，就能确定任意两点的函数值之差。再给定一点的函数值，整个函数便唯一确定了。</p>
+ <h3 id="ov-principles">微积分的三个核心思想</h3>
+ <div class="core-ideas">
+  <div>
+   <h4>极限</h4>
+   <p>刻画无限逼近。无论允许的误差有多小，只要 $x$ 充分接近 $x_0$ 且不等于它，就能使 $f(x)$ 与 $A$ 的距离小于这个误差。</p>
+   $ \lim_{x\to x_0}f(x)=A$
+  </div>
+  <div>
+   <h4>微分</h4>
+   <p>用线性函数近似局部变化。在可导点，用导数乘以自变量的增量来估计函数的增量。当 $\Delta x\to0$ 时，误差与 $\Delta x$ 的比值趋于零。</p>
+   $ \Delta y=f'(x_0)\,\Delta x+o(\Delta x)$
+  </div>
+  <div>
+   <h4>积分</h4>
+   <p>从局部贡献求出整体的累积量。分割区间，取样求和。如果最大段长 $\lambda$ 趋于零时，各种分割和取样都给出同一个有限极限，这个极限就是定积分。</p>
+   $ \int_a^b f(x)\,\mathrm dx=\lim_{\lambda\to0}\sum_{i=1}^n f(\xi_i)\,\Delta x_i$
+  </div>
+ </div>
+ <h3>微积分基本定理</h3>
+ <p>设 $f$ 在 $[a,b]$ 上连续，$F$ 是它的一个原函数。</p>
+ <div class="core-unity">
+  <div><strong>累积量的变化率</strong>
+   $ \frac{\mathrm d}{\mathrm dx}\int_a^x f(t)\,\mathrm dt=f(x)$
+   <p>在区间内部，累积量的变化率恰好等于该点的函数值。</p>
+  </div>
+  <div><strong>变化率的累积</strong>
+   $ \int_a^b F'(x)\,\mathrm dx=F(b)-F(a)$
+   <p>把每一点的变化率沿区间累积，就得到函数的净变化。</p>
+  </div>
+ </div>
 </section>
 <section id="ov-questions">
  <h2><i>02</i><span>研究内容</span></h2>
- <table><thead><tr><th>研究对象</th><th>研究问题</th></tr></thead><tbody>
- <tr><th><a href="#chapter1">实数</a></th><td>实数的有序性与完备性</td></tr>
- <tr><th>函数与数列</th><td>函数的性质、数列的性质</td></tr>
- <tr><th><a href="#chapter1">极限</a></th><td>极限的定义、存在准则与运算法则</td></tr>
- <tr><th><a href="#formula1">连续</a></th><td>函数在一点的连续性与区间上的连续性</td></tr>
- <tr><th><a href="#formula2">导数</a></th><td>变化率、可导性与求导法则</td></tr>
- <tr><th><a href="#chapter3">微分</a></th><td>函数的局部线性近似与误差</td></tr>
- <tr><th><a href="#formula3">不定积分</a></th><td>原函数的存在性、通式与求法</td></tr>
- <tr><th><a href="#formula4">定积分</a></th><td>黎曼和、可积性与积分的计算</td></tr>
- <tr><th><a href="#formula5">基本定理</a></th><td>求导与积分的互逆关系</td></tr>
+ <table><thead><tr><th>研究对象</th><th>核心问题</th></tr></thead><tbody>
+ <tr><th><a href="#chapter1">实数</a></th><td>为什么单调有界的数列一定有极限？实数的完备性起了什么作用？</td></tr>
+ <tr><th>映射、函数、数列</th><td>怎样用映射描述对应关系？函数和数列有哪些共同的性质？</td></tr>
+ <tr><th><a href="#chapter1">极限</a></th><td>怎样把“无限接近”写成可以验证的条件？</td></tr>
+ <tr><th><a href="#formula1">连续</a></th><td>自变量的变化足够小时，函数值的变化能否任意小？</td></tr>
+ <tr><th><a href="#formula2">导数</a></th><td>怎样从平均变化率得到瞬时变化率？如何计算？</td></tr>
+ <tr><th><a href="#chapter3">微分</a></th><td>何时能用线性函数近似函数的增量？可微与可导有什么关系？</td></tr>
+ <tr><th><a href="#formula3">原函数与不定积分</a></th><td>已知变化率，怎样找出所有原函数？</td></tr>
+ <tr><th><a href="#formula4">定积分</a></th><td>怎样用有限次求和逼近累积量，并确定它的精确值？</td></tr>
+ <tr><th><a href="#formula5">微积分基本定理</a></th><td>为什么求导与积分可以互相还原？为什么还需要一个初值？</td></tr>
  </tbody></table>
  <h3>三种极限，同一个要求</h3>
  <p>要说明极限是 $A$，先让别人任意指定误差 $\varepsilon>0$。我们要找出相应的 $N$、$X$ 或 $\delta$，使满足中栏条件的所有输入都符合右栏的误差要求。</p>
@@ -45,16 +112,23 @@
 </section>
 <section id="ov-results">
  <h2><i>03</i><span>研究结果<small>（几个重要定理）</small></span></h2>
+ <h3>怎样从局部认识整体？</h3>
  <div class="ov-list">
-  <a href="#closedInterval"><canvas data-ov="extreme" role="img" aria-label="曲线取到上下界，经过中间各个高度"></canvas><div><strong>闭区间上连续函数的性质 @arrow-up-right@</strong><p>函数在闭区间上连续，就一定能取到最大值和最小值。两者之间的每一个值也都能取到。</p></div></a>
-  <a href="#chapter4"><canvas data-ov="mvt" role="img" aria-label="弦与一条切线平行"></canvas><div><strong>拉格朗日中值定理 @arrow-up-right@</strong><p>若函数在闭区间上连续、在区间内部可导，至少有一点的瞬时变化率等于整段的平均变化率。图上，这一点的切线与弦平行。</p></div></a>
-  <a href="#chapter7"><canvas data-ov="avg" role="img" aria-label="水平线两边的面积盈亏相抵"></canvas><div><strong>积分中值定理 @arrow-up-right@</strong><p>把曲线高出水平线的部分填到低于水平线的地方，恰好填平时，水平线的高度就是平均值。连续性保证曲线能达到这个高度。</p></div></a>
-  <a href="#chapter8"><canvas data-ov="ftc" role="img" aria-label="新添的窄条面积除以宽度近似于当前高度"></canvas><div><strong>微积分基本定理 @arrow-up-right@</strong><p>当积分上限移动时，新增面积除以新增宽度，得到这一段的平均高度。对连续函数，宽度趋于零时，平均高度趋于该点的函数值。</p></div></a>
-  <a href="#chapter3"><canvas data-ov="chain" role="img" aria-label="输入经过两次局部伸缩"></canvas><div><strong>链式法则 @arrow-up-right@</strong><p>若输入的微小变化经过第一步放大到 2 倍，第二步再放大到 3 倍，合起来就是 6 倍。复合函数的导数正是这样逐层相乘的。</p></div></a>
-  <a href="#rules"><canvas data-ov="sub" role="img" aria-label="平方映射把等长小段变为不等长小段"></canvas><div><strong>换元积分法 @arrow-up-right@</strong><p>把 $[0,1]$ 等分，平方后，各段宽度就不同了。换元 $u=x^2$ 时，$\mathrm du=2x\,\mathrm dx$ 正体现了这种伸缩。</p></div></a>
-  <a href="#rules"><canvas data-ov="parts" role="img" aria-label="曲线将单位正方形分为两块互补面积"></canvas><div><strong>分部积分法 @arrow-up-right@</strong><p>同一条曲线把正方形分成两块。一块竖着切，另一块横着切。两块合起来是整个正方形，用已知的一块就能算出另一块。代数上，这一步来自对乘积求导公式两边积分。</p></div></a>
-  <a href="#lhopital"><canvas data-ov="ratio" role="img" aria-label="两条曲线在零点附近分别接近斜率为二和一的直线"></canvas><div><strong>洛必达法则 @arrow-up-right@</strong><p>两个函数都趋于零时，它们的比值取决于谁趋近得更快。在法则适用的条件下，可以转而求两个导数之比的极限。</p></div></a>
-  <a href="#chapter5"><canvas data-ov="taylor" role="img" aria-label="正弦与三次泰勒多项式在零点附近贴合"></canvas><div><strong>泰勒公式 @arrow-up-right@</strong><p>先让多项式和原函数在一点有相同的值，再让一阶、二阶乃至更高阶导数依次相等。余项衡量近似的误差。</p></div></a>
+  <a href="#closedInterval"><canvas data-ov="extreme" role="img" aria-label="曲线取到上下界，经过中间各个高度"></canvas><div><strong>闭区间上连续函数的性质 @arrow-up-right@</strong><p>连续函数把闭区间映成闭区间。紧致性保证最大值和最小值都能取到，介值定理保证两者之间没有遗漏。</p></div></a>
+  <a href="#chapter4"><canvas data-ov="mvt" role="img" aria-label="弦与一条切线平行"></canvas><div><strong>拉格朗日中值定理 @arrow-up-right@</strong><p>若函数在闭区间上连续、在区间内部可导，整段的平均变化率就等于某一点的导数。几何上，至少有一条切线平行于连接两端的弦。</p></div></a>
+  <a href="#chapter7"><canvas data-ov="avg" role="img" aria-label="水平线两边的面积盈亏相抵"></canvas><div><strong>积分中值定理 @arrow-up-right@</strong><p>连续函数在区间上的平均值，必是它在某一点的函数值。图中水平线上方多出的面积，恰好填满下方缺少的面积。</p></div></a>
+  <a href="#chapter8"><canvas data-ov="ftc" role="img" aria-label="新添的窄条面积除以宽度近似于当前高度"></canvas><div><strong>微积分基本定理 @arrow-up-right@</strong><p>对连续函数，累积量对上限的导数等于该处的函数值。反过来，只要找到一个原函数，取它在两端的值之差，就能算出整个区间上的积分。</p></div></a>
+ </div>
+ <h3>怎样从变化率判断局部行为？</h3>
+ <div class="ov-list">
+  <a href="#lhopital"><canvas data-ov="ratio" role="img" aria-label="两条曲线在零点附近分别接近斜率为二和一的直线"></canvas><div><strong>洛必达法则 @arrow-up-right@</strong><p>对 $\frac00$ 或 $\frac{\infty}{\infty}$ 型极限，在满足定理条件时，若分子、分母的导数之比有极限，就能由它确定原比值的极限。</p></div></a>
+  <a href="#chapter5"><canvas data-ov="taylor" role="img" aria-label="正弦与三次泰勒多项式在零点附近贴合"></canvas><div><strong>泰勒公式 @arrow-up-right@</strong><p>让多项式在一点与函数同值，再让各阶导数逐一吻合，就能逐阶刻画函数在这一点附近的变化。余项说明近似有多准。</p></div></a>
+ </div>
+ <h3>求导法则怎样变成积分方法？</h3>
+ <div class="ov-list">
+  <a href="#chapter3"><canvas data-ov="chain" role="img" aria-label="输入经过两次局部伸缩"></canvas><div><strong>链式法则 @arrow-up-right@</strong><p>复合函数的变化率是各层变化率的乘积。外层的导数要在内层函数给出的值处计算。</p></div></a>
+  <a href="#rules"><canvas data-ov="sub" role="img" aria-label="平方映射把等长小段变为不等长小段"></canvas><div><strong>换元积分法 @arrow-up-right@</strong><p>把链式法则倒过来用。令 $u=g(x)$，就把 $f(g(x))g'(x)\,\mathrm dx$ 写成 $f(u)\,\mathrm du$。其中 $g'(x)$ 描述局部的伸缩和方向。</p></div></a>
+  <a href="#rules"><canvas data-ov="parts" role="img" aria-label="曲线将单位正方形分为两块互补面积"></canvas><div><strong>分部积分法 @arrow-up-right@</strong><p>由 $\mathrm d(uv)=u\,\mathrm dv+v\,\mathrm du$，可把一个因子上的求导转移到另一个因子上。若换来的积分更容易计算，这一步就有用。</p></div></a>
  </div>
 </section>
 <section id="ov-method">
@@ -64,11 +138,16 @@
  $ \Phi(x)=\int_a^x f(t)\,\mathrm dt\quad\Longrightarrow\quad\Phi'(x)=f(x)$
  <p>这就找到了 $f$ 的一个原函数。任取另一个原函数 $F$，它与 $\Phi$ 只差一个常数。由 $\Phi(a)=0$ 得 $\Phi(x)=F(x)-F(a)$。令 $x=b$，便得到牛顿–莱布尼茨公式。</p>
  $ \int_a^b f(x)\,\mathrm dx=F(b)-F(a)$
- <h3>把两个中值定理放在一起</h3>
- <p>设 $F$ 在 $[a,b]$ 上连续可导，$a<b$。由微积分基本定理和积分中值定理，存在 $\xi\in(a,b)$，使得</p>
- $ \frac{F(b)-F(a)}{b-a}=\frac{1}{b-a}\int_a^b F'(x)\,\mathrm dx=F'(\xi)$
- <p>函数的平均变化率，恰好等于它的导数的平均值。在这里，对导数应用积分中值定理，就得到了原函数的拉格朗日中值定理。</p>
- <table><thead><tr><th>数学思想</th><th>数学思维方式</th></tr></thead><tbody>
+ <h3>两个中值定理中的同一个思想</h3>
+ <p>设 $a<b$。对闭区间上连续、开区间内可导的函数，拉格朗日中值定理给出某个 $\xi\in(a,b)$，使得</p>
+ $ \frac{f(b)-f(a)}{b-a}=f'(\xi).$
+ <p>左边是整段的平均变化率。若只要求 $f$ 在闭区间上连续，积分中值定理给出某个 $\eta\in(a,b)$，使得</p>
+ $ \frac{1}{b-a}\int_a^b f(x)\,\mathrm dx=f(\eta).$
+ <p>这里的平均是函数值的平均。两条定理说的是同一件事，<strong>整体的平均水平，可以在某一点实现。</strong></p>
+ <p>若 $f'$ 也在闭区间上连续，把第二条定理用在 $f'$ 上，再用微积分基本定理，就得到了第一条的结论。</p>
+ $ \frac{1}{b-a}\int_a^b f'(x)\,\mathrm dx=\frac{f(b)-f(a)}{b-a}$
+ <h3>贯穿微积分的数学思想</h3>
+ <table><thead><tr><th>数学思想</th><th>在微积分中的体现</th></tr></thead><tbody>
  <tr><th>离散与连续</th><td>把相邻两项的差逐个相加，中间项抵消，只剩首尾。在每个小区间用中值定理把差写成导数乘以段长，这些项的和就成了黎曼和。</td></tr>
  <tr><th>局部与整体</th><td>若区间内处处导数为正，由中值定理，任意两点间的割线斜率都为正。因此函数严格递增。</td></tr>
  <tr><th>有限与无限</th><td>用有限个矩形估计面积。当上下界的差能任意小时，面积就确定了。</td></tr>
@@ -76,6 +155,7 @@
  <tr><th>正向与逆向</th><td>从复合函数求导得到换元法，从乘积求导得到分部积分法。</td></tr>
  <tr><th>代数与几何</th><td>要找平行于弦的切线，先减去弦所在的直线。两端等高，就能用罗尔定理。</td></tr>
  <tr><th>特殊与一般</th><td>对二次函数，切线与弦平行的地方恰好在区间中点。换成一般光滑函数，这个点仍存在，却未必在正中。</td></tr>
+ <tr><th>一元与多元</th><td>一元函数的微分用一个数乘以增量。自变量变成向量后，同样的问题引出了线性映射。</td></tr>
  <tr><th>存在与构造</th><td>连续函数在两端取值异号，区间内一定有零点。若中点还不是零点，就留下两端异号的那一半，继续二分。</td></tr>
  </tbody></table>
 </section>
@@ -104,13 +184,14 @@
 </section>
 <section id="ov-next">
  <h2><i>07</i><span>一元微积分的后续发展</span></h2>
- <p>学过一元微积分，再把熟悉的问题改一点。把一条路换成一片山坡，把一个数换成一个函数，原来的方法还管用吗？</p>
- <table><thead><tr><th>方向</th><th>从哪里出发</th></tr></thead><tbody>
- <tr><th>多元微积分</th><td>一条山路有坡度。站在山坡上，往哪个方向走，上升最快？</td></tr>
- <tr><th>弱导数</th><td>曲线在尖角处没有切线。能否借用分部积分，把求导转到另一个光滑函数上？</td></tr>
- <tr><th>测度与积分</th><td>有理数在数轴上处处稠密，却能用总长度任意小的区间盖住。怎样衡量这类集合的大小？</td></tr>
- <tr><th>泛函分析</th><td>把整个函数看作空间里的一个点。两个函数之间的距离怎样定义？</td></tr>
- <tr><th>随机分析</th><td>布朗运动的轨迹几乎必然处处不可导。怎样沿这样的轨迹累积随机增量？</td></tr>
+ <h3>微积分能做什么？又有哪些问题尚未解决？</h3>
+ <p>微分让我们用线性函数研究局部变化，积分让我们从变化率恢复净变化。换了研究对象，原来的定义还能用吗？</p>
+ <table class="ov-horizons"><thead><tr><th>已有的方法</th><th>新的问题</th><th>进一步的发展</th></tr></thead><tbody>
+ <tr><th>一元求导</th><td>从一点出发，不同方向上的变化率怎样统一描述？</td><td>多元微积分</td></tr>
+ <tr><th>逐点求导</th><td>函数有尖角时，怎样借助分部积分来定义导数？</td><td>弱导数与广义函数</td></tr>
+ <tr><th>黎曼积分</th><td>有理数处处稠密，总长度却为零。能否利用集合的大小来定义积分？</td><td>测度论与勒贝格积分</td></tr>
+ <tr><th>有限维空间中的极限</th><td>把整个函数看作一个点，怎样衡量两个函数的距离？</td><td>泛函分析</td></tr>
+ <tr><th>确定性的变化</th><td>布朗运动的轨迹几乎必然处处不可导，怎样沿这样的轨迹积分？</td><td>概率论与随机分析</td></tr>
  </tbody></table>
 </section>
 <section id="ov-practice">
@@ -142,6 +223,47 @@
  $ \begin{aligned}L(xy)&=L(x)+\int_x^{xy}\frac{\mathrm dt}{t}\\[4pt]&=L(x)+\int_1^y\frac{\mathrm du}{u}\\[4pt]&=L(x)+L(y).\end{aligned}$
  <figure class="ov-log"><canvas data-ov="log" role="img" aria-label="双曲线下从一到二与从二到四的面积相等"></canvas><figcaption>在曲线 $y=1/t$ 下，从 1 到 2 和从 2 到 4 的面积相等。每一小段的宽度加倍，对应的高度恰好减半。</figcaption></figure>
  <p>这就是<strong>自然对数</strong> $L(x)=\ln x$。在这把尺子上，乘以 2 就是向右移动 $\ln 2$，无论从哪里出发。刻度相加，刻度所对应的两个数就相乘。</p>
+</section>
+<section id="ov-learn">
+ <h2><i>10</i><span>书本上，作者如何带我们去学习一个数学概念？</span></h2>
+ <p>读到一个定义，先把它遮住。只看前面的问题，你会怎样定义这个概念？</p>
+ <p>以导数为例。用位移除以时间间隔，可以算出平均速度。可是，要问某一刻的速度，直接让时间间隔等于零，除法就失去了意义。怎么办？</p>
+ <ol class="discovery">
+  <li><h3>从问题到定义</h3>
+   <p>先取一段非零的时间，算出平均速度，再让这段时间趋于零。若平均速度趋于一个确定的有限值，就用这个极限定义瞬时速度。</p>
+   <p>把时间换成自变量，把位置换成函数值，就得到导数的定义。只要下面的极限存在且有限，函数就在这一点可导。</p>
+   $ f'(x_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$
+  </li>
+  <li><h3>让例子检验定义中的条件</h3>
+   <p>对 $f(x)=x^2$，从定义直接计算，得到</p>
+   $ \frac{(x_0+\Delta x)^2-x_0^2}{\Delta x}=2x_0+\Delta x.$
+   <p>从两侧趋近，结果都是 $2x_0$。换成 $f(x)=|x|$，在原点，左导数为 $-1$，右导数为 $1$。函数连续，导数却不存在。</p>
+   <p>这也给出了一个判定准则。<strong>在区间内点，可导当且仅当左右导数都存在、有限且相等。</strong></p>
+  </li>
+  <li><h3>从基本例子到一般法则</h3>
+   <p>算出 $x^2$ 和 $\sin x$ 的导数后，怎样求 $\sin(x^2)$ 的导数？先看平方怎样改变输入，再看正弦怎样改变结果。链式法则把这两步接起来。</p>
+   $ \frac{\mathrm d}{\mathrm dx}\sin(x^2)=\cos(x^2)\cdot 2x$
+   <p>掌握基本函数的导数，再看函数怎样由和、积、商与复合构成，就能处理一整类新函数。</p>
+  </li>
+  <li><h3>从一点的性质到区间上的定理</h3>
+   <p>导数只看一点附近。如果区间内处处有 $f'(x)>0$，为什么整个函数严格递增？</p>
+   <p>在区间内任取 $x_1<x_2$。拉格朗日中值定理给出两点之间的某个 $\xi$，使得</p>
+   $ f(x_2)-f(x_1)=f'(\xi)(x_2-x_1)>0.$
+   <p>两点可以任取，结论便适用于整个区间。这里起关键作用的是中值定理，它把局部的变化率与任意两点的函数值之差联系起来。</p>
+  </li>
+  <li><h3>沿着误差提出新问题</h3>
+   <p>回看 $x^2$ 的差商。把等式乘回 $\Delta x$，就看见了切线近似漏掉的那一项。</p>
+   $ \Delta y=2x_0\,\Delta x+(\Delta x)^2$
+   <p>对一般函数，能不能用二阶导数补上二次项？再多知道几阶导数，又能多确定几项？这就走到了泰勒公式。</p>
+   <p><strong>如果知道一个函数在一点的所有阶导数，就一定能还原它在附近的值吗？</strong></p>
+   <details>
+    <summary>一个光滑函数的反例 @chevron-down@</summary>
+    $ f(x)=\begin{cases}\mathrm e^{-1/x^2},&x\ne0,\\0,&x=0.\end{cases}$
+    <p>在零点以外，每次求导，结果都是 $\mathrm e^{-1/x^2}$ 乘以关于 $1/x$ 的多项式。当 $x\to0$ 时，指数因子比任何正整数次幂 $|x|^n$ 都更快趋于零。</p>
+    <p>所以每次在原点用差商求下一阶导数，即使再除以 $x$，极限仍为零。它在原点的各阶导数都与零函数相同，却在原点以外处处为正。要用泰勒级数还原函数，还得证明余项随阶数增加而趋于零。</p>
+   </details>
+  </li>
+ </ol>
  <a class="jump" href="#formulas">走进五个模块 @arrow-up-right@</a>
 </section>
  </div>
