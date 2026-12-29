@@ -16,6 +16,8 @@ const overview = fs.readFileSync('overview.tpl','utf8')
 const map=overview.match(/<figure class="course-map"[^>]*>([\s\S]*?)<\/figure>/)[1]
 assert(overview.indexOf(map)<overview.indexOf('class="ov-quote"'))
 assert.equal((map.match(/class="map-side"/g)||[]).length,2)
+assert.equal((map.match(/class="map-mark map-point"/g)||[]).length,2)
+assert.equal((map.match(/<a href=|<a class="map-title" href=/g)||[]).length,15)
 for(const topic of ['实数体系','映射、函数、数列','极限','连续','一元微分学','一元积分学','微积分基本定理'])assert(map.includes(topic))
 assert.equal((overview.match(/<section\b/g)||[]).length,10)
 assert(!/ov-core|ov-motion|求位移/.test(overview))

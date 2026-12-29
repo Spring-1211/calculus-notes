@@ -19,51 +19,79 @@
 #overview i{font:italic 17px Georgia;color:var(--accent)}
 .ov-book{min-width:0}
 .course-map{
- --stem:18px;--fork:34px;--wire:color-mix(in srgb,var(--blue) 50%,var(--line));
- text-align:center;font-size:17px;line-height:1.55;
- padding:0 0 36px;margin:0 0 36px;border-bottom:1px solid var(--line)
+ --map-rule:color-mix(in srgb,var(--blue) 28%,var(--line));
+ text-align:center;line-height:1.5;
+ margin:0 0 40px;padding-bottom:40px;border-bottom:1px solid var(--line)
 }
-.course-map a{display:inline-block}
+.ov-book .course-map a{display:inline-block;color:inherit;padding-block:3px}
 .course-map a:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
-.map-spine{display:flex;flex-direction:column;align-items:center}
-.map-spine a::after{
- content:"";display:block;width:1px;height:var(--stem);background:var(--wire);margin:4px auto
+.ov-book .course-map a:hover{color:var(--blue)}
+.map-heading,.course-map .map-title{
+ font:600 23px/1.4 "Songti SC","Songti TC","Noto Serif CJK SC",serif
 }
-.map-spine b,.course-map .map-title{
- font:600 23px/1.45 "Songti SC","Songti TC","Noto Serif CJK SC",serif;color:var(--blue)
+.map-heading{font-size:34px}
+.map-foundation,.map-topics>div{display:flex;align-items:center;justify-content:center}
+.map-foundation{font-size:16px;color:var(--soft);margin:10px auto 0}
+.map-foundation a+a::before,.map-topics a+a::before{
+ content:"";display:inline-block;background:var(--axis);width:3px;height:3px;border-radius:50%;
+ margin:0 17px;vertical-align:.3em
 }
-.map-spine b{font-size:28px;color:var(--ink)}
-.map-branches,.map-split{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative
+.map-branches{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ max-width:716px;margin:24px auto 20px;position:relative;padding-block:30px
 }
-.map-branches{max-width:670px;margin:6px auto;padding-block:var(--fork)}
-.map-side{display:flex;flex-direction:column;align-items:center}
-.map-side>span:nth-child(2){color:var(--accent);margin-top:3px;font-size:16px}
-.map-side svg{width:62%;max-width:170px;height:auto;display:block;margin-top:9px;fill:none;stroke:var(--blue);stroke-width:2.6}
-.map-side .map-axis{stroke:var(--axis);stroke-width:1.1}
-.map-side .map-tangent{stroke:var(--warm);stroke-width:2}
-.map-side circle{fill:var(--warm);stroke:var(--paper);stroke-width:1.5}
-.map-side .map-area{fill:var(--blue);fill-opacity:.14;stroke:var(--blue);stroke-width:1.1}
-.map-split{width:88%;max-width:260px;margin:9px 0 6px;padding-top:26px;font-weight:600}
-/* The connector ends sit on the two child axes at 25% and 75%. */
-.map-branches::before,.map-branches::after,.map-split::before{
- content:"";position:absolute;inset:0 25% auto;height:var(--fork);
- background:linear-gradient(var(--wire),var(--wire)) center top/1px 50% no-repeat,
-  linear-gradient(var(--wire),var(--wire)) center/100% 1px no-repeat,
-  linear-gradient(var(--wire),var(--wire)) left bottom/1px 50% no-repeat,
-  linear-gradient(var(--wire),var(--wire)) right bottom/1px 50% no-repeat
+.map-branches::before,.map-branches::after{
+ content:"";position:absolute;inset:0 25% auto;height:16px;
+ border:1px solid var(--map-rule);border-bottom:none;border-radius:9px 9px 0 0
 }
 .map-branches::after{top:auto;bottom:0;transform:rotate(180deg)}
-.map-split::before{height:20px}
-.map-topics{display:flex;justify-content:center;align-items:center;color:var(--soft);font-size:15px}
-.map-topics a+a::before{content:"·";padding-inline:7px;color:var(--axis)}
-.course-map figcaption{margin-top:8px;text-wrap:balance}
-.ov-book .course-map a{color:inherit}
-.ov-book .course-map .map-title,.ov-book .course-map a:hover{color:var(--blue)}
-@media(max-width:600px) and (max-height:680px){
- .ov-book .course-map{--stem:7px;--fork:18px;margin-top:-10px}
- .map-spine a::after{margin:2px auto}
- .map-side svg{max-width:105px;margin-top:5px}
+.map-side{min-width:0}
+.ov-book .course-map .map-title{color:var(--blue)}
+.map-idea{color:var(--soft);font-size:16px;margin-top:2px}
+.map-side svg{display:block;width:83%;max-width:246px;height:auto;margin:16px auto;fill:none;stroke:var(--blue);stroke-width:2.7}
+.map-side .map-axis{stroke:var(--axis);stroke-width:1.05}
+.map-side .map-tangent{stroke:var(--warm);stroke-width:2.1}
+.map-side .map-guide{stroke:var(--warm);stroke-width:1.25;stroke-dasharray:4 4}
+.map-side .map-limit{stroke:var(--axis);stroke-width:1.05;stroke-dasharray:3 4}
+.map-side circle{fill:var(--warm);stroke:var(--paper);stroke-width:1.7}
+.map-side .map-area{fill:var(--blue);fill-opacity:.17;stroke:none}
+.map-side .map-bound{stroke-width:1.4}
+.map-side text{font:italic 20px KaTeX_Main,serif;fill:var(--blue);stroke:none}
+.map-side .map-mark{text-anchor:middle;fill:var(--soft);font-size:17px}
+.map-side .map-point{fill:var(--warm)}
+.map-side tspan{font-style:normal}
+.map-topics>div:first-child{font-weight:600;font-size:18px}
+.map-topics>div+div{color:var(--soft);font-size:16px;margin-top:3px}
+.map-topics a+a::before{margin-inline:10px}
+.ov-book .map-theorem .katex-display{margin:10px 0;font-size:1.06em}
+.map-theorem figcaption{text-wrap:balance}
+@media(max-width:600px){
+ .course-map{margin-bottom:30px;padding-bottom:28px}
+ .map-heading{font-size:28px}
+ .map-foundation{font-size:14px;margin-top:6px}
+ .map-foundation a+a::before{margin-inline:10px}
+ .map-branches{margin:16px auto 14px;padding-block:20px}
+ .map-branches::before,.map-branches::after{height:11px}
+ .course-map .map-title{font-size:20px}
+ .map-idea{font-size:14px;margin-top:0}
+ .map-side svg{width:88%;margin:12px auto}
+ .map-topics>div:first-child{font-size:16px}
+ .map-topics>div+div{font-size:14px;margin-top:0}
+ .map-topics a+a::before{margin-inline:6px}
+ .ov-book .map-theorem .katex-display{margin:7px 0;font-size:.98em}
+}
+@media(max-width:359px){
+ .ov-book .map-theorem .katex-display{font-size:.87em}
+ .map-foundation a+a::before{margin-inline:6px}
+ .map-topics>div+div{font-size:13px}
+ .map-topics a+a::before{margin-inline:4px}
+}
+@media(max-width:480px) and (max-height:660px){
+ .ov-toc:has(button[aria-expanded=false]){margin-bottom:14px}
+ .map-heading{font-size:25px}
+ .map-branches{margin-block:12px;padding-block:16px}
+ .map-side svg{margin-block:9px;max-width:160px}
+ .ov-book .map-theorem .katex-display{padding-block:3px;margin:4px 0 12px}
 }
 .core-ideas>div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:0 12px;padding:22px 0;border-top:1px solid var(--line)}
 .core-ideas h4{margin:0;font-size:18px;line-height:1.85;color:var(--blue)}
@@ -78,20 +106,6 @@
  .core-unity{grid-template-columns:1fr;padding-inline:14px}
  .core-unity>div{padding:0}
  .core-unity>div+div{border:0;border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
-}
-@media(max-width:600px){
- .course-map{--stem:11px;--fork:24px;font-size:15px;margin-bottom:26px;padding-bottom:24px}
- .map-spine b{font-size:23px}
- .course-map .map-title{font-size:19px}
- .map-side>span:nth-child(2){font-size:14px}
- .map-split{width:100%;padding-top:22px;margin:6px 0}
- .map-split::before{height:16px}
- .map-topics{font-size:14px}
- .map-topics a+a::before{padding-inline:4px}
-}
-@media(max-width:359px){
- .map-topics{font-size:13px}
- .map-split{font-size:14px}
 }
 .ov-quote{margin:0 0 32px;padding-bottom:22px;border-bottom:1px solid var(--line);font:500 19px/1.9 "Songti SC","Noto Serif CJK SC",serif;text-wrap:pretty}
 .ov-quote cite{display:block;text-align:right;margin-top:6px;color:var(--blue);font:italic 17px Georgia,serif}

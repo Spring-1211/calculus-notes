@@ -637,51 +637,79 @@ body:has(#feedback[open]){overflow:hidden}
 #overview i{font:italic 17px Georgia;color:var(--accent)}
 .ov-book{min-width:0}
 .course-map{
- --stem:18px;--fork:34px;--wire:color-mix(in srgb,var(--blue) 50%,var(--line));
- text-align:center;font-size:17px;line-height:1.55;
- padding:0 0 36px;margin:0 0 36px;border-bottom:1px solid var(--line)
+ --map-rule:color-mix(in srgb,var(--blue) 28%,var(--line));
+ text-align:center;line-height:1.5;
+ margin:0 0 40px;padding-bottom:40px;border-bottom:1px solid var(--line)
 }
-.course-map a{display:inline-block}
+.ov-book .course-map a{display:inline-block;color:inherit;padding-block:3px}
 .course-map a:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
-.map-spine{display:flex;flex-direction:column;align-items:center}
-.map-spine a::after{
- content:"";display:block;width:1px;height:var(--stem);background:var(--wire);margin:4px auto
+.ov-book .course-map a:hover{color:var(--blue)}
+.map-heading,.course-map .map-title{
+ font:600 23px/1.4 "Songti SC","Songti TC","Noto Serif CJK SC",serif
 }
-.map-spine b,.course-map .map-title{
- font:600 23px/1.45 "Songti SC","Songti TC","Noto Serif CJK SC",serif;color:var(--blue)
+.map-heading{font-size:34px}
+.map-foundation,.map-topics>div{display:flex;align-items:center;justify-content:center}
+.map-foundation{font-size:16px;color:var(--soft);margin:10px auto 0}
+.map-foundation a+a::before,.map-topics a+a::before{
+ content:"";display:inline-block;background:var(--axis);width:3px;height:3px;border-radius:50%;
+ margin:0 17px;vertical-align:.3em
 }
-.map-spine b{font-size:28px;color:var(--ink)}
-.map-branches,.map-split{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative
+.map-branches{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ max-width:716px;margin:24px auto 20px;position:relative;padding-block:30px
 }
-.map-branches{max-width:670px;margin:6px auto;padding-block:var(--fork)}
-.map-side{display:flex;flex-direction:column;align-items:center}
-.map-side>span:nth-child(2){color:var(--accent);margin-top:3px;font-size:16px}
-.map-side svg{width:62%;max-width:170px;height:auto;display:block;margin-top:9px;fill:none;stroke:var(--blue);stroke-width:2.6}
-.map-side .map-axis{stroke:var(--axis);stroke-width:1.1}
-.map-side .map-tangent{stroke:var(--warm);stroke-width:2}
-.map-side circle{fill:var(--warm);stroke:var(--paper);stroke-width:1.5}
-.map-side .map-area{fill:var(--blue);fill-opacity:.14;stroke:var(--blue);stroke-width:1.1}
-.map-split{width:88%;max-width:260px;margin:9px 0 6px;padding-top:26px;font-weight:600}
-/* The connector ends sit on the two child axes at 25% and 75%. */
-.map-branches::before,.map-branches::after,.map-split::before{
- content:"";position:absolute;inset:0 25% auto;height:var(--fork);
- background:linear-gradient(var(--wire),var(--wire)) center top/1px 50% no-repeat,
-  linear-gradient(var(--wire),var(--wire)) center/100% 1px no-repeat,
-  linear-gradient(var(--wire),var(--wire)) left bottom/1px 50% no-repeat,
-  linear-gradient(var(--wire),var(--wire)) right bottom/1px 50% no-repeat
+.map-branches::before,.map-branches::after{
+ content:"";position:absolute;inset:0 25% auto;height:16px;
+ border:1px solid var(--map-rule);border-bottom:none;border-radius:9px 9px 0 0
 }
 .map-branches::after{top:auto;bottom:0;transform:rotate(180deg)}
-.map-split::before{height:20px}
-.map-topics{display:flex;justify-content:center;align-items:center;color:var(--soft);font-size:15px}
-.map-topics a+a::before{content:"·";padding-inline:7px;color:var(--axis)}
-.course-map figcaption{margin-top:8px;text-wrap:balance}
-.ov-book .course-map a{color:inherit}
-.ov-book .course-map .map-title,.ov-book .course-map a:hover{color:var(--blue)}
-@media(max-width:600px) and (max-height:680px){
- .ov-book .course-map{--stem:7px;--fork:18px;margin-top:-10px}
- .map-spine a::after{margin:2px auto}
- .map-side svg{max-width:105px;margin-top:5px}
+.map-side{min-width:0}
+.ov-book .course-map .map-title{color:var(--blue)}
+.map-idea{color:var(--soft);font-size:16px;margin-top:2px}
+.map-side svg{display:block;width:83%;max-width:246px;height:auto;margin:16px auto;fill:none;stroke:var(--blue);stroke-width:2.7}
+.map-side .map-axis{stroke:var(--axis);stroke-width:1.05}
+.map-side .map-tangent{stroke:var(--warm);stroke-width:2.1}
+.map-side .map-guide{stroke:var(--warm);stroke-width:1.25;stroke-dasharray:4 4}
+.map-side .map-limit{stroke:var(--axis);stroke-width:1.05;stroke-dasharray:3 4}
+.map-side circle{fill:var(--warm);stroke:var(--paper);stroke-width:1.7}
+.map-side .map-area{fill:var(--blue);fill-opacity:.17;stroke:none}
+.map-side .map-bound{stroke-width:1.4}
+.map-side text{font:italic 20px KaTeX_Main,serif;fill:var(--blue);stroke:none}
+.map-side .map-mark{text-anchor:middle;fill:var(--soft);font-size:17px}
+.map-side .map-point{fill:var(--warm)}
+.map-side tspan{font-style:normal}
+.map-topics>div:first-child{font-weight:600;font-size:18px}
+.map-topics>div+div{color:var(--soft);font-size:16px;margin-top:3px}
+.map-topics a+a::before{margin-inline:10px}
+.ov-book .map-theorem .katex-display{margin:10px 0;font-size:1.06em}
+.map-theorem figcaption{text-wrap:balance}
+@media(max-width:600px){
+ .course-map{margin-bottom:30px;padding-bottom:28px}
+ .map-heading{font-size:28px}
+ .map-foundation{font-size:14px;margin-top:6px}
+ .map-foundation a+a::before{margin-inline:10px}
+ .map-branches{margin:16px auto 14px;padding-block:20px}
+ .map-branches::before,.map-branches::after{height:11px}
+ .course-map .map-title{font-size:20px}
+ .map-idea{font-size:14px;margin-top:0}
+ .map-side svg{width:88%;margin:12px auto}
+ .map-topics>div:first-child{font-size:16px}
+ .map-topics>div+div{font-size:14px;margin-top:0}
+ .map-topics a+a::before{margin-inline:6px}
+ .ov-book .map-theorem .katex-display{margin:7px 0;font-size:.98em}
+}
+@media(max-width:359px){
+ .ov-book .map-theorem .katex-display{font-size:.87em}
+ .map-foundation a+a::before{margin-inline:6px}
+ .map-topics>div+div{font-size:13px}
+ .map-topics a+a::before{margin-inline:4px}
+}
+@media(max-width:480px) and (max-height:660px){
+ .ov-toc:has(button[aria-expanded=false]){margin-bottom:14px}
+ .map-heading{font-size:25px}
+ .map-branches{margin-block:12px;padding-block:16px}
+ .map-side svg{margin-block:9px;max-width:160px}
+ .ov-book .map-theorem .katex-display{padding-block:3px;margin:4px 0 12px}
 }
 .core-ideas>div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:0 12px;padding:22px 0;border-top:1px solid var(--line)}
 .core-ideas h4{margin:0;font-size:18px;line-height:1.85;color:var(--blue)}
@@ -696,20 +724,6 @@ body:has(#feedback[open]){overflow:hidden}
  .core-unity{grid-template-columns:1fr;padding-inline:14px}
  .core-unity>div{padding:0}
  .core-unity>div+div{border:0;border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
-}
-@media(max-width:600px){
- .course-map{--stem:11px;--fork:24px;font-size:15px;margin-bottom:26px;padding-bottom:24px}
- .map-spine b{font-size:23px}
- .course-map .map-title{font-size:19px}
- .map-side>span:nth-child(2){font-size:14px}
- .map-split{width:100%;padding-top:22px;margin:6px 0}
- .map-split::before{height:16px}
- .map-topics{font-size:14px}
- .map-topics a+a::before{padding-inline:4px}
-}
-@media(max-width:359px){
- .map-topics{font-size:13px}
- .map-split{font-size:14px}
 }
 .ov-quote{margin:0 0 32px;padding-bottom:22px;border-bottom:1px solid var(--line);font:500 19px/1.9 "Songti SC","Noto Serif CJK SC",serif;text-wrap:pretty}
 .ov-quote cite{display:block;text-align:right;margin-top:6px;color:var(--blue);font:italic 17px Georgia,serif}
@@ -925,40 +939,61 @@ body:has(#feedback[open]){overflow:hidden}
  </aside>
  <div class="ov-book">
 <figure class="course-map" id="course-map" aria-label="一元微积分的学习脉络">
- <div class="map-spine">
+ <div class="map-heading" role="heading" aria-level="2">一元微积分</div>
+ <div class="map-foundation" role="group" aria-label="共同基础">
   <a href="#chapter1">实数体系</a>
   <a href="#ov-questions">映射、函数、数列</a>
   <a href="#chapter1">极限</a>
   <a href="#chapter2">连续</a>
-  <b>一元微积分</b>
  </div>
  <div class="map-branches">
+  <!-- t=(x-16)/174. The left curve rises by 12t+252t²−168t³; the right height is 0.72 times its derivative. -->
   <div class="map-side">
    <a class="map-title" href="#chapter3">一元微分学</a>
-   <span>局部的变化</span>
-   <svg viewBox="0 0 160 76" role="img" aria-label="曲线上一点的切线给出局部线性近似">
-    <path class="map-axis" d="M10 5V68H154"/>
-    <path d="M10 64Q80 64 150 8"/>
-    <path class="map-tangent" d="M47 66.64L150 17.2"/>
-    <circle cx="94" cy="43.84" r="3.8"/>
+   <div class="map-idea">局部的变化</div>
+   <svg viewBox="0 0 204 138" role="img" aria-label="原函数 F 在点 x₀ 处的切线斜率等于 f(x₀)">
+    <path class="map-axis" d="M16 6V114H198"/>
+    <path class="map-limit" d="M45 99.78V114M161 20.22V114"/>
+    <path class="map-guide" d="M103 60V114"/>
+    <path class="map-curve" d="M16 108C74 104 132 16 190 12"/>
+    <path class="map-tangent" d="M42.1 108.3L163.9 11.7"/>
+    <circle cx="103" cy="60" r="4.6"/>
+    <text x="28" y="26">F</text>
+    <text class="map-mark" x="45" y="131">a</text>
+    <text class="map-mark map-point" x="103" y="131">x<tspan dy="3" font-size="12">0</tspan></text>
+    <text class="map-mark" x="161" y="131">b</text>
    </svg>
-   <div class="map-split"><a href="#formula2">导数</a><a href="#chapter3">微分</a></div>
-   <div class="map-topics"><a href="#chapter4">中值定理</a><a href="#chapter5">泰勒展开</a></div>
+   <div class="map-topics">
+    <div><a href="#formula2">导数</a><a href="#chapter3">微分</a></div>
+    <div><a href="#chapter4">中值定理</a><a href="#chapter5">泰勒展开</a></div>
+   </div>
   </div>
   <div class="map-side">
    <a class="map-title" href="#chapter6">一元积分学</a>
-   <span>整体的累积</span>
-   <svg viewBox="0 0 160 76" role="img" aria-label="累积变化率，阴影面积对应函数的净变化">
-    <path class="map-axis" d="M10 5V68H154"/>
-    <path class="map-area" d="M38 68V56L136 14V68Z"/>
-    <path d="M10 68L150 8"/>
+   <div class="map-idea">整体的累积</div>
+   <svg viewBox="0 0 204 138" role="img" aria-label="导函数在 x₀ 处的高度是 f(x₀)，阴影面积等于 F(b) 减 F(a)">
+    <path class="map-area" d="M45 114V54.96Q103 -25.68 161 54.96V114Z"/>
+    <path class="map-bound" d="M45 114V54.96M161 114V54.96"/>
+    <path class="map-axis" d="M16 6V114H198"/>
+    <path class="map-curve" d="M16 105.36Q103 -76.08 190 105.36"/>
+    <path class="map-tangent" d="M103 14.64V114"/>
+    <circle cx="103" cy="14.64" r="4.6"/>
+    <text x="28" y="26">f</text>
+    <text class="map-mark" x="45" y="131">a</text>
+    <text class="map-mark map-point" x="103" y="131">x<tspan dy="3" font-size="12">0</tspan></text>
+    <text class="map-mark" x="161" y="131">b</text>
    </svg>
-   <div class="map-split"><a href="#formula3">不定积分</a><a href="#formula4">定积分</a></div>
-   <div class="map-topics"><a href="#chapter6">原函数</a><a href="#chapter7">积分中值定理</a></div>
+   <div class="map-topics">
+    <div><a href="#formula3">不定积分</a><a href="#formula4">定积分</a></div>
+    <div><a href="#chapter6">原函数</a><a href="#chapter7">积分中值定理</a></div>
+   </div>
   </div>
  </div>
- <a class="map-title" href="#chapter8">微积分基本定理</a>
- <figcaption>连线表示学习脉络。连续未必可导，有间断点的函数也可能黎曼可积。</figcaption>
+ <div class="map-theorem">
+  <a class="map-title" href="#chapter8">微积分基本定理</a>
+  <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>F</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>f</mi><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex"> F&#x27;=f\;\Longrightarrow\;\int_a^b f(x)\,\mathrm dx=F(b)-F(a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8019em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.511em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.599em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span>
+  <figcaption>在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 处，左图的切线斜率等于右图的高度。<br>从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>，左图的净变化等于右图的阴影面积。</figcaption>
+ </div>
 </figure>
 <section id="ov-start">
  <blockquote class="ov-quote">数学里面有很多有趣的研究对象，数学家研究这些对象、以及对象之间有哪些美妙的结构与性质。<cite>—— Spring</cite></blockquote>

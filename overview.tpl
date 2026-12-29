@@ -16,40 +16,61 @@
  </aside>
  <div class="ov-book">
 <figure class="course-map" id="course-map" aria-label="一元微积分的学习脉络">
- <div class="map-spine">
+ <div class="map-heading" role="heading" aria-level="2">一元微积分</div>
+ <div class="map-foundation" role="group" aria-label="共同基础">
   <a href="#chapter1">实数体系</a>
   <a href="#ov-questions">映射、函数、数列</a>
   <a href="#chapter1">极限</a>
   <a href="#chapter2">连续</a>
-  <b>一元微积分</b>
  </div>
  <div class="map-branches">
+  <!-- t=(x-16)/174. The left curve rises by 12t+252t²−168t³; the right height is 0.72 times its derivative. -->
   <div class="map-side">
    <a class="map-title" href="#chapter3">一元微分学</a>
-   <span>局部的变化</span>
-   <svg viewBox="0 0 160 76" role="img" aria-label="曲线上一点的切线给出局部线性近似">
-    <path class="map-axis" d="M10 5V68H154"/>
-    <path d="M10 64Q80 64 150 8"/>
-    <path class="map-tangent" d="M47 66.64L150 17.2"/>
-    <circle cx="94" cy="43.84" r="3.8"/>
+   <div class="map-idea">局部的变化</div>
+   <svg viewBox="0 0 204 138" role="img" aria-label="原函数 F 在点 x₀ 处的切线斜率等于 f(x₀)">
+    <path class="map-axis" d="M16 6V114H198"/>
+    <path class="map-limit" d="M45 99.78V114M161 20.22V114"/>
+    <path class="map-guide" d="M103 60V114"/>
+    <path class="map-curve" d="M16 108C74 104 132 16 190 12"/>
+    <path class="map-tangent" d="M42.1 108.3L163.9 11.7"/>
+    <circle cx="103" cy="60" r="4.6"/>
+    <text x="28" y="26">F</text>
+    <text class="map-mark" x="45" y="131">a</text>
+    <text class="map-mark map-point" x="103" y="131">x<tspan dy="3" font-size="12">0</tspan></text>
+    <text class="map-mark" x="161" y="131">b</text>
    </svg>
-   <div class="map-split"><a href="#formula2">导数</a><a href="#chapter3">微分</a></div>
-   <div class="map-topics"><a href="#chapter4">中值定理</a><a href="#chapter5">泰勒展开</a></div>
+   <div class="map-topics">
+    <div><a href="#formula2">导数</a><a href="#chapter3">微分</a></div>
+    <div><a href="#chapter4">中值定理</a><a href="#chapter5">泰勒展开</a></div>
+   </div>
   </div>
   <div class="map-side">
    <a class="map-title" href="#chapter6">一元积分学</a>
-   <span>整体的累积</span>
-   <svg viewBox="0 0 160 76" role="img" aria-label="累积变化率，阴影面积对应函数的净变化">
-    <path class="map-axis" d="M10 5V68H154"/>
-    <path class="map-area" d="M38 68V56L136 14V68Z"/>
-    <path d="M10 68L150 8"/>
+   <div class="map-idea">整体的累积</div>
+   <svg viewBox="0 0 204 138" role="img" aria-label="导函数在 x₀ 处的高度是 f(x₀)，阴影面积等于 F(b) 减 F(a)">
+    <path class="map-area" d="M45 114V54.96Q103 -25.68 161 54.96V114Z"/>
+    <path class="map-bound" d="M45 114V54.96M161 114V54.96"/>
+    <path class="map-axis" d="M16 6V114H198"/>
+    <path class="map-curve" d="M16 105.36Q103 -76.08 190 105.36"/>
+    <path class="map-tangent" d="M103 14.64V114"/>
+    <circle cx="103" cy="14.64" r="4.6"/>
+    <text x="28" y="26">f</text>
+    <text class="map-mark" x="45" y="131">a</text>
+    <text class="map-mark map-point" x="103" y="131">x<tspan dy="3" font-size="12">0</tspan></text>
+    <text class="map-mark" x="161" y="131">b</text>
    </svg>
-   <div class="map-split"><a href="#formula3">不定积分</a><a href="#formula4">定积分</a></div>
-   <div class="map-topics"><a href="#chapter6">原函数</a><a href="#chapter7">积分中值定理</a></div>
+   <div class="map-topics">
+    <div><a href="#formula3">不定积分</a><a href="#formula4">定积分</a></div>
+    <div><a href="#chapter6">原函数</a><a href="#chapter7">积分中值定理</a></div>
+   </div>
   </div>
  </div>
- <a class="map-title" href="#chapter8">微积分基本定理</a>
- <figcaption>连线表示学习脉络。连续未必可导，有间断点的函数也可能黎曼可积。</figcaption>
+ <div class="map-theorem">
+  <a class="map-title" href="#chapter8">微积分基本定理</a>
+  $ F'=f\;\Longrightarrow\;\int_a^b f(x)\,\mathrm dx=F(b)-F(a)$
+  <figcaption>在 $x_0$ 处，左图的切线斜率等于右图的高度。<br>从 $a$ 到 $b$，左图的净变化等于右图的阴影面积。</figcaption>
+ </div>
 </figure>
 <section id="ov-start">
  <blockquote class="ov-quote">数学里面有很多有趣的研究对象，数学家研究这些对象、以及对象之间有哪些美妙的结构与性质。<cite>—— Spring</cite></blockquote>
