@@ -1,5 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一元微积分 · 高等数学</title><style>/*css*/</style>
-<header><div class="wrap"><a class="brand" href="#top"><i>∫</i>一元微积分</a><nav><a href="#formulas">五个模块</a><a href="#ideas">基础知识</a><a href="#reference">常见公式</a></nav><button id="theme" title="切换明暗主题" aria-label="切换明暗主题">@moon@@sun@</button></div></header>
+<header><div class="wrap"><a class="brand" href="#top" aria-label="一元微积分"><i>∫</i><span>一元微积分</span></a><nav><a href="#formulas">五个模块</a><a href="#ideas">基础知识</a><a href="#reference">常见公式</a></nav>
+<div class="reading-tools">
+<button type="button" id="theme" title="切换明暗主题" aria-label="切换明暗主题">@moon@@sun@</button>
+<button type="button" id="fullscreen" title="全屏阅读" aria-label="全屏阅读" aria-pressed="false">@maximize@@minimize@</button>
+</div></div></header>
 <main class="wrap" id="top">
 <div id="formulas">
 <section id="formula1" class="workspace">

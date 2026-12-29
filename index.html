@@ -24,8 +24,15 @@ nav .active{color:var(--blue);border-color:currentColor}
  html{scroll-behavior:smooth}
  nav a{transition:color .16s,border-color .16s}
 }
-#theme,.reset{width:34px;height:34px;display:grid;place-items:center;color:var(--soft)}
-#theme{margin-left:20px}
+.reading-tools{display:flex;align-items:center;gap:2px;margin-left:12px}
+.reading-tools button,.reset{width:38px;height:40px;display:grid;place-items:center;color:var(--soft)}
+.reset{width:34px;height:34px}
+.reading-tools button{position:relative;border-radius:6px}
+.reading-tools button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.reading-tools button:active,.reading-tools #fullscreen[aria-pressed=true]{color:var(--blue);background:var(--sheet)}
+@media(hover:hover){.reading-tools button:hover{color:var(--blue);background:var(--sheet)}}
+#fullscreen[aria-pressed=false] svg+svg,#fullscreen[aria-pressed=true] svg:first-child{display:none}
+:root:fullscreen{background:var(--paper)}
 #theme svg+svg,.dark #theme svg:first-child{display:none}
 .dark #theme svg+svg{display:block}
 h1,h2,.brand,h3{font-family:"Songti SC","Songti TC","Noto Serif CJK SC",serif;margin:0;line-height:1.25}
@@ -98,7 +105,10 @@ article .katex-display>.katex{min-width:max-content}
 @media(max-width:860px){.workspace{grid-template-columns:100%;gap:24px;padding:28px 0}.wrap{max-width:680px}.math{min-height:94px;font-size:20px}figure canvas{height:255px}}
 @media(max-width:570px){
 header .wrap{height:56px}.brand{font-size:15px;gap:4px}header .brand i{font-size:30px;width:20px}
-nav{font-size:14px;gap:14px}#theme{margin-left:0;width:22px}
+nav{font-size:14px;gap:14px}
+.reading-tools{margin-left:0;gap:0}
+.reading-tools button{width:34px}
+.reading-tools svg{width:18px;height:18px}
 h1{font-size:32px;margin-top:7px}#kicker{font-size:14px}
 .math{font-size:17px;min-height:86px}.notes p{font-size:14px;line-height:1.85}
 .jump{margin-top:12px;font-size:14px}figure canvas{height:206px}
@@ -452,14 +462,40 @@ body:has(#feedback[open]){overflow:hidden}
  #reference .lookup .katex-display{font-size:.83em}
 }
 @media(max-width:350px){
- header .brand i{display:none}
  nav{gap:6px}
  #reference td{font-size:12px}
  #reference .lookup .katex-display{font-size:.75em}
 }
+#reference{scroll-margin-top:90px}
+@media(min-width:386px) and (max-width:404px){
+ header .wrap{gap:4px}
+ header nav{gap:9px}
+}
+@media(max-width:364px){
+ header .brand span{display:none}
+ header .brand i{width:26px}
+ header nav{gap:12px;font-size:13px}
+}
+@media(max-width:340px){header nav{gap:8px;font-size:12px}}
+/* Keep the reading controls accessible in views that deny fullscreen. */
+.focus-reading header nav{display:none}
+.focus-reading header .wrap{height:44px}
+.focus-reading #mobilebar{top:43px}
+.focus-reading .brand span{display:inline}
+@media(max-width:860px){
+ .focus-reading:has(#ideas:not([hidden])) header{height:0;border:0}
+ .focus-reading:has(#ideas:not([hidden])) header .wrap{justify-content:flex-end;pointer-events:none;height:48px}
+ .focus-reading:has(#ideas:not([hidden])) header .brand{display:none}
+ .focus-reading .reading-tools{pointer-events:auto}
+ .focus-reading #ideas{margin-top:0}
+ .focus-reading #mobilebar{top:0;padding-right:90px}
+ .focus-reading{scroll-padding-top:50px}
+}
 
 </style>
-<header><div class="wrap"><a class="brand" href="#top"><i>∫</i>一元微积分</a><nav><a href="#formulas">五个模块</a><a href="#ideas">基础知识</a><a href="#reference">常见公式</a></nav><button id="theme" title="切换明暗主题" aria-label="切换明暗主题"><!-- @license lucide-static v1.96.0 - ISC -->
+<header><div class="wrap"><a class="brand" href="#top" aria-label="一元微积分"><i>∫</i><span>一元微积分</span></a><nav><a href="#formulas">五个模块</a><a href="#ideas">基础知识</a><a href="#reference">常见公式</a></nav>
+<div class="reading-tools">
+<button type="button" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg
   class="lucide lucide-moon"
   xmlns="http://www.w3.org/2000/svg"
@@ -497,7 +533,45 @@ body:has(#feedback[open]){overflow:hidden}
   <path d="m6.34 17.66-1.41 1.41" />
   <path d="m19.07 4.93-1.41 1.41" />
 </svg>
-</button></div></header>
+</button>
+<button type="button" id="fullscreen" title="全屏阅读" aria-label="全屏阅读" aria-pressed="false"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-maximize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+</svg>
+<!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-minimize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+  <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+  <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+  <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+</svg>
+</button>
+</div></div></header>
 <main class="wrap" id="top">
 <div id="formulas">
 <section id="formula1" class="workspace">
@@ -1569,7 +1643,10 @@ function route(){
 }
 function go(id){
  if(drawer.open)drawer.close()
- if(location.hash==='#'+id)document.getElementById(id).scrollIntoView()
+ if(location.hash==='#'+id){
+  if(['formulas','ideas','reference'].includes(id))window.scrollTo({top:0})
+  else document.getElementById(id).scrollIntoView()
+ }
  else location.hash=id
 }
 
@@ -1617,6 +1694,48 @@ window.addEventListener('scroll',highlight,{passive:true})
 window.addEventListener('resize',highlight)
 window.addEventListener('hashchange',route)
 q('#theme').onclick=()=>document.documentElement.classList.toggle('dark')
+function initReadingMode(){
+ const root=document.documentElement,button=q('#fullscreen')
+ const enter=root.requestFullscreen||root.webkitRequestFullscreen
+ const leave=document.exitFullscreen||document.webkitExitFullscreen
+ const supported=enter&&leave&&(document.fullscreenEnabled??document.webkitFullscreenEnabled??true)
+ const active=()=>document.fullscreenElement||document.webkitFullscreenElement
+ const focused=()=>root.classList.contains('focus-reading')
+ function sync(){
+  const full=!!active()
+  if(full)root.classList.remove('focus-reading')
+  const label=full?'退出全屏':focused()?'退出专注阅读':supported?'全屏阅读':'专注阅读'
+  button.title=label
+  button.setAttribute('aria-label',label)
+  button.setAttribute('aria-pressed',String(full||focused()))
+ }
+ function focusMode(on){
+  root.classList.toggle('focus-reading',on)
+  sync()
+ }
+ button.onclick=async()=>{
+  if(focused())return focusMode(false)
+  if(!active()&&!supported)return focusMode(true)
+  const exiting=!!active()
+  try{
+   if(exiting)await leave.call(document)
+   else await enter.call(root)
+  }catch{
+   if(!exiting&&!active())focusMode(true)
+  }
+  sync()
+ }
+ for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,sync)
+ for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(name,()=>{
+  if(!active())focusMode(true)
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&focused()&&!q('dialog[open]'))focusMode(false)
+ })
+ window.addEventListener('pageshow',sync)
+ sync()
+}
+initReadingMode()
 route()
 all('.workspace').forEach(initFormula)
 document.fonts.ready.then(()=>{if(!methodPage.hidden)highlight()})

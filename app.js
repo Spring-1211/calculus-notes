@@ -192,7 +192,10 @@ function route(){
 }
 function go(id){
  if(drawer.open)drawer.close()
- if(location.hash==='#'+id)document.getElementById(id).scrollIntoView()
+ if(location.hash==='#'+id){
+  if(['formulas','ideas','reference'].includes(id))window.scrollTo({top:0})
+  else document.getElementById(id).scrollIntoView()
+ }
  else location.hash=id
 }
 
@@ -240,6 +243,48 @@ window.addEventListener('scroll',highlight,{passive:true})
 window.addEventListener('resize',highlight)
 window.addEventListener('hashchange',route)
 q('#theme').onclick=()=>document.documentElement.classList.toggle('dark')
+function initReadingMode(){
+ const root=document.documentElement,button=q('#fullscreen')
+ const enter=root.requestFullscreen||root.webkitRequestFullscreen
+ const leave=document.exitFullscreen||document.webkitExitFullscreen
+ const supported=enter&&leave&&(document.fullscreenEnabled??document.webkitFullscreenEnabled??true)
+ const active=()=>document.fullscreenElement||document.webkitFullscreenElement
+ const focused=()=>root.classList.contains('focus-reading')
+ function sync(){
+  const full=!!active()
+  if(full)root.classList.remove('focus-reading')
+  const label=full?'退出全屏':focused()?'退出专注阅读':supported?'全屏阅读':'专注阅读'
+  button.title=label
+  button.setAttribute('aria-label',label)
+  button.setAttribute('aria-pressed',String(full||focused()))
+ }
+ function focusMode(on){
+  root.classList.toggle('focus-reading',on)
+  sync()
+ }
+ button.onclick=async()=>{
+  if(focused())return focusMode(false)
+  if(!active()&&!supported)return focusMode(true)
+  const exiting=!!active()
+  try{
+   if(exiting)await leave.call(document)
+   else await enter.call(root)
+  }catch{
+   if(!exiting&&!active())focusMode(true)
+  }
+  sync()
+ }
+ for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,sync)
+ for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(name,()=>{
+  if(!active())focusMode(true)
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&focused()&&!q('dialog[open]'))focusMode(false)
+ })
+ window.addEventListener('pageshow',sync)
+ sync()
+}
+initReadingMode()
 route()
 all('.workspace').forEach(initFormula)
 document.fonts.ready.then(()=>{if(!methodPage.hidden)highlight()})
