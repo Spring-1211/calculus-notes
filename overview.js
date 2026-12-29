@@ -23,42 +23,51 @@
   function samples(a,b,fn,n=140){return Array.from({length:n+1},(_,i)=>fn(a+(b-a)*i/n))}
   if(el.id==='ov-motion'){
    const end=q('#ov-end'), parts=q('#ov-n'), b=+end.value,n=+parts.value
-   const X=t=>28+(w-46)*t/3, step=(b-1)/n
-   const dx=b*b-1, err=(b-1)*step, fmt=x=>Number(x.toFixed(4))
+   const average=modes[1].getAttribute('aria-pressed')==='true'
+   const X=t=>26+(w-42)*t/3, step=(b-1)/n, dx=b*b-1, err=(b-1)*step
+   const fmt=x=>Number(x.toFixed(4))
    end.nextElementSibling.textContent=b.toFixed(2)+' 秒'
    parts.nextElementSibling.textContent=n+' 段'
+   parts.closest('label').hidden=average
    for(const top of [0,h/2]){
-    const Y=y=>top+h/2-28-y*(h/2-63)/(top?6:9)
-    const point=(x,y)=>[X(x),Y(y)]
-    const seg=(x,y,u,v,col=axis,width=1,dash=[])=>path([point(x,y),point(u,v)],col,width,dash)
+    const Y=y=>top+h/2-26-y*(h/2-61)/(top?6:9)
+    const pt=(x,y)=>[X(x),Y(y)]
+    const seg=(x,y,u,v,col=axis,width=1,dash=[])=>path([pt(x,y),pt(u,v)],col,width,dash)
+    const value=average?(b===1?(top?'瞬时速度 2':'切线斜率 2'):(top?'平均高度 ':'弦斜率 ')+fmt(1+b)):(top?'面积 ':'高度差 ')+fmt(dx)
     text(4,top+16,top?'速度（米／秒）':'位置（米）',soft,'left')
-    text(w-5,top+16,b===1?(top?'瞬时速度 2':'切线斜率 2'):(top?'平均高度 ':'弦斜率 ')+fmt(1+b),o,'right')
+    text(w-5,top+16,value,o,'right')
     seg(0,0,3,0);seg(0,0,0,top?6:9)
     for(const t of [0,1,2,3])text(X(t),Y(0)+18,t)
     if(top){
-     path([point(1,0),point(1,2),point(b,2*b),point(b,0)],g,0,[],.12)
-     for(let i=0;i<n&&step;i++){
-      const l=1+i*step,r=l+step
-      const rect=[point(l,0),point(l,2*l),point(r,2*l),point(r,0)]
-      path(rect,g,0,[],.15);path(rect,g,1)
+     if(!average){
+      path([pt(1,0),pt(1,2),pt(b,2*b),pt(b,0)],o,0,[],.17)
+      for(let i=0;i<n&&step;i++){
+       const l=1+i*step,r=l+step
+       const rect=[pt(l,0),pt(l,2*l),pt(r,2*l),pt(r,0)]
+       path(rect,g,0,[],.18);path(rect,g,1)
+      }
+     }else{
+      seg(1,1+b,b,1+b,o,2,[5,3])
+      dot(...pt((1+b)/2,1+b),o)
      }
      seg(0,0,3,6,g,2.5)
-     seg(1,1+b,b,1+b,o,2,[5,3])
-     dot(...point((1+b)/2,1+b),o)
+     seg(b,0,b,2*b,axis,1,[3,4])
     }else{
-     path(samples(0,3,t=>point(t,t*t)))
-     const m=(1+b)/2
-     seg(1,1,b,b*b,o,1.9,[5,3])
-     const l=m-.48,r=m+.48
-     seg(l,m*(2*l-m),r,m*(2*r-m),o,2)
-     dot(...point(m,m*m),o)
-     seg(1,1,b,1,axis,1,[3,3]);seg(b,1,b,b*b,o,1.7)
+     path(samples(0,3,t=>pt(t,t*t)))
+     if(average){
+      const m=(1+b)/2,l=m-.48,r=m+.48
+      seg(1,1,b,b*b,o,1.9,[5,3])
+      seg(l,m*(2*l-m),r,m*(2*r-m),o,2)
+      dot(...pt(m,m*m),o)
+     }else{
+      seg(1,1,b,1,axis,1,[3,3]);seg(b,1,b,b*b,o,2)
+     }
     }
-    dot(...point(1,top?2:1));dot(...point(b,top?2*b:b*b),o)
+    dot(...pt(1,top?2:1));dot(...pt(b,top?2*b:b*b),o)
    }
-   const label='位移 '+fmt(dx)+' 米　·　面积 '+fmt(dx)
+   const label=average?(b===1?'瞬时速度 2 米／秒':'平均速度 '+fmt(b+1)+' 米／秒'):'位移 '+fmt(dx)+' 米'
    q('#ov-values').textContent=label
-   const note=b===1?'两点重合时，割线斜率没有定义。它的极限是 2。':'上图橙色切线与虚线弦平行，下图橙点标出平均高度。左端点矩形和为 '+fmt(dx-err)+'，少算了 '+(err<.0001?'不到 0.0001':fmt(err))+' 米。'
+   const note=b===1?(average?'时间间隔为零，平均速度没有定义。它的极限是瞬时速度。':'起点和终点重合，位移为零。'):average?'位置图中虚线的斜率，等于速度图中虚线的高度。':'绿色矩形合计约 '+fmt(dx-err)+' 米，橙色部分是少算的位移。'
    q('#ov-note').textContent=note
    el.setAttribute('aria-label',label+'。'+note)
    return
@@ -151,6 +160,27 @@
    if(k==='ripple')mark(0,0)
   }
  }
+ const modes=all('.ov-modes button')
+ modes.forEach(mode=>mode.onclick=()=>{
+   modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b)))
+   render(q('#ov-motion'))
+ })
+ const toggle=q('.ov-toc button'), links=all('#ov-links a')
+ toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
+ links.forEach(link=>link.addEventListener('click',()=>toggle.setAttribute('aria-expanded','false')))
+ let current=-1
+ function track(){
+   if(q('#overview').hidden)return
+   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2
+   const index=atEnd?links.length-1:Math.max(0,links.findLastIndex(l=>q(l.hash).getBoundingClientRect().top<165))
+   if(index===current)return
+   current=index
+   links.forEach((link,i)=>link.setAttribute('aria-current',i===index?'location':'false'))
+ }
+ window.addEventListener('scroll',track,{passive:true})
+ window.addEventListener('hashchange',track)
+ window.addEventListener('resize',track)
+ track()
  const observer=new ResizeObserver(entries=>entries.forEach(e=>render(e.target)))
  charts.forEach(el=>observer.observe(el))
  q('#theme').addEventListener('click',()=>charts.forEach(render))
