@@ -18,6 +18,19 @@
 #ov-links [aria-current=location]{background:var(--sheet);color:var(--blue);font-weight:600;border-color:currentColor}
 #overview i{font:italic 17px Georgia;color:var(--accent)}
 .ov-book{min-width:0}
+.ov-quote{margin:0 0 32px;padding-bottom:22px;border-bottom:1px solid var(--line);font:500 19px/1.9 "Songti SC","Noto Serif CJK SC",serif;text-wrap:pretty}
+.ov-quote cite{display:block;text-align:right;margin-top:6px;color:var(--blue);font:italic 17px Georgia,serif}
+.ov-book h2 small{font:400 16px/1.6 "PingFang SC",sans-serif;color:var(--soft);white-space:nowrap}
+#ov-links a[href="#ov-core"]{font-size:14px;padding:6px 0 9px 43px;color:var(--soft)}
+#ov-links a[aria-current=location]{color:var(--blue)}
+#ov-links a{font-size:15px;line-height:1.5;gap:10px;padding-inline:8px 0}
+#ov-links a i{min-width:24px}
+#ov-core{margin-top:36px;border:0;padding-top:0}
+#ov-core h2{font-size:21px;color:var(--blue)}
+@media(max-width:540px){
+ .ov-quote{font-size:17px;margin-bottom:24px;padding-bottom:14px}
+ .ov-book h2 small{display:block;font-size:15px;margin:4px 0 0 -.5em}
+}
 .ov-book section+section{border-top:1px solid var(--line);padding-top:52px;margin-top:60px}
 .ov-book h2{display:flex;align-items:baseline;gap:15px;margin:3px 0 22px;line-height:1.4}
 .ov-book h2 i{font-size:21px!important}

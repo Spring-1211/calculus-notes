@@ -107,9 +107,9 @@
 
   function race({w,h,c,a,b,grid,gray,axis,stroke,label}) {
     const t=val('race-time'), size=Math.min(1.1,w/414), X=s=>55*size+8+s*(w-80*size-14)/5
-    const lanes=[h*.32,h*.73]
+    const lanes=[h*.39,h*.84]
     for(let i=0;i<=5;i++) {
-      stroke([[X(i),9],[X(i),h-31]],grid,1,[3,4])
+      for(const y of lanes)stroke([[X(i),y-h*.22],[X(i),y+5]],grid,1,[3,4])
       label(X(i),h-14,i===5?'5 米':i)
     }
     lanes.forEach((y,car)=>{
@@ -153,11 +153,13 @@
         c.restore()
       }
       c.restore()
-      label(x>w*.64?x-59*size:x+22*size,y-20*size,car?'乙':'甲',color,x>w*.64?'right':'left',14)
+      stroke([[x,y],[x,y+6]],color,2)
+      byId(car?'pos-b':'pos-a').textContent=s.toFixed(2)+' 米'
       byId(car?'speed-b':'speed-a').textContent=speed(car,t).toFixed(2)+' 米/秒'
     })
+    for(const button of stops)button.setAttribute('aria-pressed',String(+button.dataset.at===t))
     const delta=distance(1,t)-distance(0,t)
-    const note=!t?'两车从同一个起点出发。':t===2?'甲车走了 4 米，乙车走了 5 米。':'乙车领先 '+(delta<.001?'不到 0.001':fmt(delta))+' 米。'
+    const note=!t?'两车并排出发，前轮对齐零刻度。':t===2?'两车速度相同，乙车多走了 1 米。':t===1?'两车速度相同，乙车领先 0.5 米。':'乙车领先 '+(delta<.001?'不到 0.001':fmt(delta))+' 米。'
     byId('race-result').textContent=note
     byId('race').setAttribute('aria-label',fmt(t)+' 秒，'+note)
     setOutput('race-time',t.toFixed(3)+' 秒')
@@ -173,7 +175,7 @@
     if(!gap) curve(t=>speed(0,t),a)
     curve(t=>speed(1,t)-(gap?speed(0,t):0),b,2.5,gap?[]:[7,4])
     for(const t of [0,1,2])dot(X(t),Y(gap?0:2*t),gap?b:a)
-    byId('trace-note').textContent=gap?'每隔半秒，速度差依次为 0、1、0、1、0 米／秒。两个三角形的面积之和是 1 米。':'甲车是绿实线，乙车是橙虚线。三个实心点都是两车共同的测速记录。'
+    byId('trace-note').textContent=gap?'每个三角形的底是 1 秒，高是 1 米/秒，面积对应半米。':'甲车沿实线匀加速，乙车沿虚线先加速、再匀速。三个点是两车共同的测速记录。'
   }
 
   function bounds({axes,a,b,shade},figure,car) {
@@ -226,9 +228,9 @@
       plot.line(0,y,t,y,b,1,[3,4])
       dot(plot.X(t),plot.Y(y),b)
     }
-    values('pair-values','位移 '+fmt(s,6)+' 米','速度 '+fmt(v)+' 米/秒')
+    values('pair-values','位移 '+fmt(s)+' 米','速度 '+fmt(v)+' 米/秒')
     setOutput('until',fmt(t)+' 秒')
-    byId('pair-note').textContent='下图阴影面积对应 '+fmt(s,6)+' 米的位移。'
+    byId('pair-note').textContent='下图阴影面积对应 '+fmt(s)+' 米的位移。'
   }
 
   function shift({axes,a,b,axis,dot}) {
@@ -244,9 +246,14 @@
     setOutput('initial',start+' 米')
   }
 
-  function middle({axes,a,b,axis,dot,label},figure,car) {
+  function middle({axes,a,b,axis,dot,label,shade},figure,car) {
     const mean=distance(car,2)/2, xi=car?9/8:1
     const {X,Y,line,curve}=axes('速度（米/秒）',4)
+    // The deficit before the crossing exactly balances the surplus after it.
+    const knots=[0,.5,1,xi,1.5,2]
+    for(const side of [knots.slice(0,4),knots.slice(3)]){
+      shade([[X(side[0]),Y(mean)],...side.map(t=>[X(t),Y(speed(car,t))]),[X(side.at(-1)),Y(mean)]],side[0]===0?b:a,.16)
+    }
     curve(t=>speed(car,t),a)
     line(1,0,1,2,axis,1.4,[3,3])
     dot(X(1),Y(2),a)
@@ -254,7 +261,7 @@
     line(xi,0,xi,mean,b,1.4,[3,3])
     dot(X(xi),Y(mean),b)
     label(X(0)+7,Y(mean)-13,'平均速度 '+mean,b,'left')
-    byId('middle-note').textContent=car?'绿点在第 1 秒末。乙车要到 1.125 秒时，才达到平均速度。':'甲车在第 1 秒末恰好达到平均速度，两个点重合。'
+    byId('middle-note').textContent=car?'按平均速度行驶，走过的总路程不变。虚线上方多出的面积，正好补足下方缺少的面积。':'甲车在第 1 秒末达到平均速度。水平线上下的两个三角形面积相等。'
   }
 
   const plots={race,trace,bounds,zoom,coupled,'origin-shift':shift,middle}
@@ -280,12 +287,19 @@
   byId('theme').addEventListener('click',()=>charts.forEach(refresh))
 
   const time=byId('race-time'), play=byId('race-play')
+  const stops=story.querySelectorAll('[data-at]')
+  for(const button of stops)button.onclick=()=>{
+    time.value=button.dataset.at
+    pause()
+    refresh(byId('race'))
+  }
   let frame=null
   function syncPlay(){
     const mode=frame!==null?1:+time.value===2?2:0
-    play.replaceChildren(byId('race-icons').content.children[mode].cloneNode(true))
-    play.title=['慢放两秒行程','暂停','重新播放'][mode]
-    play.setAttribute('aria-label',play.title)
+    const caption=[+time.value?'继续':'播放','暂停','重播'][mode]
+    play.replaceChildren(byId('race-icons').content.children[mode].cloneNode(true),caption)
+    play.title=caption+'行程'
+    play.setAttribute('aria-label',caption)
   }
   function pause(){
     cancelAnimationFrame(frame)

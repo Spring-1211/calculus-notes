@@ -2,9 +2,9 @@
   <section class="scene opening">
     <div>
       <h1 id="story-title">三次测速</h1>
-      <p>两辆车并排起步，沿直路向前开。每隔一秒，我们记下两辆车的速度。三次读数，次次相同。</p>
+      <p>两辆车并排起步，沿直路向前开。每隔一秒测一次速度，三次读数，两车次次相同。</p>
       <table aria-label="两车测速记录，速度单位为米每秒">
-        <thead><tr><th>时刻</th><th>0 秒</th><th>1 秒</th><th>2 秒</th></tr></thead>
+        <thead><tr><th>时刻</th><th><button data-at="0" title="查看起点">0 秒</button></th><th><button data-at="1" title="查看第 1 秒末">1 秒</button></th><th><button data-at="2" title="查看第 2 秒末">2 秒</button></th></tr></thead>
         <tbody>
           <tr><th class="car-a">甲车</th><td>0</td><td>2</td><td>4</td></tr>
           <tr><th class="car-b">乙车</th><td>0</td><td>2</td><td>4</td></tr>
@@ -14,15 +14,15 @@
       <p class="question">两秒后，它们还并排吗？</p>
     </div>
     <figure>
-      <div class="story-values">
-        <span class="car-a">甲车 <b id="speed-a"></b></span>
-        <span class="car-b">乙车 <b id="speed-b"></b></span>
+      <div class="race-track">
+        <canvas id="race" role="img" aria-label="两辆车从同一位置出发，前轮对应行驶距离"></canvas>
+        <div class="car-a">甲车 <b id="speed-a"></b><span id="pos-a"></span></div>
+        <div class="car-b">乙车 <b id="speed-b"></b><span id="pos-b"></span></div>
       </div>
-      <canvas id="race" role="img" aria-label="两辆车从同一位置出发，横轴是离起点的距离"></canvas>
       <div class="transport">
-        <button id="race-play" title="慢放两秒行程" aria-label="慢放两秒行程">@play@</button>
+        <button id="race-play" title="慢放两秒行程" aria-label="播放">@play@播放</button>
         <label><input id="race-time" type="range" min="0" max="2" step="0.005" value="0" aria-label="行驶时间（秒）"><output for="race-time"></output></label>
-        <button id="race-reset" title="回到起点" aria-label="回到起点">@rotate-ccw@</button>
+        <button id="race-reset" title="回到起点" aria-label="回到起点">@skip-back@</button>
       </div>
       <figcaption id="race-result"></figcaption>
       <template id="race-icons">@play@@pause@@rotate-ccw@</template>
@@ -31,11 +31,12 @@
 
   <section class="scene">
     <div>
-      <h2>差距藏在哪里？</h2>
-      <p>把三个测速点连成一条直线，你就画出了甲车。可谁说两次测速之间，速度一定沿着直线变呢？</p>
-      <p>甲车一直匀加速。乙车每秒只用前半秒匀加速，就达到这一秒末的速度，后半秒匀速行驶。</p>
-      <p>每一秒的前半秒结束时，乙车比甲车快 1 米／秒。再过半秒，甲车的速度又赶了上来。<strong>速度追平了，位置却没有。</strong></p>
-      <p>速度差画出了两个三角形。每个三角形底为 1 秒，高为 1 米／秒。乙车每秒多走半米，两秒恰好多走一米。</p>
+      <h2>乙车怎么多走了一米？</h2>
+      <p>只凭三次读数，无法判断两车是否并排。经过同样的三个点，可以画出不同的速度曲线。</p>
+      <p>看第一秒。甲车用一整秒匀加速到 2&nbsp;米/秒。乙车只用半秒就匀加速到同样的速度，接着匀速开了半秒。</p>
+      <p>后半秒，甲车渐渐追上了乙车的速度。可只要乙车还快一点，两车之间的距离就还在拉大。</p>
+      <p>乙车比甲车快多少？速度差从 0 均匀增到 1&nbsp;米/秒，又均匀降回 0。平均下来，乙车快了 0.5&nbsp;米/秒，一秒就多走了半米。这正是图中一个三角形的面积。</p>
+      <p>第二秒，速度差重复了同样的变化。<strong>两次各多走半米，合起来就是一米。</strong></p>
     </div>
     <figure>
       <div class="story-choice" role="group" aria-label="比较速度">
@@ -49,12 +50,13 @@
 
   <section class="scene">
     <div>
-      <h2>再测几次，能有多准？</h2>
-      <p>先忘掉两条连线。假如只知道两车都没减过速，第一秒内的速度就在 0 和 2 之间，第二秒在 2 和 4 之间。两秒内至少走了 2 米，至多走了 6 米。</p>
-      <p>每段用起始速度乘以时长，得到位移的下界。换成终了速度，就得到上界。等分时间后，把两组矩形的面积相减，每个中间读数都出现两次，一加一减，正好抵消。</p>
-      <p>两秒等分为 $n$ 段，每段长 $2/n$ 秒。上下估计之差为</p>
-      $ \frac{2}{n}\bigl[v(2)-v(0)\bigr]=\frac{8}{n}.$
-      <p><strong>还没算出答案，已经知道怎样把误差变小。</strong> 两辆车的估计范围一样宽，却分别收拢到 4 米和 5 米。</p>
+      <h2>多测几次，能有多准？</h2>
+      <p>回到那张表。如果还知道两车都没有减过速，能把各自走过的距离限定在多小的范围里？</p>
+      <p>第一秒，车速最高为 2&nbsp;米/秒，最多走 2 米。第二秒，车速介于 2 和 4&nbsp;米/秒之间，至少走 2 米，至多走 4 米。合起来，两秒走了 2 到 6 米。</p>
+      <p>现在把两秒等分成 $n$ 段。每段用起始速度乘以时长，得到一个低估值。换成末尾的速度，就得到一个高估值。</p>
+      <p>把各段的高估值加起来，再减去所有低估值。每个中间读数既是上一段的末速，又是下一段的初速，正好抵消。两种估计相差</p>
+      $ \frac{2}{n}\bigl[v(2)-v(0)\bigr]=\frac{8}{n}\ \mathrm{m}.$
+      <p><strong>每段时长减半，估计范围也缩小一半。</strong>对同一辆车，上下界逐渐趋向同一个数，这就是速度对时间的定积分。甲车走了 4 米，乙车走了 5 米。</p>
     </div>
     <figure>
       <div class="story-choice" role="group" aria-label="选择估计位移的车辆">
@@ -62,38 +64,41 @@
       </div>
       <div id="bound-values" class="story-values"></div>
       <canvas id="bounds" role="img" aria-label="低估与高估之间的矩形面积"></canvas>
-      <label>等分段数<input type="range" id="parts" min="2" max="64" step="2" value="4"><output for="parts"></output></label>
+      <label>等分段数<input type="range" id="parts" min="2" max="64" step="2" value="2"><output for="parts"></output></label>
       <figcaption>绿色部分是低估值，再加上橙色部分就是高估值。<span id="bound-note"></span></figcaption>
     </figure>
   </section>
 
   <section class="scene">
     <div>
-      <h2>一瞬间，怎么测速？</h2>
-      <p>换一台只记录位置的相机。甲车在第 $t$ 秒的位置是 $s(t)=t^2$ 米。第一秒末，它有多快？</p>
-      <p>从这一刻向前或向后看一小段时间。当 $\Delta t\ne0$ 时，平均速度为</p>
+      <h2>只知道位置，怎么测速？</h2>
+      <p>这次收起速度表，只用相机记录位置。出发 $t$ 秒后，甲车走了 $s(t)=t^2$ 米。第 1 秒末，它有多快？</p>
+      <p>这一刻之前的 0.1 秒，平均速度是 1.9&nbsp;米/秒。之后的 0.1 秒，平均速度是 2.1&nbsp;米/秒。</p>
+      <p>把另一个时刻写成 $1+\Delta t$。只要 $\Delta t\ne0$，这两个时刻之间的平均速度就是</p>
       $ \frac{s(1+\Delta t)-s(1)}{\Delta t}=2+\Delta t.$
-      <p>向后看 0.1 秒是 1.9，向前看 0.1 秒是 2.1。当 $\Delta t\to0$，两边都趋向 2。这就是瞬时速度 $s'(1)$。</p>
-      <p>把上式乘回 $\Delta t$，同一个等式又告诉我们，用当前速度估计位移，究竟差了多少。</p>
+      <p>无论从哪一侧靠近，平均速度都趋向 2&nbsp;米/秒。这个极限就是甲车的瞬时速度，也是位置函数在这一刻的导数 $s'(1)$。</p>
+      <p>把等式两边乘以 $\Delta t$，就能看出，用这一刻的速度估计位移，误差有多大。</p>
       $ \Delta s=\underbrace{2\Delta t}_{\mathrm ds}+(\Delta t)^2.$
+      <p>第一项是沿切线算出的位移，叫作微分。第二项是误差。时间间隔缩到十分之一，误差就缩到百分之一。</p>
     </div>
     <figure>
       <div class="story-values" id="slope-values"></div>
       <canvas id="zoom" role="img" aria-label="甲车位置曲线上的割线逼近切线"></canvas>
       <label>时间增量<input type="range" id="step-time" min="-1" max="1" step="0.01" value="0.75"><output for="step-time"></output></label>
-      <figcaption><span id="zoom-note"></span>时间间隔缩到十分之一，切线近似的误差就缩到百分之一。</figcaption>
+      <figcaption id="zoom-note"></figcaption>
     </figure>
   </section>
 
   <section class="scene">
     <div>
       <h2>同一段路，两种算法</h2>
-      <p>把所有测速记录收起来。只要知道两个位置，相减就能算出位移。为什么速度图下的面积也能给出同一个答案？</p>
-      <p>把旅程切成小段。每一段的位移都等于平均速度乘以时长。由拉格朗日中值定理，这个平均速度恰好是段内某一刻的速度。</p>
+      <p>甲车从 0 米开到 4 米，位移是 4 米。速度图下的三角形，底为 2 秒，高为 4&nbsp;米/秒，面积也给出 4 米。换成乙车的折线，两种算法为什么仍然一致？</p>
+      <p>把行程分成小段。每段的位移等于平均速度乘以时长。根据拉格朗日中值定理，在这一段里，总有某一刻 $\xi_i$ 的瞬时速度恰好等于平均速度。</p>
       $ s(t_i)-s(t_{i-1})=v(\xi_i)\,\Delta t_i.$
-      <p>左边相加，中间的位置全消去。右边相加，恰好是一个黎曼和。两车的速度都连续，让最长一段的时长趋于零，就有</p>
+      <p>从时刻 $a$ 加到时刻 $b$。左边，上一段的终点就是下一段的起点，中间各项依次抵消。右边，每一项都是一个小矩形的面积，加起来就是黎曼和。</p>
+      <p>两车的速度都连续。当最长一段的时长趋于零，黎曼和就趋于定积分。</p>
       <div class="story-key">$ s(b)-s(a)=\int_a^b v(t)\,\mathrm dt.$</div>
-      <p>在位置图上是两个高度之差，在速度图上是一片面积。这就是牛顿–莱布尼茨公式。</p>
+      <p><strong>位置图上的高度差，等于速度图下的有向面积。</strong>这就是牛顿–莱布尼茨公式在这段行程中的含义。</p>
     </div>
     <figure>
       <div class="story-choice" role="group" aria-label="比较位置与速度">
@@ -101,20 +106,21 @@
       </div>
       <div class="story-values" id="pair-values"></div>
       <canvas id="coupled" role="img" aria-label="同一时刻的位置和速度，切线斜率等于速度，位置变化等于阴影面积"></canvas>
-      <label>终点时刻<input type="range" id="until" min="0" max="2" step="0.005" value="1.5"><output for="until"></output></label>
+      <label>终点时刻<input type="range" id="until" min="0" max="2" step="0.005" value="2"><output for="until"></output></label>
       <figcaption>上图切线的斜率，正是下图同一时刻的速度。<span id="pair-note"></span></figcaption>
     </figure>
   </section>
 
   <section class="scene">
     <div>
-      <h2>速度表不知道的事</h2>
-      <p>如果手里只有连续的速度记录，能还原位置吗？让终点时刻 $t$ 移动起来，记</p>
+      <h2>速度表还漏掉了什么？</h2>
+      <p>甲车两秒走了 4 米。它可以从 0 米开到 4 米，也可以从 4 米开到 8 米。两次行程的速度记录完全一样。</p>
+      <p>把从出发到时刻 $t$ 的位移记作 $\Phi(t)$。</p>
       $ \Phi(t)=\int_0^t v(u)\,\mathrm du.$
-      <p>终点移动一点，旧的面积相减抵消，只剩一条窄带。它的面积除以宽度就是这段的平均速度。时间间隔趋于零时，在内点就得到 $\Phi'(t)=v(t)$。</p>
-      <p>把整条位置曲线抬高十米，每一处的斜率都没变。同一份速度记录，可以对应无数个出发位置。</p>
+      <p>再过一小段时间，速度图下多出一条窄带。用新增的面积除以这段时间，得到平均速度。由于速度连续，当这段时间趋于零时，平均速度就趋于这一刻的速度。</p>
+      <p>因此，在区间内部有 $\Phi'(t)=v(t)$。位置 $s(t)$ 和位移 $\Phi(t)$ 的导数相同，由中值定理，两者只差一个常数。</p>
       <div class="story-key">$ s(t)=\Phi(t)+C,\qquad C=s(0).$</div>
-      <p>两个原函数的差，导数处处为零。由中值定理，它在同一区间上只能是常数。<strong>那个 $+C$，正是速度表没能记下的起点。</strong></p>
+      <p>出发时，位移为零。<strong>原函数里的常数 $C$，正是速度表没有记下的起点。</strong></p>
     </div>
     <figure>
       <div class="story-values" id="initial-values"></div>
@@ -126,12 +132,12 @@
 
   <section class="scene">
     <div>
-      <h2>一定在正中间吗？</h2>
-      <p>甲车两秒走了 4 米。平均速度是 2 米／秒，刚好就是第一秒末的速度。这是巧合吗？</p>
-      <p>再看乙车。它在第一秒末的速度也是 2 米／秒，平均速度却是 2.5 米／秒。再过 $\tfrac18$ 秒，它才达到平均速度。</p>
-      <p>平均高度不会超出曲线的最低点和最高点。速度连续，就一定能取到中间的每一个值。</p>
+      <h2>哪一刻恰好达到平均速度？</h2>
+      <p>再看第 1 秒末的读数。甲车两秒走了 4 米，平均速度是 2&nbsp;米/秒，恰好等于正中间这一刻的速度。乙车呢？</p>
+      <p>乙车两秒走了 5 米，平均速度是 2.5&nbsp;米/秒。第 1 秒末，它的速度只有 2&nbsp;米/秒。接下来半秒，车速均匀增加了 2&nbsp;米/秒。增加 0.5&nbsp;米/秒只需这半秒的四分之一，所以乙车在 1.125 秒时达到平均速度。</p>
+      <p>平均速度介于最低速度和最高速度之间。速度连续，就一定能取到这个平均值。用公式写出来，就是积分中值定理。</p>
       $ \frac{1}{b-a}\int_a^b v(t)\,\mathrm dt=v(\xi).$
-      <p>积分中值定理保证有<strong>某一刻</strong>，却没有指定是哪一刻。</p>
+      <p>定理保证这样的时刻 $\xi$ 一定在 $a$ 与 $b$ 之间。至于它是不是恰好在正中间，要看速度怎样变化。</p>
     </div>
     <figure>
       <div class="story-choice" role="group" aria-label="比较中点速度与平均速度">
@@ -143,11 +149,11 @@
   </section>
 
   <section class="story-ending">
-    <h2>把问题留给你</h2>
-    <p>如果坚持要在正中间呢？什么样的连续速度函数，在<strong>任意一段时间</strong>内，平均速度都恰好等于中点的速度？</p>
-    <p>画一条斜直线。中点两侧，一边多出的三角形恰好补上另一边少掉的三角形。可一条弯曲的线，也能在每一段都做到吗？</p>
+    <h2>如果每次都在正中间呢？</h2>
+    <p>在甲车的速度图上任取一段。过中点时刻对应的点画一条水平线，两边的三角形恰好一样大，一边多出的面积正好补上另一边少的面积。</p>
+    <p>所以，只要速度图是一条直线，<strong>任取一段时间</strong>，平均速度都等于中点时刻的速度。反过来，若一条连续的速度曲线在每一段上都满足这个条件，它一定是直线吗？</p>
     <details>
-      <summary>让两个端点一起移动 @chevron-down@</summary>
+      <summary>固定中点，让两端同时向外移动 @chevron-down@</summary>
       <p>固定中点 $x$，让左右端点各离它 $r$。若每个这样的区间都满足要求，就有</p>
       $ \int_{x-r}^{x+r}v(t)\,\mathrm dt=2r\,v(x).$
       <p>对 $r$ 求导。区间向两边伸长，左右各添一条窄带。</p>

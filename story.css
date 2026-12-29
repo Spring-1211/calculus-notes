@@ -30,8 +30,8 @@
 #story .opening{background:var(--sheet);box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(0 -100vmax)}
 #story h1,#story h2{margin:0 0 22px}
 #story h1{font-size:44px}
-#story h2{font-size:30px}
-#story p{line-height:1.96;text-wrap:pretty}
+#story h2{font-size:30px;text-wrap:balance;line-height:1.42}
+#story p{line-height:1.96;text-wrap:pretty;line-break:strict}
 #story strong,#story .story-key,#story .car-a{color:var(--blue)}
 #story .car-b,#story output{color:var(--warm)}
 #story .question{font:600 22px/1.65 "Songti SC","Noto Serif CJK SC",serif}
@@ -44,7 +44,14 @@
 #story figure{font-size:15px;line-height:1.8;font-variant-numeric:tabular-nums}
 #story figcaption{color:var(--soft);text-align:center;margin:14px auto 0;text-wrap:pretty}
 #story canvas{height:288px;margin:10px 0}
-#story #race{height:224px;margin:4px 0 10px}
+#story #race{height:244px;margin:0 0 10px}
+#story .race-track{position:relative;font-variant-numeric:tabular-nums}
+#story .race-track>div{position:absolute;inset:0 4px auto;display:flex;gap:12px;line-height:22px;font-weight:600}
+#story .race-track .car-b{top:45%}
+#story .race-track span{margin-left:auto}
+#story .race-track b,#story .race-track span{font-weight:500}
+#story [data-at]{height:38px;padding:0 6px;border-bottom:2px solid transparent}
+#story [data-at][aria-pressed=true]{border-color:currentColor;color:var(--blue)}
 #story #coupled{height:420px}
 #story label{min-width:0;gap:14px;min-height:42px}
 #story input{height:38px;min-width:0;margin:0;width:50px}
@@ -56,9 +63,12 @@
 #story .story-choice [aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:600}
 #story .transport{display:flex;align-items:center;gap:14px}
 #story .transport label{flex:1}
-#story .transport button{width:40px;height:40px;display:grid;place-items:center;color:var(--soft)}
-#story #race-play{color:var(--blue);border-radius:50%;border:1px solid currentColor}
-#story #race-play:hover{background:var(--blue);color:var(--sheet)}
+#story .transport button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--soft)}
+#story #race-play{color:var(--blue);width:66px;gap:7px;font-weight:600}
+#story #race-play svg{width:17px;height:17px;stroke-width:2}
+#story #race-play:not([aria-label="重播"]) svg{fill:currentColor}
+#story #race-reset:hover{color:var(--blue)}
+#story .transport output{min-width:67px;font-variant-numeric:tabular-nums}
 #story #race-result{min-height:2em}
 #story :focus-visible{outline:2px solid var(--warm);outline-offset:3px}
 #story .story-ending{max-width:680px;margin:auto;padding-block:var(--scene-gap)}
@@ -72,6 +82,12 @@
 @media(max-width:860px){
   #story{--scene-gap:52px;max-width:600px}
   #story .scene{grid-template-columns:minmax(0,1fr)}
+  /* Put the graph immediately after the question in a single column. */
+  #story .scene:not(.opening){row-gap:0}
+  #story .scene:not(.opening)>div{display:contents}
+  #story .scene:not(.opening)>div>:is(h2,p:first-of-type){order:-2}
+  #story .scene:not(.opening) figure{order:-1;margin:24px auto}
+  #story .scene:not(.opening) p:nth-of-type(2){margin-top:0}
   #story .opening{padding-top:34px}
   #story .scene figure{width:100%;max-width:530px;justify-self:center}
   #story h1{font-size:36px}
@@ -92,7 +108,7 @@
   #story figcaption{margin-top:10px}
   #story .story-values{gap:15px}
   #story canvas{height:220px}
-  #story #race{height:162px}
+  #story #race{height:204px}
   #story #coupled{height:358px}
   #story .story-choice{margin-bottom:9px}
   #story summary{font-size:16px}
@@ -100,6 +116,7 @@
   #story output{font-size:14px;min-width:60px}
 }
 @media(max-width:365px){
+  #story h2{font-size:22px}
   #story .story-values{font-size:13px;gap:10px}
   #story .katex-display{font-size:.79em}
 }

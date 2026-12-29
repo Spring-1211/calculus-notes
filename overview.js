@@ -73,6 +73,23 @@
    return
   }
   const k=el.dataset.ov
+  if(k==='flow'){
+   const X=t=>34+t*(w-62)/4, Y=y=>h/2+6-y*(h-68)/8
+   text(4,15,'净流量（升／分钟）',soft,'left')
+   for(const [t,y,color] of [[0,4,g],[4,-4,o]]){
+    path([[X(t),Y(0)],[X(t),Y(y)],[X(2),Y(0)]],color,0,[],.17)
+    path([[X(t),Y(0)],[X(t),Y(y)]],color,1.4)
+    path([[X(t),Y(y)],[X(2),Y(0)]],color,2.4)
+    text(X(t?3.52:.48),Y(y*.36),t?'−4 升':'+4 升',color)
+   }
+   path([[X(0),Y(0)],[X(4),Y(0)]],axis,1)
+   text(X(0)-9,Y(4)+4,'4',soft,'right')
+   text(X(4)+4,Y(-4)+4,'−4',soft,'left')
+   text(X(0),Y(0)+17,'0');text(X(2)-6,Y(0)+17,'2')
+   text(X(4),Y(0)-8,'4 分钟')
+   dot(X(2),Y(0),g)
+   return
+  }
   if(k==='log'){
    const X=t=>18+t*(w-38)/4.5,Y=y=>h-26-y*(h-58)
    for(const [l,r,color] of [[1,2,g],[2,4,o]]){
