@@ -10,6 +10,7 @@ body:
         - 五个模块
         - 基础知识
         - 常见公式
+        - 一个故事
         - 整个网站
     validations:
       required: true

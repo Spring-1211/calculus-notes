@@ -8,7 +8,27 @@ for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g)) {
 }
 const orders = [...reference.matchAll(/<td>\$o\(x\^(\d+)\)\$<\/td>/g)].map(m=>Number(m[1]))
 assert.deepEqual(orders,[9,8,9,9,9,6,6,6,6,5])
-assert.equal((html.match(/<canvas\b/g)||[]).length,35)
+const story = fs.readFileSync('story.tpl','utf8')
+const plots = ['race','trace','bounds','zoom','coupled','origin-shift','middle']
+assert.deepEqual([...story.matchAll(/<canvas id="([^"]+)"/g)].map(m=>m[1]),plots)
+assert.equal((html.match(/<canvas\b/g)||[]).length,35+plots.length)
+assert(html.includes('<a href="#reference">常见公式</a><a href="#story">一个故事</a>'))
+assert(html.includes('<option>一个故事</option>'))
+assert(fs.readFileSync('.github/ISSUE_TEMPLATE/feedback.yml','utf8').includes('- 一个故事'))
+for(const id of plots)assert(ids.has(id))
+const {speed,distance}=require('./story.js')
+for(const car of [0,1]){
+  assert.deepEqual([0,1,2].map(t=>speed(car,t)),[0,2,4])
+  assert.equal(distance(car,2),car?5:4)
+  assert.equal(speed(car,car?1.125:1),distance(car,2)/2)
+  // Velocity is linear between half seconds. Each trapezoid gives the exact displacement.
+  for(let i=0;i<400;i++){
+    const a=i/200,b=(i+1)/200
+    const dx=(b-a)*(speed(car,a)+speed(car,b))/2
+    assert(Math.abs(distance(car,b)-distance(car,a)-dx)<1e-12)
+  }
+}
+assert.equal(distance(1,1.125),1.78125)
 assert(!html.includes('/Users/') && !html.includes('/tmp/'))
 assert(!html.includes('katex-error'))
 assert(html.includes('template=feedback.yml'))

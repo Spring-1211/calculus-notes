@@ -492,8 +492,114 @@ body:has(#feedback[open]){overflow:hidden}
  .focus-reading{scroll-padding-top:50px}
 }
 
+
+/* Four destinations stay visible beside the reading tools. */
+@media (max-width:720px){
+  header nav{gap:16px;font-size:14px}
+  header .reading-tools{margin-left:0}
+  header .brand{font-size:16px;gap:4px;white-space:nowrap}
+}
+@media (max-width:570px){
+  header nav{gap:12px;font-size:13px}
+  header .brand{font-size:15px}
+}
+@media (max-width:479px){
+  header .brand span{display:none}
+  header .brand i{width:22px}
+  header nav{justify-content:space-between;flex:1;gap:0;margin-inline:6px}
+  header .wrap{gap:6px}
+  header .reading-tools button{width:32px}
+}
+@media (max-width:359px){
+  header nav{margin-inline:2px;font-size:12px}
+  header .wrap{gap:4px}
+  header .reading-tools button{width:29px}
+}
+
+#story{max-width:none;margin:0 auto;--scene-gap:72px}
+#story .scene{
+  display:grid;grid-template-columns:minmax(0,44fr) minmax(0,49fr);
+  align-items:center;column-gap:7%;row-gap:30px;
+  padding-block:var(--scene-gap);border-bottom:1px solid var(--line)
+}
+#story .opening{background:var(--sheet);box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(0 -100vmax)}
+#story h1,#story h2{margin:0 0 22px}
+#story h1{font-size:44px}
+#story h2{font-size:30px}
+#story p{line-height:1.96;text-wrap:pretty}
+#story strong,#story .story-key,#story .car-a{color:var(--blue)}
+#story .car-b,#story output{color:var(--warm)}
+#story .question{font:600 22px/1.65 "Songti SC","Noto Serif CJK SC",serif}
+#story .katex-display{margin:22px 0}
+#story table{border-collapse:collapse;width:100%;margin:24px 0;border-top:1px solid var(--line);font-size:16px}
+#story table :is(td,th){width:25%;padding:10px 0;background:none;text-align:center;min-width:0;border-bottom:1px solid var(--line);font-weight:500}
+#story table :is(td,th):first-child{text-align:left}
+#story table td{font:19px KaTeX_Main,serif}
+#story caption{caption-side:bottom;text-align:right;color:var(--soft);font-size:13px;padding-top:7px}
+#story figure{font-size:15px;line-height:1.8;font-variant-numeric:tabular-nums}
+#story figcaption{color:var(--soft);text-align:center;margin:14px auto 0;text-wrap:pretty}
+#story canvas{height:288px;margin:10px 0}
+#story #race{height:224px;margin:4px 0 10px}
+#story #coupled{height:420px}
+#story label{min-width:0;gap:14px;min-height:42px}
+#story input{height:38px;min-width:0;margin:0;width:50px}
+#story output{font-family:inherit;font-style:normal;font-size:15px;min-width:68px}
+#story .story-values{display:flex;align-items:center;justify-content:center;gap:22px;white-space:nowrap;min-height:32px}
+#story .story-values b{font-weight:500}
+#story .story-choice{display:flex;justify-content:center;gap:26px;margin-bottom:18px;color:var(--soft)}
+#story .story-choice button{min-height:40px;border-bottom:2px solid transparent}
+#story .story-choice [aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:600}
+#story .transport{display:flex;align-items:center;gap:14px}
+#story .transport label{flex:1}
+#story .transport button{width:40px;height:40px;display:grid;place-items:center;color:var(--soft)}
+#story #race-play{color:var(--blue);border-radius:50%;border:1px solid currentColor}
+#story #race-play:hover{background:var(--blue);color:var(--sheet)}
+#story #race-result{min-height:2em}
+#story :focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+#story .story-ending{max-width:680px;margin:auto;padding-block:var(--scene-gap)}
+#story details{margin:32px 0 12px;border-top:1px solid var(--line)}
+#story summary{color:var(--blue);justify-content:space-between}
+#story details[open]{padding-bottom:26px}
+#story .jump{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:960px){
+  #story .katex-display{font-size:.87em}
+}
+@media(max-width:860px){
+  #story{--scene-gap:52px;max-width:600px}
+  #story .scene{grid-template-columns:minmax(0,1fr)}
+  #story .opening{padding-top:34px}
+  #story .scene figure{width:100%;max-width:530px;justify-self:center}
+  #story h1{font-size:36px}
+  #story h2{font-size:27px}
+}
+@media(max-width:570px){
+  #story{--scene-gap:42px;font-size:16px}
+  #story .opening{padding-top:24px;row-gap:18px}
+  #story h1{font-size:32px}
+  #story h2{font-size:25px}
+  #story h1,#story h2{margin-bottom:16px}
+  #story p{line-height:1.88}
+  #story p+p{margin-top:14px}
+  #story .question{font-size:20px}
+  #story table{margin:17px 0;font-size:14px}
+  #story table :is(td,th){padding:6px 0}
+  #story figure{font-size:14px}
+  #story figcaption{margin-top:10px}
+  #story .story-values{gap:15px}
+  #story canvas{height:220px}
+  #story #race{height:162px}
+  #story #coupled{height:358px}
+  #story .story-choice{margin-bottom:9px}
+  #story summary{font-size:16px}
+  #story .transport,#story label{gap:10px}
+  #story output{font-size:14px;min-width:60px}
+}
+@media(max-width:365px){
+  #story .story-values{font-size:13px;gap:10px}
+  #story .katex-display{font-size:.79em}
+}
 </style>
-<header><div class="wrap"><a class="brand" href="#top" aria-label="一元微积分"><i>∫</i><span>一元微积分</span></a><nav><a href="#formulas">五个模块</a><a href="#ideas">基础知识</a><a href="#reference">常见公式</a></nav>
+<header><div class="wrap"><a class="brand" href="#top" aria-label="一元微积分"><i>∫</i><span>一元微积分</span></a><nav><a href="#formulas">五个模块</a><a href="#ideas">基础知识</a><a href="#reference">常见公式</a><a href="#story">一个故事</a></nav>
 <div class="reading-tools">
 <button type="button" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg
@@ -1319,6 +1425,286 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span>
 </svg>
 </a></article>
 </div></div></section>
+<article id="story" hidden aria-labelledby="story-title">
+  <section class="scene opening">
+    <div>
+      <h1 id="story-title">三次测速</h1>
+      <p>两辆车并排起步，沿直路向前开。每隔一秒，我们记下两辆车的速度。三次读数，次次相同。</p>
+      <table aria-label="两车测速记录，速度单位为米每秒">
+        <thead><tr><th>时刻</th><th>0 秒</th><th>1 秒</th><th>2 秒</th></tr></thead>
+        <tbody>
+          <tr><th class="car-a">甲车</th><td>0</td><td>2</td><td>4</td></tr>
+          <tr><th class="car-b">乙车</th><td>0</td><td>2</td><td>4</td></tr>
+        </tbody>
+        <caption>速度单位为米／秒</caption>
+      </table>
+      <p class="question">两秒后，它们还并排吗？</p>
+    </div>
+    <figure>
+      <div class="story-values">
+        <span class="car-a">甲车 <b id="speed-a"></b></span>
+        <span class="car-b">乙车 <b id="speed-b"></b></span>
+      </div>
+      <canvas id="race" role="img" aria-label="两辆车从同一位置出发，横轴是离起点的距离"></canvas>
+      <div class="transport">
+        <button id="race-play" title="慢放两秒行程" aria-label="慢放两秒行程"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+</button>
+        <label><input id="race-time" type="range" min="0" max="2" step="0.005" value="0" aria-label="行驶时间（秒）"><output for="race-time"></output></label>
+        <button id="race-reset" title="回到起点" aria-label="回到起点"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-rotate-ccw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</svg>
+</button>
+      </div>
+      <figcaption id="race-result"></figcaption>
+      <template id="race-icons"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+<!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-pause"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</svg>
+<!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-rotate-ccw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</svg>
+</template>
+    </figure>
+  </section>
+
+  <section class="scene">
+    <div>
+      <h2>差距藏在哪里？</h2>
+      <p>把三个测速点连成一条直线，你就画出了甲车。可谁说两次测速之间，速度一定沿着直线变呢？</p>
+      <p>甲车一直匀加速。乙车每秒只用前半秒匀加速，就达到这一秒末的速度，后半秒匀速行驶。</p>
+      <p>每一秒的前半秒结束时，乙车比甲车快 1 米／秒。再过半秒，甲车的速度又赶了上来。<strong>速度追平了，位置却没有。</strong></p>
+      <p>速度差画出了两个三角形。每个三角形底为 1 秒，高为 1 米／秒。乙车每秒多走半米，两秒恰好多走一米。</p>
+    </div>
+    <figure>
+      <div class="story-choice" role="group" aria-label="比较速度">
+        <button data-view="speed" aria-pressed="true">两车速度</button>
+        <button data-view="gap" aria-pressed="false">速度差</button>
+      </div>
+      <canvas id="trace" role="img" aria-label="两车速度随时间的变化"></canvas>
+      <figcaption id="trace-note"></figcaption>
+    </figure>
+  </section>
+
+  <section class="scene">
+    <div>
+      <h2>再测几次，能有多准？</h2>
+      <p>先忘掉两条连线。假如只知道两车都没减过速，第一秒内的速度就在 0 和 2 之间，第二秒在 2 和 4 之间。两秒内至少走了 2 米，至多走了 6 米。</p>
+      <p>每段用起始速度乘以时长，得到位移的下界。换成终了速度，就得到上界。等分时间后，把两组矩形的面积相减，每个中间读数都出现两次，一加一减，正好抵消。</p>
+      <p>两秒等分为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 段，每段长 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">2/n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/</span><span class="mord mathnormal">n</span></span></span></span> 秒。上下估计之差为</p>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>2</mn><mi>n</mi></mfrac><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mi>v</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>=</mo><mfrac><mn>8</mn><mi>n</mi></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> \frac{2}{n}\bigl[v(2)-v(0)\bigr]=\frac{8}{n}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mopen"><span class="delimsizing size1">[</span></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span><span class="mclose"><span class="delimsizing size1">]</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span>
+      <p><strong>还没算出答案，已经知道怎样把误差变小。</strong> 两辆车的估计范围一样宽，却分别收拢到 4 米和 5 米。</p>
+    </div>
+    <figure>
+      <div class="story-choice" role="group" aria-label="选择估计位移的车辆">
+        <button data-car="0" aria-pressed="true">甲车</button><button data-car="1" aria-pressed="false">乙车</button>
+      </div>
+      <div id="bound-values" class="story-values"></div>
+      <canvas id="bounds" role="img" aria-label="低估与高估之间的矩形面积"></canvas>
+      <label>等分段数<input type="range" id="parts" min="2" max="64" step="2" value="4"><output for="parts"></output></label>
+      <figcaption>绿色部分是低估值，再加上橙色部分就是高估值。<span id="bound-note"></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="scene">
+    <div>
+      <h2>一瞬间，怎么测速？</h2>
+      <p>换一台只记录位置的相机。甲车在第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> 秒的位置是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s(t)=t^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> 米。第一秒末，它有多快？</p>
+      <p>从这一刻向前或向后看一小段时间。当 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t\ne0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 时，平均速度为</p>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mi>s</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> \frac{s(1+\Delta t)-s(1)}{\Delta t}=2+\Delta t.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mord">.</span></span></span></span></span>
+      <p>向后看 0.1 秒是 1.9，向前看 0.1 秒是 2.1。当 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t\to0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>，两边都趋向 2。这就是瞬时速度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s&#x27;(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>。</p>
+      <p>把上式乘回 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span></span>，同一个等式又告诉我们，用当前速度估计位移，究竟差了多少。</p>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>s</mi><mo>=</mo><munder><munder><mrow><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><mo stretchy="true">⏟</mo></munder><mrow><mi mathvariant="normal">d</mi><mi>s</mi></mrow></munder><mo>+</mo><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> \Delta s=\underbrace{2\Delta t}_{\mathrm ds}+(\Delta t)^2.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0174em;vertical-align:-1.3341em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6833em;"><span style="top:-1.6659em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathrm mtight">d</span><span class="mord mathnormal mtight">s</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6833em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2Δ</span><span class="mord mathnormal">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3341em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span>
+    </div>
+    <figure>
+      <div class="story-values" id="slope-values"></div>
+      <canvas id="zoom" role="img" aria-label="甲车位置曲线上的割线逼近切线"></canvas>
+      <label>时间增量<input type="range" id="step-time" min="-1" max="1" step="0.01" value="0.75"><output for="step-time"></output></label>
+      <figcaption><span id="zoom-note"></span>时间间隔缩到十分之一，切线近似的误差就缩到百分之一。</figcaption>
+    </figure>
+  </section>
+
+  <section class="scene">
+    <div>
+      <h2>同一段路，两种算法</h2>
+      <p>把所有测速记录收起来。只要知道两个位置，相减就能算出位移。为什么速度图下的面积也能给出同一个答案？</p>
+      <p>把旅程切成小段。每一段的位移都等于平均速度乘以时长。由拉格朗日中值定理，这个平均速度恰好是段内某一刻的速度。</p>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>s</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>i</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> s(t_i)-s(t_{i-1})=v(\xi_i)\,\Delta t_i.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.046em;">ξ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.046em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span>
+      <p>左边相加，中间的位置全消去。右边相加，恰好是一个黎曼和。两车的速度都连续，让最长一段的时长趋于零，就有</p>
+      <div class="story-key"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>s</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> s(b)-s(a)=\int_a^b v(t)\,\mathrm dt.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.511em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.599em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">t</span><span class="mord">.</span></span></span></span></span></div>
+      <p>在位置图上是两个高度之差，在速度图上是一片面积。这就是牛顿–莱布尼茨公式。</p>
+    </div>
+    <figure>
+      <div class="story-choice" role="group" aria-label="比较位置与速度">
+        <button data-car="0" aria-pressed="true">甲车</button><button data-car="1" aria-pressed="false">乙车</button>
+      </div>
+      <div class="story-values" id="pair-values"></div>
+      <canvas id="coupled" role="img" aria-label="同一时刻的位置和速度，切线斜率等于速度，位置变化等于阴影面积"></canvas>
+      <label>终点时刻<input type="range" id="until" min="0" max="2" step="0.005" value="1.5"><output for="until"></output></label>
+      <figcaption>上图切线的斜率，正是下图同一时刻的速度。<span id="pair-note"></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="scene">
+    <div>
+      <h2>速度表不知道的事</h2>
+      <p>如果手里只有连续的速度记录，能还原位置吗？让终点时刻 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> 移动起来，记</p>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>v</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>u</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> \Phi(t)=\int_0^t v(u)\,\mathrm du.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4554em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5435em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">u</span><span class="mord">.</span></span></span></span></span>
+      <p>终点移动一点，旧的面积相减抵消，只剩一条窄带。它的面积除以宽度就是这段的平均速度。时间间隔趋于零时，在内点就得到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Φ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Phi&#x27;(t)=v(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">Φ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span>。</p>
+      <p>把整条位置曲线抬高十米，每一处的斜率都没变。同一份速度记录，可以对应无数个出发位置。</p>
+      <div class="story-key"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mi>C</mi><mo separator="true">,</mo><mspace width="2em"/><mi>C</mi><mo>=</mo><mi>s</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> s(t)=\Phi(t)+C,\qquad C=s(0).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span></div>
+      <p>两个原函数的差，导数处处为零。由中值定理，它在同一区间上只能是常数。<strong>那个 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>，正是速度表没能记下的起点。</strong></p>
+    </div>
+    <figure>
+      <div class="story-values" id="initial-values"></div>
+      <canvas id="origin-shift" role="img" aria-label="平移甲车的位置曲线，位移与速度保持不变"></canvas>
+      <label>甲车起点<input id="initial" type="range" min="0" max="10" step="1" value="4"><output for="initial"></output></label>
+      <figcaption>虚线是从零出发的甲车。起点改变，甲车两秒内的位移始终是 4 米。</figcaption>
+    </figure>
+  </section>
+
+  <section class="scene">
+    <div>
+      <h2>一定在正中间吗？</h2>
+      <p>甲车两秒走了 4 米。平均速度是 2 米／秒，刚好就是第一秒末的速度。这是巧合吗？</p>
+      <p>再看乙车。它在第一秒末的速度也是 2 米／秒，平均速度却是 2.5 米／秒。再过 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>8</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\tfrac18</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">8</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> 秒，它才达到平均速度。</p>
+      <p>平均高度不会超出曲线的最低点和最高点。速度连续，就一定能取到中间的每一个值。</p>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> \frac{1}{b-a}\int_a^b v(t)\,\mathrm dt=v(\xi).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.511em;vertical-align:-0.9119em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">a</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.599em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.046em;">ξ</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span>
+      <p>积分中值定理保证有<strong>某一刻</strong>，却没有指定是哪一刻。</p>
+    </div>
+    <figure>
+      <div class="story-choice" role="group" aria-label="比较中点速度与平均速度">
+        <button data-car="0" aria-pressed="false">甲车</button><button data-car="1" aria-pressed="true">乙车</button>
+      </div>
+      <canvas id="middle" role="img" aria-label="两秒内的平均速度和中点速度"></canvas>
+      <figcaption id="middle-note"></figcaption>
+    </figure>
+  </section>
+
+  <section class="story-ending">
+    <h2>把问题留给你</h2>
+    <p>如果坚持要在正中间呢？什么样的连续速度函数，在<strong>任意一段时间</strong>内，平均速度都恰好等于中点的速度？</p>
+    <p>画一条斜直线。中点两侧，一边多出的三角形恰好补上另一边少掉的三角形。可一条弯曲的线，也能在每一段都做到吗？</p>
+    <details>
+      <summary>让两个端点一起移动 <!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary>
+      <p>固定中点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>，让左右端点各离它 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span>。若每个这样的区间都满足要求，就有</p>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mrow><mi>x</mi><mo>−</mo><mi>r</mi></mrow><mrow><mi>x</mi><mo>+</mo><mi>r</mi></mrow></msubsup><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mn>2</mn><mi>r</mi><mtext> </mtext><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> \int_{x-r}^{x+r}v(t)\,\mathrm dt=2r\,v(x).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.4915em;vertical-align:-0.9703em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5212em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">+</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9703em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span>
+      <p>对 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> 求导。区间向两边伸长，左右各添一条窄带。</p>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo><mo>+</mo><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex"> \frac{v(x-r)+v(x+r)}{2}=v(x).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span>
+      <p>这正好说，连接曲线上任意两点，弦的中点还在曲线上。把弦对半分，再对半分，得到的点可以任意靠近弦上的每一个点。由连续性，整条弦都在曲线上。</p>
+      <p>所以只有直线 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><mi>t</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">v(t)=kt+c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> 做得到，水平线也包括在内。</p>
+      <p>故事开头，三个点之间可以有许多种连法。现在，多了一个关于每段平均值的条件，<strong>那条直线终于是唯一的了。</strong></p>
+    </details>
+    <a class="jump" href="#chapter8">再读微积分基本定理 <!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a>
+  </section>
+</article>
+
 <template id="catalog"><div class="bar"><strong>基础知识</strong><button title="关闭目录" aria-label="关闭目录"><!-- @license lucide-static v1.96.0 - ISC -->
 <svg
   class="lucide lucide-x"
@@ -1408,7 +1794,7 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span>
 <h3>直接发给老师</h3>
 <p>无需账号。写好后分享，或复制到聊天窗口发送。</p>
 <label for="feedback-section">所在板块</label>
-<select id="feedback-section"><option>五个模块</option><option>基础知识</option><option>常见公式</option><option>整个网站</option></select>
+<select id="feedback-section"><option>五个模块</option><option>基础知识</option><option>常见公式</option><option>一个故事</option><option>整个网站</option></select>
 <label for="feedback-text">具体位置和问题</label>
 <textarea id="feedback-text" rows="4" required placeholder="例如，泰勒展开里，为什么正弦函数只有奇次项？"></textarea>
 <div class="feedback-actions"><button id="feedback-share" type="button" hidden><!-- @license lucide-static v1.96.0 - ISC -->
@@ -1597,7 +1983,7 @@ q('#menu').onclick=()=>drawer.showModal()
 
 drawer.onclick=e=>{if(e.clientX>drawer.offsetWidth)drawer.close()}
 const navLinks=all('nav a')
-const formulaPage=q('#formulas'),methodPage=q('#ideas')
+const formulaPage=q('#formulas'),methodPage=q('#ideas'),storyPage=q('#story')
 let current=-1
 function highlight(){
  if(methodPage.hidden)return
@@ -1624,33 +2010,35 @@ function route(){
  const target=document.getElementById(id)
  const reference=target?ref.contains(target):home==='reference'
  const methods=target?methodPage.contains(target):home!=='formulas'
- const active=reference?2:Number(methods)
+ const story=storyPage.contains(target)
+ const active=story?3:reference?2:Number(methods)
+ storyPage.hidden=!story
  ref.hidden=!reference
  lessons.hidden=reference
  if(methods)catalog(reference)
- formulaPage.hidden=methods
+ formulaPage.hidden=methods||story
  methodPage.hidden=!methods
- document.title=(reference?'常见公式':methods?'基础知识':'五个模块')+' · 一元微积分'
+ document.title=(story?'一个故事 · 三次测速':navLinks[active].textContent)+' · 一元微积分'
  navLinks.forEach((link,i)=>{
  link.classList.toggle('active',i===active)
  if(i===active)link.setAttribute('aria-current','page')
  else link.removeAttribute('aria-current')
  })
  if(history.state?.readingY!=null)window.scrollTo({top:history.state.readingY,behavior:'instant'})
- else if(target&&target!==methodPage&&target!==formulaPage&&target!==ref)target.scrollIntoView({behavior:'instant'})
+ else if(target&&target!==methodPage&&target!==formulaPage&&target!==ref&&target!==storyPage)target.scrollIntoView({behavior:'instant'})
  else window.scrollTo({top:0,behavior:'instant'})
  highlight()
 }
 function go(id){
  if(drawer.open)drawer.close()
  if(location.hash==='#'+id){
-  if(['formulas','ideas','reference'].includes(id))window.scrollTo({top:0})
+  if(navLinks.some(link=>link.hash==='#'+id))window.scrollTo({top:0})
   else document.getElementById(id).scrollIntoView()
  }
  else location.hash=id
 }
 
-q('#back-top').onclick=e=>{e.preventDefault();go(methodPage.hidden?'formulas':ref.hidden?'ideas':'reference')}
+q('#back-top').onclick=e=>{e.preventDefault();go(q('nav a.active').hash.slice(1))}
 const feedback=q('#feedback'), sectionChoice=q('#feedback-section'), note=q('#feedback-text')
 const notice=q('#feedback-status'), share=q('#feedback-share')
 q('#feedback-open').onclick=()=>{
@@ -2008,6 +2396,323 @@ function illustrate(el,ctx,k,w,h,green,orange,gray){
  }
 }
 all('.insight input').forEach(input=>input.oninput=()=>diagram(input.closest('figure').querySelector('canvas')))
+
+// Distances in metres, times in seconds. B accelerates only in the first half of each second.
+;(() => {
+  const speed = (car, t) => car ? 2*Math.floor(t) + Math.min(2, 4*(t%1)) : 2*t
+  function distance(car, t) {
+    if (!car) return t*t
+    const n = Math.floor(t), u = t-n
+    return n*n + n/2 + 2*n*u + (u < .5 ? 2*u*u : 2*u-.5)
+  }
+  if (typeof document === 'undefined') {
+    module.exports = {speed,distance}
+    return
+  }
+  const story = document.getElementById('story')
+  const byId = id => document.getElementById(id)
+  const fmt = (n, digits=3) => String(+n.toFixed(digits)).replace('-', '−')
+  const val = id => +byId(id).value
+  function setOutput(id, text) {
+    byId(id).setAttribute('aria-valuetext',text)
+    byId(id).nextElementSibling.textContent = text
+  }
+  function values(id, left, right) {
+    const box = byId(id)
+    if (!box.children.length) {
+      for (const name of ['car-a','car-b']) {
+        const span = document.createElement('span')
+        span.className = name
+        box.append(span)
+      }
+    }
+    box.firstChild.textContent = left
+    box.lastChild.textContent = right
+  }
+
+  function surface(el) {
+    const w=el.clientWidth, h=el.clientHeight, scale=Math.max(2,devicePixelRatio)
+    if(el.width!==Math.round(w*scale)) el.width=Math.round(w*scale)
+    if(el.height!==Math.round(h*scale)) el.height=Math.round(h*scale)
+    const c=el.getContext('2d')
+    c.setTransform(scale,0,0,scale,0,0)
+    c.clearRect(0,0,w,h)
+    const style=getComputedStyle(story)
+    const [a,b,ink,gray,axis,grid,paper] = ['blue','warm','ink','soft','axis','grid','paper'].map(n=>style.getPropertyValue('--'+n))
+    function stroke(pts,color,thick=1,dash=[]) {
+      c.beginPath()
+      for(const [x,y] of pts) c.lineTo(x,y)
+      c.lineJoin='round'
+      c.strokeStyle=color
+      c.lineWidth=thick
+      c.setLineDash(dash)
+      c.stroke()
+      c.setLineDash([])
+    }
+    function shade(pts,color,opacity=.15) {
+      c.beginPath()
+      for(const [x,y] of pts) c.lineTo(x,y)
+      c.fillStyle=color
+      c.globalAlpha=opacity
+      c.fill()
+      c.globalAlpha=1
+    }
+    function label(x,y,str,color=gray,align='center',font=13) {
+      c.textAlign=align
+      c.textBaseline='middle'
+      c.fillStyle=color
+      c.font=font+'px -apple-system,"PingFang SC",sans-serif'
+      c.fillText(str,x,y)
+    }
+    function dot(x,y,color,r=4) {
+      c.beginPath()
+      c.arc(x,y,r,0,Math.PI*2)
+      c.fillStyle=color
+      c.fill()
+      c.strokeStyle=paper
+      c.lineWidth=1.6
+      c.stroke()
+    }
+    function axes(title,max,top=0,bottom=h,step=1) {
+      const X=t=>30+(w-58)*t/2, Y=y=>bottom-30-(bottom-top-66)*y/max
+      label(5,top+12,title,gray,'left')
+      label(w-3,bottom-10,'秒',gray,'right')
+      for(let i=0;i<=max;i+=step){
+        stroke([[X(0),Y(i)],[X(2),Y(i)]],i?grid:axis)
+        if(i)label(X(0)-9,Y(i),i,gray,'right')
+      }
+      for(let t=0;t<=2;t+=.5){
+        stroke([[X(t),Y(0)],[X(t),Y(max)]],t?grid:axis)
+        label(X(t),Y(0)+19,t)
+      }
+      const points=(fn,from=0,to=2)=>Array.from({length:81},(_,i)=>{
+        const t=from+(to-from)*i/80
+        return [X(t),Y(fn(t))]
+      })
+      function curve(fn,color,thick=2.5,dash=[]) {
+        stroke(points(fn),color,thick,dash)
+      }
+      function line(x,y,u,v,color=axis,thick=1.5,dash=[]) {
+        stroke([[X(x),Y(y)],[X(u),Y(v)]],color,thick,dash)
+      }
+      function tangent(t,y,k,span=.42) {
+        const l=Math.min(t,span,k?y/k:2), r=Math.min(2-t,span,k?(max-y)/k:2)
+        line(t-l,y-k*l,t+r,y+k*r,b,2)
+      }
+      return {X,Y,points,curve,line,tangent}
+    }
+    return {w,h,c,a,b,ink,gray,axis,grid,paper,stroke,shade,label,dot,axes}
+  }
+
+  function race({w,h,c,a,b,grid,gray,axis,stroke,label}) {
+    const t=val('race-time'), size=Math.min(1.1,w/414), X=s=>55*size+8+s*(w-80*size-14)/5
+    const lanes=[h*.32,h*.73]
+    for(let i=0;i<=5;i++) {
+      stroke([[X(i),9],[X(i),h-31]],grid,1,[3,4])
+      label(X(i),h-14,i===5?'5 米':i)
+    }
+    lanes.forEach((y,car)=>{
+      const color=car?b:a, s=distance(car,t), x=X(s)
+      stroke([[6,y],[w-6,y]],axis)
+      stroke([[X(0),y],[x,y]],color,2.6)
+      // A front axle is the tracked point. Wheel spokes rotate with distance.
+      c.save()
+      c.translate(x,y)
+      c.scale(size,size)
+      c.fillStyle=color
+      c.beginPath()
+      c.moveTo(-50,-9)
+      c.lineTo(-48,-21)
+      c.lineTo(-40,-23)
+      c.quadraticCurveTo(-35,-34,-26,-34)
+      c.lineTo(-16,-34)
+      c.quadraticCurveTo(-10,-34,-3,-23)
+      c.quadraticCurveTo(12,-22,13,-14)
+      c.lineTo(13,-8)
+      c.lineTo(-49,-8)
+      c.fill()
+      c.fillStyle=getComputedStyle(story).getPropertyValue('--sheet')
+      c.beginPath()
+      c.moveTo(-36,-23);c.lineTo(-30,-31);c.lineTo(-23,-31);c.lineTo(-23,-23)
+      c.closePath();c.fill()
+      c.beginPath()
+      c.moveTo(-20,-31);c.lineTo(-14,-31);c.lineTo(-7,-23);c.lineTo(-20,-23)
+      c.closePath();c.fill()
+      c.fillRect(7,-18,5,3)
+      c.fillRect(-20,-20,5,1.5)
+      for(const dx of [-36,0]){
+        c.save()
+        c.translate(dx,-7)
+        c.rotate(s*8)
+        c.beginPath();c.arc(0,0,7,0,7)
+        c.fillStyle='#34403d';c.fill()
+        c.strokeStyle='#f9f6ed';c.lineWidth=1.6;c.stroke()
+        stroke([[-3,0],[3,0]],'#f9f6ed',1.6)
+        stroke([[0,-3],[0,3]],'#f9f6ed',1.6)
+        c.restore()
+      }
+      c.restore()
+      label(x>w*.64?x-59*size:x+22*size,y-20*size,car?'乙':'甲',color,x>w*.64?'right':'left',14)
+      byId(car?'speed-b':'speed-a').textContent=speed(car,t).toFixed(2)+' 米/秒'
+    })
+    const delta=distance(1,t)-distance(0,t)
+    const note=!t?'两车从同一个起点出发。':t===2?'甲车走了 4 米，乙车走了 5 米。':'乙车领先 '+(delta<.001?'不到 0.001':fmt(delta))+' 米。'
+    byId('race-result').textContent=note
+    byId('race').setAttribute('aria-label',fmt(t)+' 秒，'+note)
+    setOutput('race-time',t.toFixed(3)+' 秒')
+  }
+
+  function trace({axes,a,b,shade,dot}, figure) {
+    const gap=figure.querySelector('[aria-pressed=true]').dataset.view==='gap'
+    const {X,Y,line,curve}=axes(gap?'乙车速度 − 甲车速度（米/秒）':'速度（米/秒）',gap?1:4)
+    for(const t of [0,1]) {
+      const y=gap?0:t*2
+      shade([[X(t),Y(y)],[X(t+.5),Y(gap?1:y+2)],[X(t+1),Y(gap?0:y+2)]],b,.2)
+    }
+    if(!gap) curve(t=>speed(0,t),a)
+    curve(t=>speed(1,t)-(gap?speed(0,t):0),b,2.5,gap?[]:[7,4])
+    for(const t of [0,1,2])dot(X(t),Y(gap?0:2*t),gap?b:a)
+    byId('trace-note').textContent=gap?'每隔半秒，速度差依次为 0、1、0、1、0 米／秒。两个三角形的面积之和是 1 米。':'甲车是绿实线，乙车是橙虚线。三个实心点都是两车共同的测速记录。'
+  }
+
+  function bounds({axes,a,b,shade},figure,car) {
+    const n=val('parts'), dt=2/n
+    const {X,Y,line,curve}=axes('速度（米/秒）',4)
+    let lo=0, hi=0
+    for(let i=0;i<n;i++) {
+      const t=i*dt, u=(i+1)*dt, low=speed(car,t), high=speed(car,u)
+      lo+=low*dt
+      hi+=high*dt
+      for(const [y,z,col,alpha] of [[0,low,a,.14],[low,high,b,.35]]){
+        shade([[X(t),Y(y)],[X(t),Y(z)],[X(u),Y(z)],[X(u),Y(y)]],col,alpha)
+        line(t,y,t,z,col,.7)
+        line(t,z,u,z,col,1)
+      }
+    }
+    curve(t=>speed(car,t),a)
+    setOutput('parts',n+' 段')
+    values('bound-values','低估 '+fmt(lo)+' 米','高估 '+fmt(hi)+' 米')
+    byId('bound-note').textContent='两者相差 '+fmt(hi-lo)+' 米。'
+  }
+
+  function zoom({axes,a,b,axis,dot}) {
+    const u=val('step-time'), t=1+u
+    const {X,Y,line,curve}=axes('位置（米）',4)
+    curve(x=>x*x,axis,2)
+    line(.5,0,2,3,a,2)
+    if(u){
+      line(1,1,t,t*t,b,1.8,[5,4])
+      line(t,0,t,t*t,b,1,[3,4])
+      dot(X(t),Y(t*t),b)
+    }
+    dot(X(1),Y(1),a)
+    values('slope-values','切线斜率 2',u?'割线斜率 '+fmt(2+u):'两点重合')
+    setOutput('step-time',fmt(u)+' 秒')
+    byId('zoom-note').textContent=u?'绿色切线给出的估计与实际位移相差 '+fmt(u*u,4)+' 米。':'此时差商没有定义，瞬时速度由极限给出。'
+  }
+
+  function coupled({axes,a,b,h,dot,shade},figure,car) {
+    const t=val('until'), s=distance(car,t), v=speed(car,t)
+    const pos=axes('位置（米）',5,0,h/2), vel=axes('速度（米/秒）',4,h/2,h)
+    const fn=x=>speed(car,x)
+    pos.curve(x=>distance(car,x),a)
+    pos.tangent(t,s,v)
+    const corners=[0,.5,1,1.5].filter(x=>x<t).concat(t)
+    shade([...corners.map(x=>[vel.X(x),vel.Y(fn(x))]),[vel.X(t),vel.Y(0)]],a,.2)
+    vel.curve(fn,a)
+    for(const [plot,y] of [[pos,s],[vel,v]]) {
+      plot.line(t,0,t,y,b,1.6)
+      plot.line(0,y,t,y,b,1,[3,4])
+      dot(plot.X(t),plot.Y(y),b)
+    }
+    values('pair-values','位移 '+fmt(s,6)+' 米','速度 '+fmt(v)+' 米/秒')
+    setOutput('until',fmt(t)+' 秒')
+    byId('pair-note').textContent='下图阴影面积对应 '+fmt(s,6)+' 米的位移。'
+  }
+
+  function shift({axes,a,b,axis,dot}) {
+    const start=val('initial'), end=start+4
+    const {X,Y,line,curve}=axes('位置（米）',14,0,undefined,2)
+    curve(t=>t*t,axis,2,[6,4])
+    curve(t=>start+t*t,a)
+    line(0,start,2,start,b,1,[3,4])
+    line(2,start,2,end,b,2)
+    dot(X(0),Y(start),a)
+    dot(X(2),Y(end),b)
+    values('initial-values','起点 '+start+' 米','终点 '+end+' 米')
+    setOutput('initial',start+' 米')
+  }
+
+  function middle({axes,a,b,axis,dot,label},figure,car) {
+    const mean=distance(car,2)/2, xi=car?9/8:1
+    const {X,Y,line,curve}=axes('速度（米/秒）',4)
+    curve(t=>speed(car,t),a)
+    line(1,0,1,2,axis,1.4,[3,3])
+    dot(X(1),Y(2),a)
+    line(0,mean,2,mean,b,1.6,[6,4])
+    line(xi,0,xi,mean,b,1.4,[3,3])
+    dot(X(xi),Y(mean),b)
+    label(X(0)+7,Y(mean)-13,'平均速度 '+mean,b,'left')
+    byId('middle-note').textContent=car?'绿点在第 1 秒末。乙车要到 1.125 秒时，才达到平均速度。':'甲车在第 1 秒末恰好达到平均速度，两个点重合。'
+  }
+
+  const plots={race,trace,bounds,zoom,coupled,'origin-shift':shift,middle}
+  function refresh(el) {
+    if (!el.clientWidth) return
+    const figure=el.closest('figure')
+    const car=Number(figure.querySelector('[data-car][aria-pressed=true]')?.dataset.car || 0)
+    plots[el.id](surface(el),figure,car)
+  }
+  const observer=new ResizeObserver(entries=>entries.forEach(entry=>refresh(entry.target)))
+  const charts=Array.from(story.querySelectorAll('canvas'))
+  for(const el of charts) {
+    const figure=el.closest('figure')
+    const choice=figure.querySelectorAll('.story-choice button')
+    for(const button of choice)button.onclick=()=>{
+      for(const option of choice)option.setAttribute('aria-pressed',String(option===button))
+      refresh(el)
+    }
+    const input=figure.querySelector('input')
+    if(input)input.oninput=()=>refresh(el)
+    observer.observe(el)
+  }
+  byId('theme').addEventListener('click',()=>charts.forEach(refresh))
+
+  const time=byId('race-time'), play=byId('race-play')
+  let frame=null
+  function syncPlay(){
+    const mode=frame!==null?1:+time.value===2?2:0
+    play.replaceChildren(byId('race-icons').content.children[mode].cloneNode(true))
+    play.title=['慢放两秒行程','暂停','重新播放'][mode]
+    play.setAttribute('aria-label',play.title)
+  }
+  function pause(){
+    cancelAnimationFrame(frame)
+    frame=null
+    syncPlay()
+  }
+  play.onclick=()=>{
+    if(frame!==null)return pause()
+    if(+time.value===2)time.value=0
+    const start=performance.now()-time.value*3000
+    function tick(now) {
+      time.value=Math.max(0,Math.min(2,(now-start)/3000))
+      refresh(byId('race'))
+      if(+time.value>=2||story.hidden)return pause()
+      frame=requestAnimationFrame(tick)
+    }
+    frame=requestAnimationFrame(tick)
+    syncPlay()
+  }
+  time.addEventListener('input',pause)
+  byId('race-reset').onclick=()=>{
+    time.value=0
+    pause()
+    refresh(byId('race'))
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+  window.addEventListener('hashchange',()=>{if(story.hidden)pause()})
+})()
 </script></html>
 
 <!--The MIT License (MIT)

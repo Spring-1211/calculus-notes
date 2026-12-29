@@ -146,7 +146,7 @@ q('#menu').onclick=()=>drawer.showModal()
 
 drawer.onclick=e=>{if(e.clientX>drawer.offsetWidth)drawer.close()}
 const navLinks=all('nav a')
-const formulaPage=q('#formulas'),methodPage=q('#ideas')
+const formulaPage=q('#formulas'),methodPage=q('#ideas'),storyPage=q('#story')
 let current=-1
 function highlight(){
  if(methodPage.hidden)return
@@ -173,33 +173,35 @@ function route(){
  const target=document.getElementById(id)
  const reference=target?ref.contains(target):home==='reference'
  const methods=target?methodPage.contains(target):home!=='formulas'
- const active=reference?2:Number(methods)
+ const story=storyPage.contains(target)
+ const active=story?3:reference?2:Number(methods)
+ storyPage.hidden=!story
  ref.hidden=!reference
  lessons.hidden=reference
  if(methods)catalog(reference)
- formulaPage.hidden=methods
+ formulaPage.hidden=methods||story
  methodPage.hidden=!methods
- document.title=(reference?'常见公式':methods?'基础知识':'五个模块')+' · 一元微积分'
+ document.title=(story?'一个故事 · 三次测速':navLinks[active].textContent)+' · 一元微积分'
  navLinks.forEach((link,i)=>{
  link.classList.toggle('active',i===active)
  if(i===active)link.setAttribute('aria-current','page')
  else link.removeAttribute('aria-current')
  })
  if(history.state?.readingY!=null)window.scrollTo({top:history.state.readingY,behavior:'instant'})
- else if(target&&target!==methodPage&&target!==formulaPage&&target!==ref)target.scrollIntoView({behavior:'instant'})
+ else if(target&&target!==methodPage&&target!==formulaPage&&target!==ref&&target!==storyPage)target.scrollIntoView({behavior:'instant'})
  else window.scrollTo({top:0,behavior:'instant'})
  highlight()
 }
 function go(id){
  if(drawer.open)drawer.close()
  if(location.hash==='#'+id){
-  if(['formulas','ideas','reference'].includes(id))window.scrollTo({top:0})
+  if(navLinks.some(link=>link.hash==='#'+id))window.scrollTo({top:0})
   else document.getElementById(id).scrollIntoView()
  }
  else location.hash=id
 }
 
-q('#back-top').onclick=e=>{e.preventDefault();go(methodPage.hidden?'formulas':ref.hidden?'ideas':'reference')}
+q('#back-top').onclick=e=>{e.preventDefault();go(q('nav a.active').hash.slice(1))}
 const feedback=q('#feedback'), sectionChoice=q('#feedback-section'), note=q('#feedback-text')
 const notice=q('#feedback-status'), share=q('#feedback-share')
 q('#feedback-open').onclick=()=>{

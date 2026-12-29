@@ -1,0 +1,105 @@
+/* Four destinations stay visible beside the reading tools. */
+@media (max-width:720px){
+  header nav{gap:16px;font-size:14px}
+  header .reading-tools{margin-left:0}
+  header .brand{font-size:16px;gap:4px;white-space:nowrap}
+}
+@media (max-width:570px){
+  header nav{gap:12px;font-size:13px}
+  header .brand{font-size:15px}
+}
+@media (max-width:479px){
+  header .brand span{display:none}
+  header .brand i{width:22px}
+  header nav{justify-content:space-between;flex:1;gap:0;margin-inline:6px}
+  header .wrap{gap:6px}
+  header .reading-tools button{width:32px}
+}
+@media (max-width:359px){
+  header nav{margin-inline:2px;font-size:12px}
+  header .wrap{gap:4px}
+  header .reading-tools button{width:29px}
+}
+
+#story{max-width:none;margin:0 auto;--scene-gap:72px}
+#story .scene{
+  display:grid;grid-template-columns:minmax(0,44fr) minmax(0,49fr);
+  align-items:center;column-gap:7%;row-gap:30px;
+  padding-block:var(--scene-gap);border-bottom:1px solid var(--line)
+}
+#story .opening{background:var(--sheet);box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(0 -100vmax)}
+#story h1,#story h2{margin:0 0 22px}
+#story h1{font-size:44px}
+#story h2{font-size:30px}
+#story p{line-height:1.96;text-wrap:pretty}
+#story strong,#story .story-key,#story .car-a{color:var(--blue)}
+#story .car-b,#story output{color:var(--warm)}
+#story .question{font:600 22px/1.65 "Songti SC","Noto Serif CJK SC",serif}
+#story .katex-display{margin:22px 0}
+#story table{border-collapse:collapse;width:100%;margin:24px 0;border-top:1px solid var(--line);font-size:16px}
+#story table :is(td,th){width:25%;padding:10px 0;background:none;text-align:center;min-width:0;border-bottom:1px solid var(--line);font-weight:500}
+#story table :is(td,th):first-child{text-align:left}
+#story table td{font:19px KaTeX_Main,serif}
+#story caption{caption-side:bottom;text-align:right;color:var(--soft);font-size:13px;padding-top:7px}
+#story figure{font-size:15px;line-height:1.8;font-variant-numeric:tabular-nums}
+#story figcaption{color:var(--soft);text-align:center;margin:14px auto 0;text-wrap:pretty}
+#story canvas{height:288px;margin:10px 0}
+#story #race{height:224px;margin:4px 0 10px}
+#story #coupled{height:420px}
+#story label{min-width:0;gap:14px;min-height:42px}
+#story input{height:38px;min-width:0;margin:0;width:50px}
+#story output{font-family:inherit;font-style:normal;font-size:15px;min-width:68px}
+#story .story-values{display:flex;align-items:center;justify-content:center;gap:22px;white-space:nowrap;min-height:32px}
+#story .story-values b{font-weight:500}
+#story .story-choice{display:flex;justify-content:center;gap:26px;margin-bottom:18px;color:var(--soft)}
+#story .story-choice button{min-height:40px;border-bottom:2px solid transparent}
+#story .story-choice [aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:600}
+#story .transport{display:flex;align-items:center;gap:14px}
+#story .transport label{flex:1}
+#story .transport button{width:40px;height:40px;display:grid;place-items:center;color:var(--soft)}
+#story #race-play{color:var(--blue);border-radius:50%;border:1px solid currentColor}
+#story #race-play:hover{background:var(--blue);color:var(--sheet)}
+#story #race-result{min-height:2em}
+#story :focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+#story .story-ending{max-width:680px;margin:auto;padding-block:var(--scene-gap)}
+#story details{margin:32px 0 12px;border-top:1px solid var(--line)}
+#story summary{color:var(--blue);justify-content:space-between}
+#story details[open]{padding-bottom:26px}
+#story .jump{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:960px){
+  #story .katex-display{font-size:.87em}
+}
+@media(max-width:860px){
+  #story{--scene-gap:52px;max-width:600px}
+  #story .scene{grid-template-columns:minmax(0,1fr)}
+  #story .opening{padding-top:34px}
+  #story .scene figure{width:100%;max-width:530px;justify-self:center}
+  #story h1{font-size:36px}
+  #story h2{font-size:27px}
+}
+@media(max-width:570px){
+  #story{--scene-gap:42px;font-size:16px}
+  #story .opening{padding-top:24px;row-gap:18px}
+  #story h1{font-size:32px}
+  #story h2{font-size:25px}
+  #story h1,#story h2{margin-bottom:16px}
+  #story p{line-height:1.88}
+  #story p+p{margin-top:14px}
+  #story .question{font-size:20px}
+  #story table{margin:17px 0;font-size:14px}
+  #story table :is(td,th){padding:6px 0}
+  #story figure{font-size:14px}
+  #story figcaption{margin-top:10px}
+  #story .story-values{gap:15px}
+  #story canvas{height:220px}
+  #story #race{height:162px}
+  #story #coupled{height:358px}
+  #story .story-choice{margin-bottom:9px}
+  #story summary{font-size:16px}
+  #story .transport,#story label{gap:10px}
+  #story output{font-size:14px;min-width:60px}
+}
+@media(max-width:365px){
+  #story .story-values{font-size:13px;gap:10px}
+  #story .katex-display{font-size:.79em}
+}
