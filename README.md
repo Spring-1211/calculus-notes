@@ -4,7 +4,7 @@
 
 下载后用浏览器打开即可，公式、字体与交互图均已内嵌。
 
-[五个模块](https://spring-1211.github.io/calculus-notes/) · [基础知识](https://spring-1211.github.io/calculus-notes/#ideas) · [常见公式](https://spring-1211.github.io/calculus-notes/#reference) · [一个故事](https://spring-1211.github.io/calculus-notes/#story)
+[观其大略](https://spring-1211.github.io/calculus-notes/) · [五个模块](https://spring-1211.github.io/calculus-notes/#formulas) · [基础知识](https://spring-1211.github.io/calculus-notes/#ideas) · [常见公式](https://spring-1211.github.io/calculus-notes/#reference) · [一个故事](https://spring-1211.github.io/calculus-notes/#story)
 
 **[三次测速](https://spring-1211.github.io/calculus-notes/#story)**　两辆车并排出发，三次测速的读数都一样。两秒后，它们还并排吗？
 
@@ -18,6 +18,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| overview.tpl、overview.js、overview.css | 默认首页「观其大略」的八节内容、联动图与图解、排版 |
 | layout.tpl | 五个模块、基础知识、目录与图注 |
 | reference.tpl | 公式表，行内公式用美元符号包围，行间公式在起始美元符号后加空格 |
 | app.js | 页面导航与主要图形 |

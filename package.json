@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node --check app.js && node --check insights.js && node --check story.js && npm run build && node check.cjs"
+    "test": "node --check app.js && node --check insights.js && node --check story.js && node --check overview.js && npm run build && node check.cjs"
   },
   "dependencies": {
     "katex": "0.19.4",

@@ -162,7 +162,7 @@ function highlight(){
  if(rel<0||rel+active.offsetHeight>rail.clientHeight)rail.scrollTop+=rel-rail.clientHeight/2
  }
 }
-const home=location.pathname.endsWith('/reference.html')?'reference':location.pathname.endsWith('/methods.html')?'ideas':'formulas'
+const home=location.pathname.endsWith('/reference.html')?'reference':location.pathname.endsWith('/methods.html')?'ideas':'overview'
 history.scrollRestoration='manual'
 document.addEventListener('click',event=>{
  const link=event.target.closest('a[href^="#"]')
@@ -170,16 +170,19 @@ document.addEventListener('click',event=>{
 })
 function route(){
  const id=location.hash.slice(1)||home
- const target=document.getElementById(id)
- const reference=target?ref.contains(target):home==='reference'
- const methods=target?methodPage.contains(target):home!=='formulas'
+ const target=document.getElementById(id==='top'?'overview':id)||document.getElementById(home)
+ const reference=ref.contains(target)
+ const methods=methodPage.contains(target)
  const story=storyPage.contains(target)
- const active=story?3:reference?2:Number(methods)
+ const overview=q('#overview')
+ overview.hidden=!overview.contains(target)
+ const page=reference?ref:methods?methodPage:story?storyPage:overview.hidden?formulaPage:overview
+ const active=navLinks.findIndex(link=>link.hash==='#'+page.id)
  storyPage.hidden=!story
  ref.hidden=!reference
  lessons.hidden=reference
  if(methods)catalog(reference)
- formulaPage.hidden=methods||story
+ formulaPage.hidden=page!==formulaPage
  methodPage.hidden=!methods
  document.title=(story?'一个故事 · 三次测速':navLinks[active].textContent)+' · 一元微积分'
  navLinks.forEach((link,i)=>{
@@ -188,7 +191,7 @@ function route(){
  else link.removeAttribute('aria-current')
  })
  if(history.state?.readingY!=null)window.scrollTo({top:history.state.readingY,behavior:'instant'})
- else if(target&&target!==methodPage&&target!==formulaPage&&target!==ref&&target!==storyPage)target.scrollIntoView({behavior:'instant'})
+ else if(target!==page)target.scrollIntoView({behavior:'instant'})
  else window.scrollTo({top:0,behavior:'instant'})
  highlight()
 }
@@ -240,7 +243,7 @@ share.onclick=async()=>{
  try{await navigator.share({text})}
  catch(err){if(err.name!=='AbortError')notice.textContent='无法打开分享菜单，请复制反馈。'}
 }
-q('.brand').onclick=e=>{e.preventDefault();go('formulas')}
+q('.brand').onclick=e=>{e.preventDefault();go('overview')}
 window.addEventListener('scroll',highlight,{passive:true})
 window.addEventListener('resize',highlight)
 window.addEventListener('hashchange',route)

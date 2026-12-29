@@ -7,6 +7,7 @@ body:
     attributes:
       label: 所在板块
       options:
+        - 观其大略
         - 五个模块
         - 基础知识
         - 常见公式
