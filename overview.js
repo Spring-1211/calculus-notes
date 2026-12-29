@@ -1,5 +1,5 @@
 ;(function(){
- const charts=all('#overview canvas')
+ const charts=all('canvas[data-ov],#ov-motion')
  function render(el){
   const w=el.clientWidth,h=el.clientHeight
   if(!w)return

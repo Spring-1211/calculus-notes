@@ -18,7 +18,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| overview.tpl、overview.js、overview.css | 默认首页「观其大略」的九节内容与运动示例、联动图、排版 |
+| overview.tpl、overview.js、overview.css | 「观其大略」九节内容与排版，及「一个故事」沿用的对照图和位置、速度联动图 |
 | layout.tpl | 五个模块、基础知识、目录与图注 |
 | reference.tpl | 公式表，行内公式用美元符号包围，行间公式在起始美元符号后加空格 |
 | app.js | 页面导航与主要图形 |

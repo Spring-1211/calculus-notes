@@ -272,7 +272,7 @@
     plots[el.id](surface(el),figure,car)
   }
   const observer=new ResizeObserver(entries=>entries.forEach(entry=>refresh(entry.target)))
-  const charts=Array.from(story.querySelectorAll('canvas'))
+  const charts=Object.keys(plots).map(byId)
   for(const el of charts) {
     const figure=el.closest('figure')
     const choice=figure.querySelectorAll('.story-choice button')

@@ -89,6 +89,25 @@
     </figure>
   </section>
 
+  <section class="scene" id="story-limits">
+    <div>
+      <h2>两种极限，哪里不同？</h2>
+      <p>车沿直线行驶，位置是时间的函数。已知位置，怎样求出某一刻的速度？反过来，已知每一刻的速度，怎样求出一段时间内的位移？</p>
+      <p>求瞬时速度，固定一个时刻，让计算平均速度的时间间隔趋于零。</p>
+      <p>求位移，保留整段时间，把它分得越来越细，让最长一段的时长趋于零。</p>
+    </div>
+    <figure>
+    <div class="ov-pair">
+     <a href="#formula2"><h3>微分学</h3><p>从位置求速度</p>
+      <canvas data-ov="local" role="img" aria-label="切线斜率表示这一点的变化率"></canvas>
+      <span>位置图上切线的斜率</span></a>
+     <a href="#formula4"><h3>积分学</h3><p>从速度求位移</p>
+      <canvas data-ov="sum" role="img" aria-label="图中阴影的面积表示累积量"></canvas>
+      <span>速度图下的有向面积</span></a>
+    </div>
+    </figure>
+  </section>
+
   <section class="scene">
     <div>
       <h2>同一段路，两种算法</h2>
@@ -98,7 +117,10 @@
       <p>从时刻 $a$ 加到时刻 $b$。左边，上一段的终点就是下一段的起点，中间各项依次抵消。右边，每一项都是一个小矩形的面积，加起来就是黎曼和。</p>
       <p>两车的速度都连续。当最长一段的时长趋于零，黎曼和就趋于定积分。</p>
       <div class="story-key">$ s(b)-s(a)=\int_a^b v(t)\,\mathrm dt.$</div>
-      <p><strong>位置图上的高度差，等于速度图下的有向面积。</strong>这就是牛顿–莱布尼茨公式在这段行程中的含义。</p>
+      <p><strong>位置图上的高度差，等于速度图下的有向面积。</strong></p>
+      <p>把位置换成任意在 $[a,b]$ 上连续可导的函数 $F$，同样的推导给出<a href="#formula5">微积分基本定理</a>中的牛顿–莱布尼茨公式。</p>
+      $ \int_a^b F'(x)\,\mathrm dx=F(b)-F(a).$
+      <p>把变化率沿区间累积，得到的就是终值减去初值。</p>
     </div>
     <figure>
       <div class="story-choice" role="group" aria-label="比较位置与速度">
@@ -130,10 +152,32 @@
     </figure>
   </section>
 
+  <section class="scene" id="ov-core">
+    <div>
+      <h2>一个具体的例子</h2>
+      <p>让甲车按原来的规律 $s(t)=t^2$ 继续开到第 3 秒末。从第 1 秒末到第 3 秒末，它从 1 米处开到 9 米处，位移是 8 米。</p>
+      <p>只看速度 $v(t)=2t$，也能算出这 8 米。每小段用起始速度乘以时长，得到一个矩形的面积。分得越细，矩形的总面积越接近梯形的面积。</p>
+      <div class="story-key">$ s(3)-s(1)=\int_1^3 2t\,\mathrm dt=8.$</div>
+      <p>若把终点改为时刻 $b$，只要知道第 1 秒末的位置，就能求出终点的位置。</p>
+      $ s(b)=s(1)+\int_1^b v(t)\,\mathrm dt.$
+      <p>再把 8 米除以 2 秒，得到平均速度 4&nbsp;米/秒。它既是位置图上弦的斜率，也是速度图上梯形的平均高度。</p>
+    </div>
+    <figure class="ov-lab">
+     <div class="ov-modes" role="group" aria-label="比较两幅图">
+      <button aria-pressed="true" type="button">位移</button><button aria-pressed="false" type="button">平均速度</button>
+     </div>
+     <div id="ov-values"></div>
+     <canvas id="ov-motion" role="img" aria-label="位置和速度"></canvas>
+     <label>终点时刻<input type="range" id="ov-end" min="1" max="3" step=".01" value="3"><output for="ov-end"></output></label>
+     <label>等分段数<input type="range" id="ov-n" min="1" max="32" value="4"><output for="ov-n"></output></label>
+     <figcaption id="ov-note"></figcaption>
+    </figure>
+  </section>
+
   <section class="scene">
     <div>
       <h2>哪一刻恰好达到平均速度？</h2>
-      <p>再看第 1 秒末的读数。甲车两秒走了 4 米，平均速度是 2&nbsp;米/秒，恰好等于正中间这一刻的速度。乙车呢？</p>
+      <p>回到两车出发后的头两秒。甲车走了 4 米，平均速度是 2&nbsp;米/秒，恰好等于第 1 秒末的速度。乙车呢？</p>
       <p>乙车两秒走了 5 米，平均速度是 2.5&nbsp;米/秒。第 1 秒末，它的速度只有 2&nbsp;米/秒。接下来半秒，车速均匀增加了 2&nbsp;米/秒。增加 0.5&nbsp;米/秒只需这半秒的四分之一，所以乙车在 1.125 秒时达到平均速度。</p>
       <p>平均速度介于最低速度和最高速度之间。速度连续，就一定能取到这个平均值。用公式写出来，就是积分中值定理。</p>
       $ \frac{1}{b-a}\int_a^b v(t)\,\mathrm dt=v(\xi).$

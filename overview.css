@@ -21,12 +21,13 @@
 .ov-quote{margin:0 0 32px;padding-bottom:22px;border-bottom:1px solid var(--line);font:500 19px/1.9 "Songti SC","Noto Serif CJK SC",serif;text-wrap:pretty}
 .ov-quote cite{display:block;text-align:right;margin-top:6px;color:var(--blue);font:italic 17px Georgia,serif}
 .ov-book h2 small{font:400 16px/1.6 "PingFang SC",sans-serif;color:var(--soft);white-space:nowrap}
-#ov-links a[href="#ov-core"]{font-size:14px;padding:6px 0 9px 43px;color:var(--soft)}
+@media(min-width:861px){
+ .ov-quote{text-wrap:balance}
+ .ov-quote cite{padding-right:32px}
+}
 #ov-links a[aria-current=location]{color:var(--blue)}
 #ov-links a{font-size:15px;line-height:1.5;gap:10px;padding-inline:8px 0}
 #ov-links a i{min-width:24px}
-#ov-core{margin-top:36px;border:0;padding-top:0}
-#ov-core h2{font-size:21px;color:var(--blue)}
 @media(max-width:540px){
  .ov-quote{font-size:17px;margin-bottom:24px;padding-bottom:14px}
  .ov-book h2 small{display:block;font-size:15px;margin:4px 0 0 -.5em}
@@ -39,18 +40,16 @@
 .ov-book :is(strong,a,.katex-display){color:var(--blue)}
 .ov-book a:hover{text-decoration:underline;text-underline-offset:4px}
 .ov-book .katex-display{margin:21px 0}
-.ov-pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:32px 0 26px;padding:20px 0;background:var(--sheet)}
+.ov-pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:20px 0;background:var(--sheet)}
 .ov-pair a{min-width:0}
 .ov-pair h3{margin:0 0 4px}
-.ov-pair canvas{height:116px;width:85%;max-width:235px;margin:6px auto}
+#story .ov-pair canvas{height:116px;width:85%;max-width:235px;margin:6px auto}
 .ov-pair a+a{border-left:1px solid var(--line)}
-.ov-unity{text-align:center}
-.ov-unity a{display:inline-block;font-size:19px;font-weight:600;margin-bottom:6px}
-.ov-unity .katex-display{margin:10px 0}
-.ov-unity small,.ov-pair span,.ov-book figcaption,.ov-book .ov-aside{font-size:15px;color:var(--soft);line-height:1.8}
-.ov-lab,.ov-log{margin:26px auto 32px;text-align:center}
-.ov-lab{max-width:600px;background:var(--sheet);padding:18px 24px}
-.ov-lab canvas{height:398px;margin-block:8px}
+.ov-pair span,.ov-book figcaption,.ov-book .ov-aside{font-size:15px;color:var(--soft);line-height:1.8}
+.ov-log{margin:26px auto 32px;text-align:center}
+.ov-lab{text-align:center}
+#story #ov-motion{height:398px;margin-block:8px}
+#story .scene p a{color:var(--blue)}
 .ov-lab input{width:60px;height:36px}
 .ov-lab output{font:16px KaTeX_Main,serif;color:var(--warm)}
 .ov-lab figcaption{margin-top:12px}
@@ -85,12 +84,11 @@
  .ov-book h2{font-size:23px;gap:12px}
  .ov-book h2 i{font-size:18px!important}
  .ov-book h3{font-size:18px}
- .ov-pair{margin:20px 0;padding:14px 0}
- .ov-pair canvas{height:86px;margin:2px auto}
- .ov-pair p,.ov-pair span,.ov-book figcaption,.ov-unity small,.ov-book .ov-aside{font-size:14px}
+ .ov-pair{padding:14px 0}
+ #story .ov-pair canvas{height:86px;margin:2px auto}
+ .ov-pair p,.ov-pair span,.ov-book figcaption,.ov-book .ov-aside{font-size:14px}
  .ov-book .katex-display{font-size:.85em}
- .ov-lab{padding:12px}
- .ov-lab canvas{height:336px}
+ #story #ov-motion{height:336px}
  .ov-list>*{grid-template-columns:30% minmax(0,1fr);gap:15px;padding:18px 0}
  .ov-list canvas{height:87px}
  .ov-list p{font-size:14px;line-height:1.8}
