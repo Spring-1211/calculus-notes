@@ -28,7 +28,7 @@
   <div class="map-side">
    <a class="map-title" href="#chapter3">一元微分学</a>
    <div class="map-idea">局部的变化</div>
-   <svg viewBox="0 0 204 138" role="img" aria-label="原函数 F 在点 x₀ 处的切线斜率等于 f(x₀)">
+   <svg viewBox="0 0 204 138" role="img" aria-label="原函数 F 在 x 处的切线斜率等于 f(x)">
     <path class="map-axis" d="M16 6V114H198"/>
     <path class="map-limit" d="M45 99.78V114M161 20.22V114"/>
     <path class="map-guide" d="M103 60V114"/>
@@ -37,7 +37,7 @@
     <circle cx="103" cy="60" r="4.6"/>
     <text x="28" y="26">F</text>
     <text class="map-mark" x="45" y="131">a</text>
-    <text class="map-mark map-point" x="103" y="131">x<tspan dy="3" font-size="12">0</tspan></text>
+    <text class="map-mark map-point" x="103" y="131">x</text>
     <text class="map-mark" x="161" y="131">b</text>
    </svg>
    <div class="map-topics">
@@ -48,7 +48,7 @@
   <div class="map-side">
    <a class="map-title" href="#chapter6">一元积分学</a>
    <div class="map-idea">整体的累积</div>
-   <svg viewBox="0 0 204 138" role="img" aria-label="导函数在 x₀ 处的高度是 f(x₀)，阴影面积等于 F(b) 减 F(a)">
+   <svg viewBox="0 0 204 138" role="img" aria-label="导函数在 x 处的高度是 f(x)，阴影面积等于 F(b) 减 F(a)">
     <path class="map-area" d="M45 114V54.96Q103 -25.68 161 54.96V114Z"/>
     <path class="map-bound" d="M45 114V54.96M161 114V54.96"/>
     <path class="map-axis" d="M16 6V114H198"/>
@@ -57,7 +57,7 @@
     <circle cx="103" cy="14.64" r="4.6"/>
     <text x="28" y="26">f</text>
     <text class="map-mark" x="45" y="131">a</text>
-    <text class="map-mark map-point" x="103" y="131">x<tspan dy="3" font-size="12">0</tspan></text>
+    <text class="map-mark map-point" x="103" y="131">x</text>
     <text class="map-mark" x="161" y="131">b</text>
    </svg>
    <div class="map-topics">
@@ -69,7 +69,7 @@
  <div class="map-theorem">
   <a class="map-title" href="#chapter8">微积分基本定理</a>
   $ F'=f\;\Longrightarrow\;\int_a^b f(x)\,\mathrm dx=F(b)-F(a)$
-  <figcaption>在 $x_0$ 处，左图的切线斜率等于右图的高度。<br>从 $a$ 到 $b$，左图的净变化等于右图的阴影面积。</figcaption>
+  <figcaption>在 $x$ 处，左图的切线斜率等于右图的高度。<br>从 $a$ 到 $b$，左图的净变化等于右图的阴影面积。</figcaption>
  </div>
 </figure>
 <section id="ov-start">

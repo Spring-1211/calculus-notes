@@ -33,6 +33,11 @@ assert(html.includes('<option>一个故事</option>'))
 assert(fs.readFileSync('.github/ISSUE_TEMPLATE/feedback.yml','utf8').includes('- 一个故事'))
 for(const id of plots)assert(ids.has(id))
 const {speed,distance}=require('./story.js')
+assert(ids.has('trace-time') && ids.has('gap-values'))
+for(const [t,gap,lead] of [[.5,1,.25],[.75,.5,.4375],[1,0,.5],[2,0,1]]){
+  assert.equal(speed(1,t)-speed(0,t),gap)
+  assert.equal(distance(1,t)-distance(0,t),lead)
+}
 for(const car of [0,1]){
   assert.deepEqual([0,1,2].map(t=>speed(car,t)),[0,2,4])
   assert.equal(distance(car,2),car?5:4)

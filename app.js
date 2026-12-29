@@ -174,6 +174,11 @@ function route(){
  const reference=ref.contains(target)
  const methods=methodPage.contains(target)
  const story=storyPage.contains(target)
+ if(story){
+  for(let node=target;node!==storyPage;node=node.parentElement){
+   if(node.tagName==='DETAILS')node.open=true
+  }
+ }
  const overview=q('#overview')
  overview.hidden=!overview.contains(target)
  const page=reference?ref:methods?methodPage:story?storyPage:overview.hidden?formulaPage:overview

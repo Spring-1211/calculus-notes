@@ -340,7 +340,8 @@ article .katex-display,.theorem .katex-display{font-size:.94em}
 #chapters article{counter-increment:lesson;scroll-margin-top:16px}
 #chapters article+article{margin-top:76px;border-top:1px solid var(--line);padding-top:54px}
 #chapters h2::before{content:counter(lesson,decimal-leading-zero);font:italic 22px Georgia;color:var(--accent);margin-right:15px}
-.limits{margin-top:36px;scroll-margin-top:46px}
+.limits{margin-top:36px}
+.limits,#monotone{scroll-margin-top:46px}
 #chapters .limits h3{color:var(--ink);font-family:"Songti SC",serif;font-size:23px;margin-bottom:16px}
 .limit-row{border-top:1px solid var(--line);padding:20px 0 24px}
 .limit-row h4{color:var(--blue);margin:0;font-size:17px}
@@ -439,6 +440,8 @@ body:has(#feedback[open]){overflow:hidden}
 #reference .jump{display:inline-flex;align-items:center;gap:6px;margin-top:22px}
 .insight{background:var(--sheet);margin:26px 0 28px;padding:16px 22px 20px}
 .insight canvas{height:252px;max-width:590px;margin:auto}
+.insight canvas[data-graph="sector"]{height:clamp(240px,68vw,318px)}
+#seq-note{color:var(--ink)}
 .insight figcaption{font-size:15px;color:var(--soft);line-height:1.9;margin:16px auto 0;max-width:590px;text-wrap:pretty}
 .insight label{margin:12px auto 0;max-width:590px}
 .insight output{color:var(--warm);white-space:pre;font:15px KaTeX_Main,sans-serif}

@@ -46,7 +46,14 @@ function illustrate(el,ctx,k,w,h,green,orange,gray){
  rectangle(1,1-v,24,1,green)
  line(1,1,24,1,green,true);line(1,1-v,24,1-v,orange,true);line(1,0,24,0)
  label('1',1,1,-13);label('1 − ε',1,1-v,-4,7,orange,'right')
- for(let i=1;i<=24;i++){const y=1-1/i;line(i,0,i,y,gray,false,.5);dot(i,y,1/i<v?orange:green)}
+ // The slider uses hundredths. A point on the lower boundary is excluded.
+ const first=Math.floor(100/Math.round(100*v))+1
+ for(let i=1;i<=24;i++){const y=1-1/i;line(i,0,i,y,gray,false,.5);dot(i,y,i>=first?orange:green)}
+ line(first,0,first,1-1/first,orange,true,1.4)
+ label(String(first),first,0,0,16,orange)
+ const note='从第 '+first+' 项起，每一项与 1 的距离都小于 '+v.toFixed(2)+'。'
+ q('#seq-note').textContent=note+'数列只增不减，又始终小于 1，所以后面的项都留在阴影内。'
+ el.setAttribute('aria-label',note+'第一个橙点标出第 '+first+' 项。')
  label('1',1,0,0,16);label('n',24,0,14,0);read('ε = '+v.toFixed(2))
  }
  if(k==='growth'){
@@ -59,16 +66,32 @@ function illustrate(el,ctx,k,w,h,green,orange,gray){
  label(String(v),v,2,0,17,orange);read('n = '+v+'    '+fn(v).toFixed(4)+' 元')
  }
  if(k==='sector'){
- const angle=.83,r=Math.min((B-T)/Math.tan(angle),(R-L)/1.8)
- const x=Math.cos(angle),y=Math.sin(angle),t=Math.tan(angle)
- X=a=>w/2+(a-.5)*r;Y=b=>B-b*r
- trace([[0,0],[1,0],[1,t],[0,0]],orange,1.6,false,.12)
- const arc=samples(z=>Math.sqrt(1-z*z),x,1)
- trace([[0,0],...arc,[0,0]],green,0,false,.14)
- trace([[0,0],[1,0],[x,y],[0,0]],green,1.6,false,.16)
- trace(arc);line(1,0,1,t,orange,false,2)
- label('O',0,0,-10,12);label('A',1,0,6,14);label('B',x,y,-10,-11);label('T',1,t,10,-8,orange)
- label('x',.24,.1,0,0,orange);label('1',.52,0,0,15)
+ // 3-4-5 triangle, with a common scale for both axes.
+ const r=Math.min((h-48)*.75,(w-100)/1.08), angle=Math.atan2(4,3)
+ X=a=>(w-r-38)/2+a*r;Y=b=>h-29-b*r
+ const arc=Array.from({length:81},(_,i)=>[Math.cos(angle*i/80),Math.sin(angle*i/80)])
+ const ink=getComputedStyle(el).getPropertyValue('--ink')
+ trace([[0,0],...arc],green,0,false,.075)
+ line(0,0,1,0,gray,false,1.4);line(0,0,1,4/3,gray,false,1.5)
+ const d=8/r
+ trace([[.6-d,0],[.6-d,d],[.6,d]],gray,1.1)
+ trace([[1-d,0],[1-d,d],[1,d]],gray,1.1)
+ trace(arc,ink,2.2);line(.6,0,.6,.8,green,false,2.7);line(1,0,1,4/3,orange,false,2.7)
+ trace(arc.map(([a,b])=>[a*.17,b*.17]),gray,1.2)
+ label('O',0,0,-8,14,ink);label('H',.6,0,0,15,ink);label('A',1,0,0,15,ink)
+ label('B',.6,.8,-11,-9,ink);label('T',1,4/3,7,-9,ink)
+ label('1',.3,.4,-10,-7,ink);label('x',.22,.11,0,0,ink)
+ label('x',Math.cos(.62),Math.sin(.62),10,-7,ink)
+ function trig(name,x,y,dx,color){
+  const size=w<420?16:18
+  ctx.font=size+'px KaTeX_Main,serif';ctx.textAlign='left';ctx.fillStyle=color
+  const left=X(x)+dx, base=Y(y)
+  ctx.fillText(name,left,base)
+  const width=ctx.measureText(name).width
+  ctx.font='italic '+size+'px KaTeX_Main,serif'
+  ctx.fillText('x',left+width+3,base)
+ }
+ trig('sin',.6,.33,w<290?-40:-46,green);trig('tan',1,2/3,10,orange)
  }
  if(k==='range'){
  scale(0,Math.PI,-1,1)

@@ -78,16 +78,32 @@ $ 0<\lvert x-x_0\rvert<\delta\ \Longrightarrow\ \lvert f(x)-A\rvert<\varepsilon.
 <tr><td>$x_n\to A$</td><td>$n>N$</td><td>$\lvert x_n-A\rvert<\varepsilon$</td></tr>
 <tr><td>$x\to x_0$</td><td>$0<\lvert x-x_0\rvert<\delta$</td><td>$\lvert f(x)-A\rvert<\varepsilon$</td></tr>
 <tr><td>$x\to+\infty$</td><td>$x>X$</td><td>$\lvert f(x)-A\rvert<\varepsilon$</td></tr></table></div>
-<h3>单调有界准则</h3><figure class="insight"><canvas role="img" data-graph="sequence" aria-label="数列逐项上升，进入上确界下方的误差带后不再离开"></canvas><label>误差 ε<input type="range" min="0.06" max="0.4" step="0.01" value="0.18"><output></output></label><figcaption>$x_n=1-1/n$ 逐项增大。一旦进入上界 $1$ 下方宽为 $\varepsilon$ 的窄带，后面的项就留在带内。</figcaption></figure><p>单调有界数列必收敛。递增有上界的数列趋于它的上确界 $A$。因为 $A-\varepsilon$ 已不是上界，必有一项超过它，此后</p>
+<h3 id="monotone">单调有界准则</h3>
+<p>数列 $x_n=1-1/n$ 逐项递增，始终小于 $1$。从第几项起，它与 $1$ 的距离一直小于 $\varepsilon$？</p>
+$ \lvert x_n-1\rvert=\frac1n<\varepsilon\quad\Longleftrightarrow\quad n>\frac1\varepsilon $
+<figure class="insight">
+ <canvas role="img" data-graph="sequence" aria-label="橙点表示与 1 的距离小于允许误差的项"></canvas>
+ <label>允许误差<input aria-label="允许误差 ε" type="range" min="0.06" max="0.4" step="0.01" value="0.18"><output></output></label>
+ <figcaption id="seq-note" aria-live="polite"></figcaption>
+</figure>
+<p><strong>单调有界数列必收敛。</strong>递增有上界的数列趋于它的上确界，递减有下界的数列趋于它的下确界。</p>
+<p>以递增数列为例。设上确界为 $A$。任给 $\varepsilon>0$，$A-\varepsilon$ 都小于最小的上界 $A$，因此必有一项 $x_N>A-\varepsilon$。由单调性，后面各项都满足</p>
 $ A-\varepsilon<x_N\le x_n\le A\quad(n>N).$
 <p class="contrast"><b>对照</b>$(-1)^n$ 有界，但奇、偶子列的极限不同，数列发散。</p>
 <section class="limits" id="limits"><h3>两个重要极限</h3>
 <div class="limit-row">
 <h4>正弦极限</h4>
 $ \lim_{x\to0}\frac{\sin x}{x}=1 $
-<figure class="insight"><canvas role="img" data-graph="sector" aria-label="单位圆内接三角形、扇形和外切三角形共用一条半径"></canvas><figcaption>同一个角 $x$，三块区域依次包含。面积依次为 $\tfrac12\sin x$、$\tfrac12 x$、$\tfrac12\tan x$。</figcaption></figure><p><strong>单位圆夹逼</strong>取弧度 $0<x<\pi/2$。比较内接三角形、扇形与外切三角形的面积，得到</p>
-$ \sin x<x<\tan x \quad\Longrightarrow\quad \cos x<\frac{\sin x}{x}<1. $
-<p>两端都趋于 1。由 $\sin x/x$ 的偶对称性，左极限也为 1。</p>
+<p>在单位圆上，取 $\angle AOB=x$（弧度），其中 $0<x<\pi/2$。从 $B$ 向 $OA$ 作垂线，垂足为 $H$。过 $A$ 的切线与射线 $OB$ 交于 $T$。</p>
+<figure class="insight">
+ <canvas role="img" data-graph="sector" aria-label="单位圆中，垂线段 BH 长为 sin x，弧 AB 长为 x，切线段 AT 长为 tan x。"></canvas>
+ <figcaption>半径为 $1$，所以圆心角的弧度数 $x$ 恰好等于弧 $AB$ 的长度。</figcaption>
+</figure>
+<p><strong>用面积比较三段长度。</strong>三角形 $OAB$ 在扇形之内，扇形又在三角形 $OAT$ 之内。两个三角形的底都是 $OA=1$，高分别是 $BH$ 和 $AT$。比较三者的面积，得到</p>
+$ \frac12\sin x<\frac12 x<\frac12\tan x. $
+<p>约去 $\tfrac12$，再用 $\tan x=\sin x/\cos x$ 整理，得</p>
+$ \cos x<\frac{\sin x}{x}<1. $
+<p>当 $x\to0^+$ 时，两端都趋于 $1$。由夹逼准则，右极限为 $1$。又因 $\sin x/x$ 是偶函数，左极限也为 $1$。</p>
 </div>
 <div class="limit-row" id="expLimit">
 <h4>指数极限</h4>

@@ -168,14 +168,25 @@
   function trace({axes,a,b,shade,dot}, figure) {
     const gap=figure.querySelector('[aria-pressed=true]').dataset.view==='gap'
     const {X,Y,line,curve}=axes(gap?'乙车速度 − 甲车速度（米/秒）':'速度（米/秒）',gap?1:4)
-    for(const t of [0,1]) {
-      const y=gap?0:t*2
-      shade([[X(t),Y(y)],[X(t+.5),Y(gap?1:y+2)],[X(t+1),Y(gap?0:y+2)]],b,.2)
+    const t=val('trace-time'), va=speed(0,t), vb=speed(1,t)
+    // Each half-second is linear. Fill only the distance gained so far.
+    for(let start=0;start<t;start+=.5){
+      const end=Math.min(t,start+.5)
+      const lower=u=>[X(u),Y(gap?0:speed(0,u))]
+      const upper=u=>[X(u),Y(speed(1,u)-(gap?speed(0,u):0))]
+      shade([lower(start),upper(start),upper(end),lower(end)],b,.23)
     }
     if(!gap) curve(t=>speed(0,t),a)
     curve(t=>speed(1,t)-(gap?speed(0,t):0),b,2.5,gap?[]:[7,4])
     for(const t of [0,1,2])dot(X(t),Y(gap?0:2*t),gap?b:a)
-    byId('trace-note').textContent=gap?'每个三角形的底是 1 秒，高是 1 米/秒，面积对应半米。':'甲车沿实线匀加速，乙车沿虚线先加速、再匀速。三个点是两车共同的测速记录。'
+    const delta=distance(1,t)-distance(0,t)
+    line(t,0,t,gap?1:4,b,1.3,[3,3])
+    if(!gap)dot(X(t),Y(va),a)
+    dot(X(t),Y(gap?vb-va:vb),b)
+    setOutput('trace-time',fmt(t)+' 秒')
+    values('gap-values','速度差 '+fmt(vb-va)+' 米/秒','车距 '+fmt(delta,4)+' 米')
+    byId('trace').setAttribute('aria-label',gap?'乙车与甲车的速度差随时间的变化':'两车速度随时间的变化')
+    byId('trace-note').textContent=gap?'阴影面积就是乙车领先的距离。只要速度差仍为正，车距就还在增大。':'实线表示甲车的速度，虚线表示乙车的速度。两线之间的阴影面积就是此时的车距。'
   }
 
   function bounds({axes,a,b,shade},figure,car) {
