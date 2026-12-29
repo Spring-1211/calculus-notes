@@ -64,7 +64,37 @@
 .map-topics>div+div{color:var(--soft);font-size:16px;margin-top:3px}
 .map-topics a+a::before{margin-inline:10px}
 .ov-book .map-theorem .katex-display{margin:10px 0;font-size:1.06em}
-.map-theorem figcaption{text-wrap:balance}
+.map-theorem figcaption{display:grid;gap:7px;margin:16px auto 0;text-wrap:balance}
+.map-theorem figcaption>span{display:block}
+@media(max-width:600px){
+ .map-theorem figcaption{gap:13px;text-wrap:wrap}
+ .map-theorem figcaption>span>span:not(.katex){display:block}
+}
+.rule-pairs>a{display:block;border-top:1px solid var(--line);padding:25px 0}
+.rule-pairs strong{display:inline-flex;align-items:center;gap:9px}
+.rule-pairs strong svg{width:16px}
+.rule-pairs .rule-flow{align-items:center;gap:14px;color:var(--ink);font-size:18px}
+.rule-step{width:60px;position:relative;color:var(--soft);font-size:13px;text-align:center;bottom:14px;border-bottom:1px solid var(--axis);line-height:26px}
+.rule-step::after{content:"";position:absolute;width:6px;height:6px;border-top:1px solid var(--axis);border-right:1px solid var(--axis);right:0;bottom:-4px;transform:rotate(45deg)}
+@media(max-width:540px){
+ .rule-pairs .rule-flow{gap:9px;font-size:16px}
+ .rule-step{width:48px}
+}
+.rule-pairs p{color:var(--ink);margin:12px 0 0}
+.rule-pairs em{color:var(--warm);font-style:normal}
+.rule-eq{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:8px 0;margin:16px auto;line-height:1.6}
+.rule-pairs .rule-flow{display:flex;justify-content:center;margin:32px auto 20px}
+.rule-pairs>a>:last-child{margin-bottom:0}
+.ov-book .rule-pairs a:hover{text-decoration:none}
+.ov-book .rule-pairs a:hover strong{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:790px){
+ #chain-rule,#substitution,#by-parts{scroll-margin-top:48px}
+}
+@media(max-width:380px){
+ .rule-pairs .rule-eq{font-size:14px;gap:2px}
+ .rule-pairs .rule-flow{gap:6px;font-size:15px}
+ .rule-step{width:43px}
+}
 @media(max-width:600px){
  .course-map{margin-bottom:30px;padding-bottom:28px}
  .map-heading{font-size:28px}

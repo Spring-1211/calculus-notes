@@ -112,16 +112,20 @@ $ \lim_{x\to+\infty}\left(1+\frac1x\right)^x=\lim_{x\to0}(1+x)^{1/x}=e$
 <a class="jump" href="#limits">两个重要极限的由来 @arrow-up-right@</a></article>
 <article id="rules"><h2>积分方法与定积分</h2>
 <p class="lead">换元法倒用链式法则，分部积分倒用乘积法则。定积分还要跟踪起点和终点。</p>
-<h3>换元法</h3><p>设 $g$ 连续可导，$f$ 在 $g$ 的值域上连续，$F'=f$。</p>
+<h3 id="substitution">换元法</h3><p>设 $g$ 连续可导，$f$ 在 $g$ 的值域上连续，$F'=f$。</p>
 <div class="lookup">
 $ \int f(g(x))g'(x)\,\mathrm dx=F(g(x))+C$
 $ \int_a^b f(g(x))g'(x)\,\mathrm dx=\int_{g(a)}^{g(b)} f(u)\,\mathrm du$
 </div>
-<h3>分部积分</h3><p>设 $u,v$ 连续可导。右侧的 $[uv]_a^b$ 表示 $u(b)v(b)-u(a)v(a)$。</p>
+<p>例如令 $u=x^2$，则 $2x\,\mathrm dx=\mathrm du$。当 $x$ 从 $0$ 变到 $2$，$u$ 就从 $0$ 变到 $4$。</p>
+$ \int_0^2 2x\cos(x^2)\,\mathrm dx=\int_0^4\cos u\,\mathrm du=\sin 4 $
+<h3 id="by-parts">分部积分</h3><p>设 $u,v$ 连续可导。右侧的 $[uv]_a^b$ 表示 $u(b)v(b)-u(a)v(a)$。</p>
 <div class="lookup">
 $ \int u\,\mathrm dv=uv-\int v\,\mathrm du$
 $ \int_a^b u\,\mathrm dv=[uv]_a^b-\int_a^b v\,\mathrm du$
 </div>
+<p>例如取 $u=x$，$\mathrm dv=\cos x\,\mathrm dx$。于是 $\mathrm du=\mathrm dx$，可取 $v=\sin x$。</p>
+$ \int x\cos x\,\mathrm dx=x\sin x-\int\sin x\,\mathrm dx $
 <figure class="insight"><canvas role="img" data-graph="parts" aria-label="抛物线把单位正方形分成竖切和横切两块"></canvas><figcaption>沿 $v=u^2$ 从 $(0,0)$ 走到 $(1,1)$。下方竖切得 $\int_0^1v\,\mathrm du=\tfrac13$，上方横切得 $\int_0^1u\,\mathrm dv=\tfrac23$。两块相加，恰好填满正方形。</figcaption></figure><h3>微积分基本定理</h3><p>设 $f$ 在 $[a,b]$ 上连续，$F'=f$。在内点处，变上限积分的导数等于当前高度。</p>
 <div class="lookup">
 $ \Phi(x)=\int_a^x f(t)\,\mathrm dt,\qquad \Phi'(x)=f(x)$

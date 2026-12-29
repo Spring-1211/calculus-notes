@@ -129,35 +129,11 @@
   if(['extreme','ftc'].includes(k)){
    if(k==='ftc')area(wave,-.75,.56,-.92,g)
    if(k==='ftc')area(wave,.56,.72,-.92,o)
-   if(k==='extreme')for(const y of [.69,-.61,0])line(-1,y,1,y,y?axis:o,1,dash)
+   if(k==='extreme')for(const y of [.69,-.61])line(-1,y,1,y,axis,1,dash)
    else line(-1,-.92,1,-.92)
    graph(wave)
    if(k==='extreme')for(const x of [(-Math.PI/2-.4)/3,(Math.PI/2-.4)/3])mark(x,wave(x))
    return
-  }
-  if(k==='chain'){
-   for(let i=0;i<3;i++){
-    const a=[.15,.3,.9][i],y=.68-.68*i
-    line(-a,y,a,y,i===2?o:g,3);mark(-a,y);mark(a,y)
-    text(w/2,Y(y)-6,['1','2','6'][i])
-   }
-   return
-  }
-  if(k==='sub'){
-   for(let y of [-.65,.65])line(-1,y,1,y)
-   for(let i=0;i<=5;i++){
-    const x=i/5
-    line(2*x-1,.65,2*x*x-1,-.65,g,1.5)
-    mark(2*x*x-1,-.65)
-   }
-   text(w/2,Y(.65)-6,'x');text(w/2,Y(-.65)+16,'x²');return
-  }
-  if(k==='parts'){
-   const d=h*.38
-   const P=(x,y)=>[w/2+(2*x-1)*d,h/2-(2*y-1)*d]
-   const curve=samples(0,1,x=>P(x,x*x))
-   path([...curve,P(1,0)],g,0,[],.22);path([...curve,P(0,1)],o,0,[],.18)
-   path([P(0,0),P(0,1),P(1,1),P(1,0),P(0,0)],axis,1);path(curve);return
   }
   if(['mvt','square','avg'].includes(k)){
    line(-1,-.8,1,-.8);line(0,-1,0,1)
@@ -166,6 +142,7 @@
     line(-1,1.55/3-.8,1,1.55/3-.8,o,1.8,dash)
    }else if(k==='mvt'){
     line(-.65,sq(-.65),.95,sq(.95),axis,1.7,dash)
+    dot(...pt(-.65,sq(-.65)),g,3);dot(...pt(.95,sq(.95)),g,3)
     line(-.32,sq(.15)-.465*.47,.95,sq(.15)+.465*.8,o,2)
    }else line(-.85,-.8,.85,-.8,o,2)
    graph(sq)

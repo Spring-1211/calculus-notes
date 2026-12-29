@@ -69,14 +69,17 @@
  <div class="map-theorem">
   <a class="map-title" href="#chapter8">微积分基本定理</a>
   $ F'=f\;\Longrightarrow\;\int_a^b f(x)\,\mathrm dx=F(b)-F(a)$
-  <figcaption>在 $x$ 处，左图的切线斜率等于右图的高度。<br>从 $a$ 到 $b$，左图的净变化等于右图的阴影面积。</figcaption>
+  <figcaption>
+   <span>在同一个 $x$ 处，左图的切线斜率 $F'(x)$ <span>等于右图的函数值 $f(x)$。</span></span>
+   <span>从 $a$ 到 $b$，左图中函数 $F(x)$ 的变化值 <span>$F(b)-F(a)$ 等于右图的阴影面积。</span></span>
+  </figcaption>
  </div>
 </figure>
 <section id="ov-start">
  <blockquote class="ov-quote">数学里面有很多有趣的研究对象，数学家研究这些对象、以及对象之间有哪些美妙的结构与性质。<cite>—— Spring</cite></blockquote>
  <h2><i>01</i><span>研究对象</span></h2>
  <p>一元微积分的主要研究对象是<strong>一元实函数</strong>。</p>
- <p>微分学研究函数在一点附近怎样变化，积分学研究这些变化怎样在区间上累积。两者共同指向一个问题，<strong>局部的信息能在多大程度上决定整体？</strong></p>
+ <p>微分学研究函数在一点附近怎样变化，积分学研究如何把各小段的贡献累加起来。两者共同指向一个问题，<strong>局部的信息能在多大程度上决定整体？</strong></p>
  <p>知道一个函数在区间内每一点的导数，就能确定任意两点的函数值之差。再给定一点的函数值，整个函数便唯一确定了。</p>
  <h3 id="ov-principles">微积分的三个核心思想</h3>
  <div class="core-ideas">
@@ -101,11 +104,11 @@
  <div class="core-unity">
   <div><strong>累积量的变化率</strong>
    $ \frac{\mathrm d}{\mathrm dx}\int_a^x f(t)\,\mathrm dt=f(x)$
-   <p>在区间内部，累积量的变化率恰好等于该点的函数值。</p>
+   <p>上限 $x$ 向右移动一小步，新增的积分除以步长，就是这一小段上 $f$ 的平均值。步长趋于零时，平均值趋于 $f(x)$。</p>
   </div>
   <div><strong>变化率的累积</strong>
    $ \int_a^b F'(x)\,\mathrm dx=F(b)-F(a)$
-   <p>把每一点的变化率沿区间累积，就得到函数的净变化。</p>
+   <p>把各小段上 $F$ 的变化值相加，中间各点的函数值一正一负，恰好抵消。最后只剩终点的 $F(b)$ 减去起点的 $F(a)$。</p>
   </div>
  </div>
 </section>
@@ -135,21 +138,39 @@
  <h2><i>03</i><span>研究结果<small>（几个重要定理）</small></span></h2>
  <h3>怎样从局部认识整体？</h3>
  <div class="ov-list">
-  <a href="#closedInterval"><canvas data-ov="extreme" role="img" aria-label="曲线取到上下界，经过中间各个高度"></canvas><div><strong>闭区间上连续函数的性质 @arrow-up-right@</strong><p>连续函数把闭区间映成闭区间。紧致性保证最大值和最小值都能取到，介值定理保证两者之间没有遗漏。</p></div></a>
-  <a href="#chapter4"><canvas data-ov="mvt" role="img" aria-label="弦与一条切线平行"></canvas><div><strong>拉格朗日中值定理 @arrow-up-right@</strong><p>若函数在闭区间上连续、在区间内部可导，整段的平均变化率就等于某一点的导数。几何上，至少有一条切线平行于连接两端的弦。</p></div></a>
-  <a href="#chapter7"><canvas data-ov="avg" role="img" aria-label="水平线两边的面积盈亏相抵"></canvas><div><strong>积分中值定理 @arrow-up-right@</strong><p>连续函数在区间上的平均值，必是它在某一点的函数值。图中水平线上方多出的面积，恰好填满下方缺少的面积。</p></div></a>
-  <a href="#chapter8"><canvas data-ov="ftc" role="img" aria-label="新添的窄条面积除以宽度近似于当前高度"></canvas><div><strong>微积分基本定理 @arrow-up-right@</strong><p>对连续函数，累积量对上限的导数等于该处的函数值。反过来，只要找到一个原函数，取它在两端的值之差，就能算出整个区间上的积分。</p></div></a>
+  <a href="#closedInterval"><canvas data-ov="extreme" role="img" aria-label="曲线取到上下界，经过中间各个高度"></canvas><div><strong>闭区间上连续函数的性质 @arrow-up-right@</strong><p>在闭区间上，连续函数一定能取到最大值和最小值。曲线也一定经过两条虚线之间的每一个高度。</p></div></a>
+  <a href="#chapter4"><canvas data-ov="mvt" role="img" aria-label="弦与一条切线平行"></canvas><div><strong>拉格朗日中值定理 @arrow-up-right@</strong><p>若函数在闭区间上连续、在区间内部可导，整段的平均变化率就等于某一点的导数。图中橙色切线与连接两端点的虚线平行。</p></div></a>
+  <a href="#chapter7"><canvas data-ov="avg" role="img" aria-label="水平线两边的面积盈亏相抵"></canvas><div><strong>积分中值定理 @arrow-up-right@</strong><p>连续函数在区间上的平均值，必是它在某一点的函数值。橙色虚线标出平均值。曲线在虚线上方多出的面积，恰好补足下方少的面积。</p></div></a>
+  <a href="#chapter8"><canvas data-ov="ftc" role="img" aria-label="新添的窄条面积除以宽度近似于当前高度"></canvas><div><strong>微积分基本定理 @arrow-up-right@</strong><p>橙色窄条的面积除以宽度，就是这一段的平均高度。固定左端点 $x$，让宽度趋于零。若 $f$ 在 $x$ 处连续，平均高度就趋于 $f(x)$。这就是积分上限变化时，面积的变化率。</p></div></a>
  </div>
  <h3>怎样从变化率判断局部行为？</h3>
  <div class="ov-list">
-  <a href="#lhopital"><canvas data-ov="ratio" role="img" aria-label="两条曲线在零点附近分别接近斜率为二和一的直线"></canvas><div><strong>洛必达法则 @arrow-up-right@</strong><p>对 $\frac00$ 或 $\frac{\infty}{\infty}$ 型极限，在满足定理条件时，若分子、分母的导数之比有极限，就能由它确定原比值的极限。</p></div></a>
-  <a href="#chapter5"><canvas data-ov="taylor" role="img" aria-label="正弦与三次泰勒多项式在零点附近贴合"></canvas><div><strong>泰勒公式 @arrow-up-right@</strong><p>让多项式在一点与函数同值，再让各阶导数逐一吻合，就能逐阶刻画函数在这一点附近的变化。余项说明近似有多准。</p></div></a>
+  <a href="#lhopital"><canvas data-ov="ratio" role="img" aria-label="实线在原点的斜率是虚线斜率的两倍"></canvas><div><strong>洛必达法则 @arrow-up-right@</strong><p>对 $\frac00$ 或 $\frac{\infty}{\infty}$ 型极限，在满足定理条件时，若分子、分母的导数之比有极限，原比值也趋于同一极限。图中两条线都经过原点，实线在原点的斜率是虚线的两倍，所以两者函数值之比趋于 $2$。</p></div></a>
+  <a href="#chapter5"><canvas data-ov="taylor" role="img" aria-label="正弦与三次泰勒多项式在零点附近贴合"></canvas><div><strong>泰勒公式 @arrow-up-right@</strong><p>实线是 $\sin x$，虚线是 $x-x^3/6$。两者在零点的函数值和前三阶导数都相同。离开零点后，两条线之间的高度差就是近似误差的绝对值。</p></div></a>
  </div>
- <h3>求导法则怎样变成积分方法？</h3>
- <div class="ov-list">
-  <a href="#chapter3"><canvas data-ov="chain" role="img" aria-label="输入经过两次局部伸缩"></canvas><div><strong>链式法则 @arrow-up-right@</strong><p>复合函数的变化率是各层变化率的乘积。外层的导数要在内层函数给出的值处计算。</p></div></a>
-  <a href="#rules"><canvas data-ov="sub" role="img" aria-label="平方映射把等长小段变为不等长小段"></canvas><div><strong>换元积分法 @arrow-up-right@</strong><p>把链式法则倒过来用。令 $u=g(x)$，就把 $f(g(x))g'(x)\,\mathrm dx$ 写成 $f(u)\,\mathrm du$。其中 $g'(x)$ 描述局部的伸缩和方向。</p></div></a>
-  <a href="#rules"><canvas data-ov="parts" role="img" aria-label="曲线将单位正方形分为两块互补面积"></canvas><div><strong>分部积分法 @arrow-up-right@</strong><p>由 $\mathrm d(uv)=u\,\mathrm dv+v\,\mathrm du$，可把一个因子上的求导转移到另一个因子上。若换来的积分更容易计算，这一步就有用。</p></div></a>
+ <h3 id="ov-rules">求导法则怎样变成积分方法？</h3>
+ <div class="rule-pairs">
+  <a href="#chain-rule">
+   <strong>链式法则 @arrow-up-right@</strong>
+   <p>求 $\sin(x^2)$ 的导数，先看它由哪两步组成。</p>
+   <div class="rule-flow"><span>$x$</span><span class="rule-step">平方</span><span>$u=x^2$</span><span class="rule-step">取正弦</span><span>$y=\sin u$</span></div>
+   <p>$y$ 对 $u$ 的导数是 $\cos u$，$u$ 对 $x$ 的导数是 <em>$2x$</em>。两者相乘，得到 $y$ 对 $x$ 的导数。</p>
+   <div class="rule-eq">$\displaystyle\frac{\mathrm d}{\mathrm dx}\sin(x^2)=\cos(x^2)\cdot$<em>$2x$</em></div>
+  </a>
+  <a href="#substitution">
+   <strong>换元积分法 @arrow-up-right@</strong>
+   <p>反过来，怎样求 $\cos(x^2)\cdot 2x$ 的一个原函数？</p>
+   <p>仍令 $u=x^2$。这时 <em>$2x\,\mathrm dx=\mathrm du$</em>，余弦里的 $x^2$ 也换成 $u$。</p>
+   <div class="rule-eq">$\displaystyle\int\cos(x^2)\,$<em>$2x\,\mathrm dx$</em>$\displaystyle=\int\cos u\,$<em>$\mathrm du$</em></div>
+   <p>积分得 $\sin u+C$。代回 $u=x^2$，就得到 $\sin(x^2)+C$。</p>
+  </a>
+  <a href="#by-parts">
+   <strong>分部积分法 @arrow-up-right@</strong>
+   <p>求 $\int x\cos x\,\mathrm dx$ 时，注意到 $\cos x$ 是 $\sin x$ 的导数。对乘积 $x\sin x$ 求导，恰好多出一项。</p>
+   <div class="rule-eq">$(x\sin x)'=x\cos x+$<em>$\sin x$</em></div>
+   <p>把多出的 <em>$\sin x$</em> 移到另一边再积分，原来的乘积就容易处理了。</p>
+   $ \begin{aligned}\int x\cos x\,\mathrm dx&=x\sin x-\int\sin x\,\mathrm dx\\[4pt]&=x\sin x+\cos x+C.\end{aligned}$
+  </a>
  </div>
 </section>
 <section id="ov-method">
@@ -206,7 +227,7 @@
 <section id="ov-next">
  <h2><i>07</i><span>一元微积分的后续发展</span></h2>
  <h3>微积分能做什么？又有哪些问题尚未解决？</h3>
- <p>微分让我们用线性函数研究局部变化，积分让我们从变化率恢复净变化。换了研究对象，原来的定义还能用吗？</p>
+ <p>微分让我们用线性函数研究局部变化，把变化率积分，就能求出函数在两个端点的值之差。换了研究对象，原来的定义还能用吗？</p>
  <table class="ov-horizons"><thead><tr><th>已有的方法</th><th>新的问题</th><th>进一步的发展</th></tr></thead><tbody>
  <tr><th>一元求导</th><td>从一点出发，不同方向上的变化率怎样统一描述？</td><td>多元微积分</td></tr>
  <tr><th>逐点求导</th><td>函数有尖角时，怎样借助分部积分来定义导数？</td><td>弱导数与广义函数</td></tr>
@@ -224,7 +245,7 @@
  <figure class="ov-log"><canvas data-ov="flow" role="img" aria-label="净流量从正四降至负四，第 2 分钟末为零。前后两个三角形的面积都为四。"></canvas><figcaption>前两分钟增加 4 升，后两分钟减少 4 升。</figcaption></figure>
  <h3>看变化率，找出最大水量</h3>
  <p>第 2 分钟末，净流量由正变负，水量从增加转为减少。此时水箱里有 14 升水。要使水不溢出，水箱至少要能装下这 14 升。</p>
- <h3>算净变化，求出剩余水量</h3>
+ <h3>进水和排水合起来，最后还剩多少水？</h3>
  $ V(4)=10+\int_0^4 (4-2t)\,\mathrm dt=10.$
  <p>如果只看起点和终点，水量没有变化。要决定水箱该做多大，恰恰要知道中间发生了什么。</p>
 </section>
